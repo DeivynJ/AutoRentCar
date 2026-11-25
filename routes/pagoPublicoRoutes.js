@@ -17,6 +17,12 @@ const {
     "../middleware/pagoPublicoMiddleware"
 );
 
+const {
+    verificarAgenciaPagoDelDominio
+} = require(
+    "../middleware/verificarAgenciaPagoDominioMiddleware"
+);
+
 
 const {
     subirComprobantePago
@@ -46,6 +52,11 @@ const router =
 
 router.get(
     "/pago/:token",
+
+    requerirTokenPagoValido,
+
+    verificarAgenciaPagoDelDominio,
+
     mostrarPagoPublico
 );
 
@@ -57,6 +68,8 @@ router.post(
     "/pago/:token/comprobante",
 
     requerirTokenPagoValido,
+
+    verificarAgenciaPagoDelDominio,
 
     subirComprobantePago,
 

@@ -22,6 +22,12 @@ const {
     "./tokenPagoReservacionService"
 );
 
+const {
+    construirEnlacePagoAgencia
+} = require(
+    "../utils/enlacePagoAgencia"
+);
+
 
 /* =========================================================
    UTILIDADES
@@ -374,8 +380,11 @@ m.marca
                     m.nombre
                         AS modelo_nombre,
 
-                    a.nombre
+     a.nombre
     AS agencia_nombre,
+
+a.slug
+    AS agencia_slug,
 
 a.logo
     AS agencia_logo,
@@ -1080,21 +1089,46 @@ if (
     requierePago
 ) {
 
-    const resultadoToken =
-        await generarTokenPagoReservacion(
-            agenciaId,
-            reservacionId
-        );
+    
+/*
+ * AVYNEXO - Validar el dominio ANTES
+ * de generar o revocar tokens de pago.
+ */
 
+const baseUrl =
+    process.env.PUBLIC_URL ||
+    process.env.APP_URL ||
+    "http://localhost:3000";
 
-    const baseUrl =
-        process.env.PUBLIC_URL ||
-        process.env.APP_URL ||
-        "http://localhost:3000";
+/*
+ * Token exclusivamente ficticio para validar
+ * la configuración de dominio y slug.
+ *
+ * No se guarda ni se envía.
+ */
 
+construirEnlacePagoAgencia(
+    reservacion.agencia_slug,
+    "0".repeat(64),
+    baseUrl
+);
 
-    enlacePago =
-        `${baseUrl}/pago/${resultadoToken.token}`;
+/*
+ * Solo generamos el token real después
+ * de superar la validación anterior.
+ */
+
+const resultadoToken =
+    await generarTokenPagoReservacion(
+        agenciaId,
+        reservacionId
+    );
+
+enlacePago = construirEnlacePagoAgencia(
+    reservacion.agencia_slug,
+    resultadoToken.token,
+    baseUrl
+);
 
 
     botonPagoHtml =
@@ -2655,11 +2689,12 @@ async function enviarCorreoPagoRechazado({
 
                     r.cliente_nombre,
                     r.cliente_correo,
-
-                    a.nombre AS agencia_nombre,
-                    a.logo AS agencia_logo,
-                    a.color_primario AS agencia_color_primario,
-                    a.color_secundario AS agencia_color_secundario,
+                    
+                   a.nombre AS agencia_nombre,
+                   a.slug AS agencia_slug,
+                   a.logo AS agencia_logo,
+                   a.color_primario AS agencia_color_primario,
+                   a.color_secundario AS agencia_color_secundario,
 
                     p.estado AS pago_estado,
                     p.monto,
@@ -2820,21 +2855,40 @@ async function enviarCorreoPagoRechazado({
 
         try {
 
-            const resultadoToken =
-                await generarTokenPagoReservacion(
-                    agenciaId,
-                    reservacionId
-                );
+            
+/*
+ * Validar el dominio antes de generar
+ * un nuevo token para el cliente.
+ */
 
+const baseUrl =
+    process.env.PUBLIC_URL ||
+    process.env.APP_URL ||
+    "http://localhost:3000";
 
-            const baseUrl =
-                process.env.PUBLIC_URL ||
-                process.env.APP_URL ||
-                "http://localhost:3000";
+construirEnlacePagoAgencia(
+    pago.agencia_slug,
+    "0".repeat(64),
+    baseUrl
+);
 
+/*
+ * La configuración es válida.
+ * Ahora podemos generar el token real.
+ */
 
-            enlacePago =
-                `${baseUrl}/pago/${resultadoToken.token}`;
+const resultadoToken =
+    await generarTokenPagoReservacion(
+        agenciaId,
+        reservacionId
+    );
+
+enlacePago = construirEnlacePagoAgencia(
+    pago.agencia_slug,
+    resultadoToken.token,
+    baseUrl
+);
+
 
         } catch (
             errorToken

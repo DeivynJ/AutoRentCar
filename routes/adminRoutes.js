@@ -67,6 +67,16 @@ const {
     "../middleware/authMiddleware"
 );
 
+/* =========================================================
+   AVYNEXO - DOMINIO DEL SUPERADMINISTRADOR
+========================================================= */
+
+const {
+    restringirAdminAlDominioPrincipal
+} = require(
+    "../middleware/restringirAdminDominioMiddleware"
+);
+
 const {
 
     cargarNotificacionesAdmin
@@ -109,15 +119,13 @@ const router = express.Router();
  
 router.use(
     "/admin",
-    requerirSuperadmin
-);
 
-router.use(
-    "/admin",
+    requerirSuperadmin,
+
+    restringirAdminAlDominioPrincipal,
+
     cargarNotificacionesAdmin
 );
-
-
 /* =========================================================
    DASHBOARD
 ========================================================= */

@@ -36,6 +36,16 @@ const {
     "../controllers/publicReservacionController"
 );
 
+/* =========================================================
+   AVYNEXO - AISLAMIENTO PÚBLICO POR SUBDOMINIO
+========================================================= */
+
+const {
+    verificarAgenciaPublicaDelDominio
+} = require(
+    "../middleware/verificarAgenciaPublicaDominioMiddleware"
+);
+
 
 const router =
     express.Router();
@@ -65,6 +75,121 @@ function mostrarPaginaPublica(
     };
 
 }
+
+
+/* =========================================================
+   AVYNEXO - DIRECCIONES PÚBLICAS LIMPIAS
+
+   Los archivos HTML originales se conservan.
+   Las nuevas rutas se habilitan para agencias
+   y para las pruebas locales.
+========================================================= */
+
+function mostrarPaginaLimpiaAgencia(
+    nombreArchivo
+) {
+
+    const mostrarPagina =
+        mostrarPaginaPublica(
+            nombreArchivo
+        );
+
+    return (req, res, next) => {
+
+        const tipo =
+            req.contextoDominio?.tipo;
+
+        if (
+            tipo !== "agencia" &&
+            tipo !== "local"
+        ) {
+
+            return next();
+
+        }
+
+        return mostrarPagina(
+            req,
+            res
+        );
+
+    };
+
+}
+
+/* =========================================================
+   INICIO DEL SUBDOMINIO
+========================================================= */
+
+router.get(
+    "/",
+    (req, res, next) => {
+
+        if (
+            req.contextoDominio?.tipo !== "agencia"
+        ) {
+
+            return next();
+
+        }
+
+        return mostrarPaginaPublica(
+            "index.html"
+        )(req, res);
+
+    }
+);
+
+/* =========================================================
+   CATÁLOGO Y RESERVACIONES
+========================================================= */
+
+router.get(
+    "/vehiculos",
+    mostrarPaginaLimpiaAgencia(
+        "vehiculos.html"
+    )
+);
+
+router.get(
+    "/reserva",
+    mostrarPaginaLimpiaAgencia(
+        "reserva.html"
+    )
+);
+
+router.get(
+    "/confirmacion",
+    mostrarPaginaLimpiaAgencia(
+        "confirmacion.html"
+    )
+);
+
+router.get(
+    "/mis-reservas",
+    mostrarPaginaLimpiaAgencia(
+        "mis-reservas.html"
+    )
+);
+
+/* =========================================================
+   INFORMACIÓN DE LA AGENCIA
+========================================================= */
+
+router.get(
+    "/nosotros",
+    mostrarPaginaLimpiaAgencia(
+        "nosotros.html"
+    )
+);
+
+router.get(
+    "/contacto",
+    mostrarPaginaLimpiaAgencia(
+        "contacto.html"
+    )
+);
+
 
 
 /* =========================================================
@@ -127,34 +252,61 @@ router.get(
 );
 
 
+
 /* =========================================================
-   API PÚBLICA
+   AVYNEXO - API PÚBLICA PROTEGIDA POR SUBDOMINIO
 ========================================================= */
+
+/* CATÁLOGO */
 
 router.get(
     "/api/agencias/:slug/catalogo",
+
+    verificarAgenciaPublicaDelDominio,
+
     obtenerCatalogoAgencia
 );
 
+/* VALIDAR PROMOCIÓN */
+
 router.post(
     "/api/agencias/:slug/promociones/validar",
+
+    verificarAgenciaPublicaDelDominio,
+
     validarPromocionAgencia
 );
 
+/* DISPONIBILIDAD */
+
 router.get(
     "/api/agencias/:slug/disponibilidad",
+
+    verificarAgenciaPublicaDelDominio,
+
     consultarDisponibilidadAgencia
 );
 
+/* CONSULTAR RESERVACIÓN */
+
 router.post(
     "/api/agencias/:slug/reservaciones/consulta",
+
+    verificarAgenciaPublicaDelDominio,
+
     consultarReservacionPublica
 );
 
+/* CREAR RESERVACIÓN */
+
 router.post(
     "/api/agencias/:slug/reservaciones",
+
+    verificarAgenciaPublicaDelDominio,
+
     crearReservacionPublica
 );
+
 
 /* =========================================================
    EXPORTACIÓN

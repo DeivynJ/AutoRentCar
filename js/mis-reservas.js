@@ -11,30 +11,20 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================================================
-   CONTEXTO DE AGENCIA
+   AVYNEXO - CONTEXTO DE AGENCIA EN MIS RESERVACIONES
+
+   Identificación centralizada mediante app.js.
+
+   1. Subdominio de agencia.
+   2. Compatibilidad con ?agencia= en enlaces antiguos.
 ========================================================= */
 
 function obtenerSlugAgenciaMisReservas() {
 
-    const parametros =
-        new URLSearchParams(
-            window.location.search
-        );
-
-
-    const slug =
-        String(
-            parametros.get("agencia") ||
-            "autorentcar"
-        )
-            .trim()
-            .toLowerCase();
-
-
-    return slug ||
-        "autorentcar";
+    return obtenerSlugAgenciaPublica();
 
 }
+
 
 
 function obtenerClaveReservacionesMisReservas() {

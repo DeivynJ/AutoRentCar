@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/x-icon" href="/img/logo/favicon.ico">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="referrer"
+        content="no-referrer"
+    >
+
+    <title>
+        <%= titulo %> | AVYNEXO
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/css/auth.css"
+    >
+
+    <script
+        src="/js/transferencia-login.js"
+        defer
+    ></script>
+</head>
+
+<body>
+    <main class="auth-contenedor">
+        <section aria-labelledby="titulo-transferencia">
+
+            <h1 id="titulo-transferencia">
+                AVYNEXO
+            </h1>
+
+            <h2>
+                Acceso seguro a tu agencia
+            </h2>
+
+            <p
+                id="transferencia-estado"
+                role="status"
+                aria-live="polite"
+            >
+                Verificando tu acceso...
+            </p>
+
+            <a
+                id="transferencia-volver"
+                href="/login"
+                hidden
+            >
+                Volver a iniciar sesión
+            </a>
+
+        </section>
+    </main>
+</body>
+</html>

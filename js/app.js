@@ -28,16 +28,90 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================================================
-   CONTEXTO PÚBLICO DE AGENCIA
+   AVYNEXO - AGENCIA DESDE EL SUBDOMINIO
+========================================================= */
+
+function obtenerSlugSubdominioAgencia() {
+
+    const host =
+        String(
+            window.location.hostname || ""
+        )
+            .trim()
+            .toLowerCase()
+            .replace(/\.$/, "");
+
+    const sufijos = [
+        ".avynexo.com",
+        ".localhost"
+    ];
+
+    const reservados = new Set([
+        "www",
+        "admin",
+        "api",
+        "mail",
+        "smtp",
+        "static",
+        "autodiscover"
+    ]);
+
+    for (const sufijo of sufijos) {
+
+        if (!host.endsWith(sufijo)) {
+            continue;
+        }
+
+        const slug =
+            host.slice(0, -sufijo.length);
+
+        const valido =
+            /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/
+                .test(slug);
+
+        if (
+            valido &&
+            !reservados.has(slug)
+        ) {
+            return slug;
+        }
+    }
+
+    return null;
+}
+
+/* =========================================================
+   AVYNEXO - CONTEXTO PÚBLICO DE AGENCIA
 ========================================================= */
 
 function obtenerSlugAgenciaPublica() {
+
+    /*
+     * Prioridad 1: subdominio.
+     *
+     * Nunca permitir que ?agencia=
+     * sustituya a la agencia del dominio.
+     */
+
+    const slugDominio =
+        obtenerSlugSubdominioAgencia();
+
+    if (slugDominio) {
+        return slugDominio;
+    }
+
+    /*
+     * Prioridad 2: enlaces antiguos.
+     *
+     * Conservamos temporalmente
+     * ?agencia= en el dominio principal
+     * y en localhost.
+     */
 
     const parametros =
         new URLSearchParams(
             window.location.search
         );
-
 
     const slug =
         String(
@@ -47,11 +121,9 @@ function obtenerSlugAgenciaPublica() {
             .trim()
             .toLowerCase();
 
-
-    return slug ||
-        "autorentcar";
-
+    return slug || "autorentcar";
 }
+
 
 
 /* =========================================================
@@ -64,18 +136,16 @@ function configurarNavegacionMultiagencia() {
         obtenerSlugAgenciaPublica();
 
 
-    const paginasPublicas =
-        new Set(
-            [
-                "index.html",
-                "vehiculos.html",
-                "reserva.html",
-                "confirmacion.html",
-                "mis-reservas.html",
-                "nosotros.html",
-                "contacto.html"
-            ]
-        );
+    
+const paginasPublicas = new Map([
+    ["index.html", "/"],
+    ["vehiculos.html", "/vehiculos"],
+    ["reserva.html", "/reserva"],
+    ["confirmacion.html", "/confirmacion"],
+    ["mis-reservas.html", "/mis-reservas"],
+    ["nosotros.html", "/nosotros"],
+    ["contacto.html", "/contacto"]
+]);
 
 
     const enlaces =
@@ -190,15 +260,47 @@ function configurarNavegacionMultiagencia() {
             }
 
 
-            /*
-             * Conservamos cualquier parámetro
-             * existente y agregamos la agencia.
-             */
+            
+/*
+ * Dentro de un subdominio, los enlaces
+ * públicos no necesitan ?agencia=.
+ *
+ * En avynexo.com y localhost normal
+ * conservamos temporalmente el sistema anterior.
+ */
 
-            url.searchParams.set(
-                "agencia",
-                slug
-            );
+
+if (obtenerSlugSubdominioAgencia()) {
+
+    /*
+     * En los subdominios utilizamos
+     * direcciones limpias.
+     */
+
+    url.pathname =
+        paginasPublicas.get(
+            nombreArchivo
+        );
+
+    url.searchParams.delete(
+        "agencia"
+    );
+
+} else {
+
+    /*
+     * Conservamos los enlaces antiguos
+     * en el dominio principal y localhost.
+     */
+
+    url.searchParams.set(
+        "agencia",
+        slug
+    );
+
+}
+
+
 
 
             enlace.setAttribute(
@@ -272,7 +374,7 @@ function configurarVisibilidadMisReservaciones() {
 
     document
         .querySelectorAll(
-            'a[href*="mis-reservas.html"]'
+            'a[href*="mis-reservas"]'
         )
         .forEach(
             (enlace) => {
@@ -291,18 +393,17 @@ function configurarVisibilidadMisReservaciones() {
 
 function configurarTransicionPaginasPublicas() {
 
-    const paginasPublicas =
-        new Set(
-            [
-                "index.html",
-                "vehiculos.html",
-                "reserva.html",
-                "confirmacion.html",
-                "mis-reservas.html",
-                "nosotros.html",
-                "contacto.html"
-            ]
-        );
+const paginasPublicas =
+    new Map([
+        ["index.html", "/"],
+        ["vehiculos.html", "/vehiculos"],
+        ["reserva.html", "/reserva"],
+        ["confirmacion.html", "/confirmacion"],
+        ["mis-reservas.html", "/mis-reservas"],
+        ["nosotros.html", "/nosotros"],
+        ["contacto.html", "/contacto"]
+    ]);
+
 
 
     /*

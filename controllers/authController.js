@@ -4,6 +4,10 @@ const {
     pool
 } = require("../config/database");
 
+const {
+    emitirTransferencia
+} = require("../services/transferenciaLoginAgenciaService");
+
 const MENSAJE_LOGIN_INVALIDO =
     "No fue posible iniciar sesión con las credenciales proporcionadas.";
 
@@ -58,22 +62,122 @@ function obtenerRutaInicioUsuario(
     return "/login";
 }
 
+
+/* =========================================================
+   AVYNEXO - VALIDAR USUARIO SEGÚN DOMINIO
+========================================================= */
+
+function usuarioPuedeAccederDesdeDominio(
+    usuario,
+    contextoDominio
+) {
+
+    if (
+        !usuario ||
+        !contextoDominio
+    ) {
+        return false;
+    }
+
+    /*
+     * Compatibilidad temporal:
+     * el dominio principal y localhost
+     * conservan el acceso actual.
+     */
+
+    if (
+        contextoDominio.tipo === "plataforma" ||
+        contextoDominio.tipo === "local"
+    ) {
+        return true;
+    }
+
+    /*
+     * Para subdominios, el usuario
+     * debe pertenecer a esa agencia.
+     */
+
+    if (
+        contextoDominio.tipo !== "agencia" ||
+        !contextoDominio.agencia
+    ) {
+        return false;
+    }
+
+    /*
+     * El superadministrador no debe iniciar
+     * sesión desde el dominio de una agencia.
+     */
+
+    if (
+        usuario.rolCodigo === "superadmin"
+    ) {
+        return false;
+    }
+
+    const agenciaUsuarioId =
+        Number(usuario.agenciaId);
+
+    const agenciaDominioId =
+        Number(contextoDominio.agencia.id);
+
+    if (
+        !Number.isSafeInteger(agenciaUsuarioId) ||
+        agenciaUsuarioId <= 0 ||
+        !Number.isSafeInteger(agenciaDominioId) ||
+        agenciaDominioId <= 0
+    ) {
+        return false;
+    }
+
+    return (
+        agenciaUsuarioId ===
+        agenciaDominioId
+    );
+
+}
+
+
 async function mostrarLogin(
     req,
     res
 ) {
 
-    if (
-        req.session?.usuario
-    ) {
+       if (req.session?.usuario) {
+
+    const sesionAntiguaEnPlataforma =
+        req.contextoDominio?.tipo === "plataforma" &&
+        req.session.usuario.rolCodigo !== "superadmin";
+
+    if (!sesionAntiguaEnPlataforma) {
+
+        if (
+            !usuarioPuedeAccederDesdeDominio(
+                req.session.usuario,
+                req.contextoDominio
+            )
+        ) {
+            return res.status(403).send(
+                "Esta sesión no corresponde al dominio solicitado."
+            );
+        }
 
         return res.redirect(
             obtenerRutaInicioUsuario(
                 req.session.usuario
             )
         );
-
     }
+
+    /*
+     * Una sesión antigua de agencia en
+     * avynexo.com debe mostrar el login.
+     *
+     * El POST /login realizará la
+     * transferencia al subdominio correcto.
+     */
+
+}
 
     const aviso =
     String(
@@ -243,6 +347,140 @@ if (
     );
 
 }
+        /* =================================================
+           VALIDAR AGENCIA ANTES DE CREAR LA SESIÓN
+        ================================================= */
+
+        const usuarioParaDominio = {
+
+            rolCodigo:
+                usuario.rol_codigo,
+
+            agenciaId:
+                usuario.agencia_id
+
+        };
+
+        if (
+            !usuarioPuedeAccederDesdeDominio(
+                usuarioParaDominio,
+                req.contextoDominio
+            )
+        ) {
+
+            return renderizarLoginInvalido(
+                res
+            );
+
+        }
+
+        /* =============================================
+           TRANSFERENCIA DESDE EL DOMINIO PRINCIPAL
+           HACIA EL SUBDOMINIO DE LA AGENCIA
+        ============================================= */
+
+        if (
+    (
+        req.contextoDominio?.tipo === "plataforma" ||
+        (
+            req.contextoDominio?.tipo === "local" &&
+            process.env.NODE_ENV !== "production"
+        )
+    ) &&
+    usuario.rol_codigo !== "superadmin"
+) {
+
+            // Registrar el inicio de sesión correcto.
+            await conexion.query(
+                `
+                UPDATE usuarios
+                SET
+                    ultimo_acceso = NOW(),
+                    intentos_fallidos = 0,
+                    bloqueado_hasta = NULL
+                WHERE id = ?
+                `,
+                [usuario.id]
+            );
+
+            /*
+             * Liberar la conexión utilizada por el login
+             * antes de solicitar otra para la transferencia.
+             */
+            conexion.release();
+            conexion = null;
+
+            /*
+             * Invalidar cualquier sesión anterior
+             * del dominio principal.
+             *
+             * La sesión definitiva se creará después
+             * en el subdominio correspondiente.
+             */
+            await new Promise((resolve, reject) => {
+                req.session.regenerate(error => {
+                    if (error) return reject(error);
+                    resolve();
+                });
+            });
+
+            const transferencia = await emitirTransferencia({
+                usuarioId: usuario.id,
+                agenciaId: usuario.agencia_id
+            });
+
+            const { token, slug } = transferencia;
+
+            // Evitar almacenar en caché la redirección.
+            res.setHeader(
+                "Cache-Control",
+                "no-store, private"
+            );
+
+            res.setHeader(
+                "Referrer-Policy",
+                "no-referrer"
+            );
+
+            /*
+             * POST /login -> GET /transferencia-login
+             *
+             * El token viajará en el fragmento (#),
+             * no como parámetro de consulta HTTP.
+             */
+            const esEntornoLocal =
+    req.contextoDominio?.tipo === "local" &&
+    process.env.NODE_ENV !== "production";
+
+let urlTransferencia;
+
+if (esEntornoLocal) {
+
+    const puerto = Number(process.env.PORT) || 3000;
+
+    if (
+        !Number.isSafeInteger(puerto) ||
+        puerto < 1 ||
+        puerto > 65535
+    ) {
+        throw new Error("Puerto local inválido.");
+    }
+
+    urlTransferencia =
+        `http://${slug}.localhost:${puerto}` +
+        `/transferencia-login#token=${token}`;
+
+} else {
+
+    urlTransferencia =
+        `https://${slug}.avynexo.com` +
+        `/transferencia-login#token=${token}`;
+
+}
+
+return res.redirect(303, urlTransferencia);
+        }
+
 
                 await new Promise((resolve, reject) => {
 
@@ -379,5 +617,6 @@ function cerrarSesion(
 module.exports = {
     mostrarLogin,
     procesarLogin,
-    cerrarSesion
+    cerrarSesion,
+    usuarioPuedeAccederDesdeDominio
 };

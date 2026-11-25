@@ -95,28 +95,16 @@ if (
 }
     
 /* =========================================================
-   CATÁLOGO DINÁMICO
+   AVYNEXO - IDENTIFICAR AGENCIA DEL CATÁLOGO
+
+   Reutilizamos el contexto de app.js:
+   1. Subdominio de la agencia.
+   2. Parámetro antiguo ?agencia=.
 ========================================================= */
 
 function obtenerSlugAgenciaCatalogo() {
 
-    const parametros =
-        new URLSearchParams(
-            window.location.search
-        );
-
-
-    const slug =
-        String(
-            parametros.get("agencia") ||
-            "autorentcar"
-        )
-            .trim()
-            .toLowerCase();
-
-
-    return slug ||
-        "autorentcar";
+    return obtenerSlugAgenciaPublica();
 
 }
 
@@ -356,10 +344,29 @@ function actualizarEnlacesCatalogoAgencia() {
                 );
 
 
-            url.searchParams.set(
-                "agencia",
-                slug
-            );
+           /*
+ * Subdominio de agencia:
+ * conservar únicamente los parámetros
+ * propios de navegación.
+ *
+ * Dominio principal o localhost:
+ * mantener compatibilidad con ?agencia=.
+ */
+
+if (obtenerSlugSubdominioAgencia()) {
+
+    url.searchParams.delete(
+        "agencia"
+    );
+
+} else {
+
+    url.searchParams.set(
+        "agencia",
+        slug
+    );
+
+}
 
 
             const parametros =
@@ -1202,10 +1209,27 @@ localStorage.setItem(
         obtenerSlugAgenciaCatalogo();
 
 
+    
+/*
+ * AVYNEXO - REDIRECCIÓN A RESERVACIÓN
+ *
+ * Subdominio: URL limpia.
+ * Dominio principal/localhost: enlace antiguo.
+ */
+
+if (obtenerSlugSubdominioAgencia()) {
+
+    window.location.href = "/reserva";
+
+} else {
+
     window.location.href =
         `reserva.html?agencia=${encodeURIComponent(
             slugAgencia
         )}`;
+
+}
+
 
   }, 700);
 }

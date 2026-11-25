@@ -43,13 +43,41 @@ document.addEventListener("DOMContentLoaded", () => {
    CONTEXTO DE AGENCIA
 ========================================================= */
 
+
+/* =========================================================
+   AVYNEXO - AGENCIA PARA CONFIRMACIÓN
+
+   Prioridad:
+   1. Agencia identificada por app.js.
+   2. Compatibilidad con enlaces antiguos.
+
+   Se conserva el funcionamiento del módulo PDF.
+========================================================= */
+
 function obtenerSlugAgenciaConfirmacion() {
+
+    /*
+     * Reutilizar el contexto central cuando
+     * app.js esté disponible.
+     */
+
+    if (
+        typeof obtenerSlugAgenciaPublica === "function"
+    ) {
+
+        return obtenerSlugAgenciaPublica();
+
+    }
+
+    /*
+     * Compatibilidad con contextos que no
+     * cargan app.js y enlaces anteriores.
+     */
 
     const parametros =
         new URLSearchParams(
             window.location.search
         );
-
 
     const slug =
         String(
@@ -59,11 +87,10 @@ function obtenerSlugAgenciaConfirmacion() {
             .trim()
             .toLowerCase();
 
-
-    return slug ||
-        "autorentcar";
+    return slug || "autorentcar";
 
 }
+
 
 
 function obtenerClaveUltimaReservacionConfirmacion() {

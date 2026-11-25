@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!-- FAVICON OFICIAL AVYNEXO -->
+<link
+    rel="icon"
+    type="image/x-icon"
+    href="/img/logo/favicon.ico"
+> 
+
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title><%= titulo %> | <%= agencia.nombre %></title>
+
+    <%- include("../partials/tema") %>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/css/panel.css">
+
+    <style>
+        /* AVYNEXO - REPORTES */
+
+/* =========================================
+   FILTROS DE REPORTES
+========================================= */
+
+.avx-reportes .panel-module-hero {
+    flex-wrap: wrap;
+}
+
+.avx-reporte-filtros {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(180px, 230px)
+        minmax(300px, 420px)
+        max-content;
+
+    align-items: end;
+    justify-content: end;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 14px 0 18px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+@media (max-width: 1000px) {
+
+    .avx-reporte-filtros {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.5fr);
+    }
+
+    .avx-filtro-boton {
+        grid-column: 1 / -1;
+        justify-self: end;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .avx-reporte-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .avx-filtro-fechas {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .avx-filtro-boton {
+        grid-column: auto;
+        width: 100%;
+    }
+
+}
+
+.avx-filtro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.avx-filtro-campo label {
+    color: var(--panel-text-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.avx-filtro-campo select,
+.avx-filtro-campo input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+
+    padding: 0 13px;
+
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+
+    background: var(--panel-surface);
+    color: var(--panel-text);
+
+    font: inherit;
+    font-size: 12px;
+
+    color-scheme: normal;
+}
+
+html[data-panel-tema="oscuro"]
+.avx-filtro-campo select,
+html[data-panel-tema="oscuro"]
+.avx-filtro-campo input {
+    color-scheme: dark;
+}
+
+.avx-filtro-campo select:focus,
+.avx-filtro-campo input:focus {
+    outline: 2px solid var(--panel-accent);
+    outline-offset: 2px;
+}
+
+.avx-filtro-fechas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.avx-filtro-boton {
+    justify-self: end;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .avx-reporte-filtros {
+        width: 100%;
+    }
+
+    .avx-filtro-fechas {
+        grid-template-columns: 1fr;
+    }
+
+    .avx-filtro-boton {
+        width: 100%;
+    }
+}
+
+        .avx-reporte-resumen {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .avx-reporte-resumen .panel-summary-card strong {
+            font-size: clamp(1.1rem, 1.8vw, 1.75rem);
+            overflow-wrap: anywhere;
+        }
+
+        .avx-reporte-graficos {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .avx-reporte-graficos > * {
+            min-width: 0;
+        }
+
+        .avx-reporte-grafico {
+            padding: 20px 24px 24px;
+        }
+
+        .avx-reporte-lienzo {
+            position: relative;
+            width: 100%;
+            height: 300px;
+        }
+
+        .avx-reporte-vacio {
+            padding: 32px 16px;
+            text-align: center;
+            color: var(--panel-text-soft);
+            font-size: 0.82rem;
+            line-height: 1.7;
+        }
+
+        .avx-reporte-vacio[hidden] {
+            display: none;
+        }
+
+        .avx-reporte-nota {
+            margin-top: 16px;
+            color: var(--panel-text-soft);
+            font-size: 0.74rem;
+            line-height: 1.6;
+        }
+
+        .avx-reporte-ranking {
+            padding: 22px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .avx-reporte-modelo {
+            display: grid;
+            gap: 9px;
+        }
+
+        .avx-reporte-modelo-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            color: var(--panel-text);
+            font-size: 0.82rem;
+        }
+
+        .avx-reporte-modelo-info strong {
+            color: var(--panel-accent);
+            font-weight: 800;
+        }
+
+        .avx-reporte-barra {
+            height: 9px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: var(--panel-surface-alt);
+        }
+
+        .avx-reporte-barra span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(
+                90deg,
+                var(--panel-primary),
+                var(--panel-accent)
+            );
+        }
+
+        .avx-reporte-alcance {
+            margin-bottom: 20px;
+            color: var(--panel-text-soft);
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 1100px) {
+            .avx-reporte-resumen {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .avx-reporte-graficos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .avx-reporte-resumen {
+                grid-template-columns: 1fr;
+            }
+
+            .avx-reporte-grafico {
+                padding: 16px;
+            }
+
+            .avx-reporte-lienzo {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="panel-shell">
+
+    <%- include("../partials/sidebar") %>
+
+    <div class="panel-content-wrapper">
+
+        <%- include("../partials/header") %>
+
+        <main class="panel-main avx-reportes">
+
+            <!-- ENCABEZADO -->
+
+            <section class="panel-module-hero">
+
+                <div>
+
+                    <span class="panel-module-badge">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Centro de análisis
+                    </span>
+
+                    <h2>
+                        Reportes de
+                        <span><%= agencia.nombre %></span>
+                    </h2>
+
+                    <p>
+                        Analiza reservaciones, cobros confirmados,
+                        vehículos y actividad de tu agencia.
+                    </p>
+
+                </div>
+
+                <!-- FILTROS DEL MÓDULO REPORTES -->
+
+
+            </section>
+
+            <form
+    action="/panel/reportes"
+    method="GET"
+    class="avx-reporte-filtros"
+    aria-label="Filtros de reportes"
+>
+
+    <div class="avx-filtro-campo">
+
+        <label for="avx-periodo">
+            Período del reporte
+        </label>
+
+        <select
+            name="periodo"
+            id="avx-periodo"
+        >
+
+            <option
+                value="historico"
+                <%= filtros.periodo === "historico" ? "selected" : "" %>
+            >
+                Histórico completo
+            </option>
+
+            <option
+                value="hoy"
+                <%= filtros.periodo === "hoy" ? "selected" : "" %>
+            >
+                Hoy
+            </option>
+
+            <option
+                value="semana"
+                <%= filtros.periodo === "semana" ? "selected" : "" %>
+            >
+                Esta semana
+            </option>
+
+            <option
+                value="mes"
+                <%= filtros.periodo === "mes" ? "selected" : "" %>
+            >
+                Este mes
+            </option>
+
+            <option
+                value="anio"
+                <%= filtros.periodo === "anio" ? "selected" : "" %>
+            >
+                Este año
+            </option>
+
+            <option
+                value="ultimos6"
+                <%= filtros.periodo === "ultimos6" ? "selected" : "" %>
+            >
+                Últimos 6 meses
+            </option>
+
+            <option
+                value="personalizado"
+                <%= filtros.periodo === "personalizado" ? "selected" : "" %>
+            >
+                Personalizado
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="avx-filtro-fechas">
+
+        <div class="avx-filtro-campo">
+
+            <label for="avx-fecha-desde">
+                Desde
+            </label>
+
+            <input
+                type="date"
+                name="fecha_desde"
+                id="avx-fecha-desde"
+                value="<%= filtros.periodo === 'personalizado' ? filtros.fechaDesde : '' %>"
+            >
+
+        </div>
+
+        <div class="avx-filtro-campo">
+
+            <label for="avx-fecha-hasta">
+                Hasta
+            </label>
+
+            <input
+                type="date"
+                name="fecha_hasta"
+                id="avx-fecha-hasta"
+                value="<%= filtros.periodo === 'personalizado' ? filtros.fechaHasta : '' %>"
+            >
+
+        </div>
+
+    </div>
+
+    <button
+        type="submit"
+        class="panel-action-primary avx-filtro-boton"
+    >
+        <i class="fa-solid fa-filter"></i>
+        Aplicar filtros
+    </button>
+
+</form>
+
+            <p class="avx-reporte-alcance">
+                <i class="fa-solid fa-circle-info"></i>
+                Los cobros y gráficos corresponden al período seleccionado.
+                La disponibilidad y la flota muestran su estado actual.
+            </p>
+
+            <!-- INDICADORES -->
+
+            <%
+               const indicadores = [
+    {
+        titulo: "Cobros en USD",
+        valor: "US$ " + Number(resumen.ingresosUSD)
+            .toLocaleString("es-DO", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }),
+        icono: "fa-dollar-sign",
+        detalle: "Pagos confirmados"
+    },
+    {
+        titulo: "Cobros en DOP",
+        valor: "RD$ " + Number(resumen.ingresosDOP)
+            .toLocaleString("es-DO", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }),
+        icono: "fa-wallet",
+        detalle: "Pagos confirmados"
+    },
+    {
+        titulo: "Disponibles",
+        valor: resumen.vehiculosDisponibles,
+        icono: "fa-key",
+        detalle: "Unidades disponibles ahora"
+    },
+    {
+        titulo: "Flota total",
+        valor: resumen.totalVehiculos,
+        icono: "fa-warehouse",
+        detalle: "Unidades registradas"
+    }
+];
+            %>
+
+            <section class="panel-summary-grid avx-reporte-resumen">
+
+                <% indicadores.forEach((indicador) => { %>
+
+                    <article class="panel-summary-card">
+
+                        <div class="panel-summary-icon">
+                            <i class="fa-solid <%= indicador.icono %>"></i>
+                        </div>
+
+                        <small><%= indicador.titulo %></small>
+
+                        <strong><%= indicador.valor %></strong>
+
+                        <span><%= indicador.detalle %></span>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+            <!-- GRÁFICOS -->
+
+            <section class="avx-reporte-graficos">
+
+                <article class="panel-units-card">
+
+                    <div class="panel-units-header">
+                        <span>Evolución de reservaciones</span>
+
+<h3>
+    Reservaciones del período seleccionado
+</h3>
+
+<p>
+    Solicitudes registradas por
+    <%= graficoReservaciones.granularidad %>.
+</p>
+                    </div>
+
+                    <div class="avx-reporte-grafico">
+
+                        <div class="avx-reporte-lienzo">
+
+                            <canvas
+                                id="avx-grafico-reservaciones"
+                                data-serie="<%= graficoReservacionesJson %>"
+                                role="img"
+                                aria-label="Evolución mensual de reservaciones"
+                            ></canvas>
+
+                        </div>
+
+                        <p
+                            class="avx-reporte-vacio"
+                            id="avx-mensaje-reservaciones"
+                            hidden
+                        ></p>
+
+                        <p class="avx-reporte-nota">
+                            La línea representa reservaciones creadas
+durante el período seleccionado,
+no ingresos financieros.
+
+<% if (graficoReservaciones.recortado) { %>
+    La visualización se limita a los últimos
+    120 meses del período.
+<% } %>
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <article class="panel-units-card">
+
+                    <div class="panel-units-header">
+                        <span>Distribución</span>
+                        <h3>Estados de reservaciones</h3>
+                        <p>Participación sobre el histórico total.</p>
+                    </div>
+
+                    <div class="avx-reporte-grafico">
+
+                        <div class="avx-reporte-lienzo">
+
+                            <canvas
+                                id="avx-grafico-estados"
+                                data-serie="<%= graficoEstadosJson %>"
+                                role="img"
+                                aria-label="Distribución de estados de reservación"
+                            ></canvas>
+
+                        </div>
+
+                        <p
+                            class="avx-reporte-vacio"
+                            id="avx-mensaje-estados"
+                            hidden
+                        ></p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- MODELOS MÁS SOLICITADOS -->
+
+            <section class="panel-units-card">
+
+                <div class="panel-units-header">
+
+                    <span>Rendimiento del catálogo</span>
+
+                    <h3>Modelos más solicitados</h3>
+
+                    <p>
+                        Los cinco modelos con más reservaciones
+                        registradas en la agencia.
+                    </p>
+
+                </div>
+
+                <div class="avx-reporte-ranking">
+
+                    <% if (modelosMasReservados.length) { %>
+
+                        <%
+                            const maximo = Math.max(
+                                1,
+                                ...modelosMasReservados.map(
+                                    modelo => Number(modelo.total_reservaciones)
+                                )
+                            );
+                        %>
+
+                        <% modelosMasReservados.forEach((modelo, posicion) => { %>
+
+                            <div class="avx-reporte-modelo">
+
+                                <div class="avx-reporte-modelo-info">
+
+                                    <span>
+                                        <%= posicion + 1 %>.
+                                        <%= modelo.marca %>
+                                        <%= modelo.nombre %>
+                                    </span>
+
+                                    <strong>
+                                        <%= Number(modelo.total_reservaciones) %>
+                                    </strong>
+
+                                </div>
+
+                                <div class="avx-reporte-barra">
+
+                                    <span
+                                    data-porcentaje="<%= Math.round(
+                                         Number(modelo.total_reservaciones)
+                                         / maximo * 100
+                                         ) %>"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+                        <% }); %>
+
+                    <% } else { %>
+
+                        <p class="avx-reporte-vacio">
+                            Todavía no hay modelos con reservaciones.
+                        </p>
+
+                    <% } %>
+
+                </div>
+
+                <div class="avx-reporte-ranking">
+                    <p class="avx-reporte-nota">
+                        Se cuentan las reservaciones registradas,
+                        incluidas las que posteriormente fueron
+                        rechazadas o canceladas.
+                    </p>
+                </div>
+
+            </section>
+
+            <% if (ingresosConfirmados.otrasMonedas.length) { %>
+
+                <section class="panel-units-card">
+
+                    <div class="panel-units-header">
+                        <span>Otras monedas</span>
+                        <h3>Cobros confirmados adicionales</h3>
+                    </div>
+
+                    <div class="avx-reporte-ranking">
+
+                        <% ingresosConfirmados.otrasMonedas.forEach((fila) => { %>
+
+                            <p>
+                                <strong><%= fila.moneda %>:</strong>
+                                <%= Number(fila.total).toLocaleString(
+                                    "es-DO",
+                                    {
+                                        minimumFractionDigits: 2,
+                                        maximumFractionDigits: 2
+                                    }
+                                ) %>
+                            </p>
+
+                        <% }); %>
+
+                    </div>
+
+                </section>
+
+            <% } %>
+
+            <footer class="panel-footer">
+                <span><%= agencia.nombre %></span>
+                <span>
+                    AVYNEXO Platform ·
+                    © <%= new Date().getFullYear() %>
+                </span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="/js/panel.js"></script>
+
+<script>
+    document.querySelectorAll(
+        ".avx-reporte-barra span[data-porcentaje]"
+    ).forEach((barra) => {
+
+        const porcentaje = Number(
+            barra.dataset.porcentaje
+        );
+
+        barra.style.width =
+            `${Math.min(100, Math.max(0, porcentaje))}%`;
+
+    });
+</script>
+
+<script
+    defer
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"
+></script>
+
+<script defer src="/js/panel-reportes.js"></script>
+
+</body>
+</html>

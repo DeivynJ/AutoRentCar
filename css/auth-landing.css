@@ -1,0 +1,1041 @@
+/* ================================================
+   AVYNEXO - LANDING COMERCIAL
+   Diseño integrado con el login original
+================================================ */
+
+/* ================================================
+   BARRA SUPERIOR
+================================================ */
+
+.landing-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border-bottom: 1px solid #e4e4e7;
+
+    backdrop-filter: blur(12px);
+}
+
+.landing-nav {
+    max-width: 1180px;
+    min-height: 76px;
+
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+/* LOGO */
+
+.landing-brand {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #18181b;
+
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.landing-brand img {
+    width: 46px;
+    height: 46px;
+
+    object-fit: contain;
+}
+
+/* NAVEGACIÓN */
+
+.landing-nav-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+}
+
+.landing-nav-login {
+    color: #52525b;
+
+    font-size: 0.73rem;
+    font-weight: 700;
+
+    transition: color 0.25s ease;
+}
+
+.landing-nav-login:hover {
+    color: #16a34a;
+}
+
+/* BOTÓN ME INTERESA */
+
+.landing-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 13px 20px;
+
+    border-radius: 12px;
+
+    color: #ffffff;
+    background: #18181b;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.landing-nav-cta:hover {
+    background: #16a34a;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(22, 163, 74, 0.20);
+}
+
+/* ================================================
+   LOGIN ORIGINAL
+================================================ */
+
+.auth-pagina {
+    min-height: calc(100vh - 76px);
+
+    padding: 45px 24px 70px;
+}
+
+.auth-contenedor {
+    margin: 0 auto;
+}
+
+/* DESPLAZAMIENTO A SECCIONES */
+
+#acceso,
+#planes {
+    scroll-margin-top: 90px;
+}
+
+/* ================================================
+   SECCIÓN DE PLANES
+================================================ */
+
+.landing-planes {
+    padding: 95px 24px 110px;
+
+    background: #f8faf9;
+
+    border-top: 1px solid #e4e4e7;
+}
+
+.landing-planes-inner {
+    max-width: 1180px;
+
+    margin: 0 auto;
+}
+
+/* ENCABEZADO */
+
+.landing-planes-heading {
+    max-width: 750px;
+
+    margin: 0 auto 50px;
+
+    text-align: center;
+}
+
+.landing-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: #15803d;
+
+    font-size: 0.70rem;
+    font-weight: 800;
+
+    letter-spacing: 0.13em;
+}
+
+.landing-planes-heading h2 {
+    margin-bottom: 18px;
+
+    color: #18181b;
+
+    font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+.landing-planes-heading p {
+    color: #71717a;
+
+    font-size: 0.82rem;
+
+    line-height: 1.8;
+}
+
+/* ================================================
+   TARJETAS
+================================================ */
+
+.landing-planes-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 24px;
+}
+
+.landing-plan {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 35px 28px 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e4e7;
+    border-radius: 22px;
+
+    box-shadow:
+        0 12px 38px rgba(24, 24, 27, 0.05);
+
+    animation:
+        landingEntrada 0.7s ease both;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.landing-plan:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.landing-plan:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+/* ANIMACIÓN HOVER */
+
+.landing-plan:hover {
+    transform: translateY(-9px);
+
+    border-color: #86efac;
+
+    box-shadow:
+        0 22px 48px rgba(24, 24, 27, 0.12);
+}
+
+/* PLAN DESTACADO */
+
+.landing-plan-featured {
+    border: 2px solid #16a34a;
+}
+
+.landing-plan-popular {
+    position: absolute;
+
+    top: -17px;
+    right: 22px;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    background: #16a34a;
+    color: #ffffff;
+
+    font-size: 0.62rem;
+    font-weight: 800;
+}
+
+/* ÍCONOS */
+
+.landing-plan-icon {
+    display: grid;
+    place-items: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin-bottom: 25px;
+
+    border-radius: 16px;
+
+    background: #dcfce7;
+    color: #15803d;
+
+    font-size: 1.2rem;
+}
+
+/* TEXTO */
+
+.landing-plan-kicker {
+    color: #15803d;
+
+    font-size: 0.70rem;
+    font-weight: 700;
+}
+
+.landing-plan h3 {
+    margin: 8px 0 15px;
+
+    color: #18181b;
+
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.landing-plan > p {
+    min-height: 95px;
+
+    color: #71717a;
+
+    font-size: 0.76rem;
+    line-height: 1.75;
+}
+
+/* BENEFICIOS */
+
+.landing-plan ul {
+    display: grid;
+
+    gap: 15px;
+
+    margin: 25px 0 34px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.landing-plan li {
+    position: relative;
+
+    padding-left: 25px;
+
+    color: #3f3f46;
+
+    font-size: 0.72rem;
+    line-height: 1.6;
+}
+
+.landing-plan li::before {
+    content: "✓";
+
+    position: absolute;
+
+    left: 0;
+
+    color: #16a34a;
+
+    font-weight: 900;
+}
+
+/* ================================================
+   BOTÓN WHATSAPP
+================================================ */
+
+.landing-plan-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: auto;
+
+    padding: 15px 12px;
+
+    border-radius: 12px;
+
+    background: #18181b;
+    color: #ffffff;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    text-align: center;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.landing-plan-button:hover {
+    background: #16a34a;
+
+    transform: translateY(-2px);
+}
+
+.landing-plan-featured .landing-plan-button {
+    background: #16a34a;
+}
+
+.landing-plan-featured .landing-plan-button:hover {
+    background: #15803d;
+}
+
+/* ================================================
+   FOOTER
+================================================ */
+
+.landing-footer {
+    padding: 26px 15px;
+
+    background: #ffffff;
+
+    color: #71717a;
+
+    text-align: center;
+
+    font-size: 0.65rem;
+}
+
+/* ================================================
+   ANIMACIONES
+================================================ */
+
+@keyframes landingEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================
+   RESPONSIVE
+================================================ */
+
+@media (max-width: 950px) {
+
+    .landing-planes-grid {
+        grid-template-columns: 1fr;
+
+        max-width: 580px;
+
+        margin: 0 auto;
+    }
+
+    .landing-plan > p {
+        min-height: auto;
+    }
+
+    .auth-pagina {
+        padding: 30px 24px 60px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .landing-nav {
+        min-height: 68px;
+
+        padding: 0 16px;
+    }
+
+    .landing-brand {
+        gap: 7px;
+
+        font-size: 0.78rem;
+    }
+
+    .landing-brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .landing-nav-actions {
+        gap: 10px;
+    }
+
+    .landing-nav-login {
+        display: none;
+    }
+
+    .landing-nav-cta {
+        padding: 11px 14px;
+
+        font-size: 0.65rem;
+    }
+
+    .auth-pagina {
+        min-height: auto;
+
+        padding: 0 0 38px;
+    }
+
+    .auth-contenedor {
+        min-height: auto;
+    }
+
+    .landing-planes {
+        padding: 75px 18px 85px;
+    }
+
+    .landing-planes-heading {
+        margin-bottom: 40px;
+    }
+
+    .landing-plan {
+        padding: 33px 23px 26px;
+    }
+
+}
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .landing-plan {
+        animation: none;
+    }
+
+    .landing-plan:hover,
+    .landing-nav-cta:hover,
+    .landing-plan-button:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================================
+   AVYNEXO - LOGIN A PANTALLA COMPLETA
+   Ajustes exclusivos de la pantalla de acceso
+========================================================= */
+
+/* PÁGINA PRINCIPAL */
+
+body.avynexo-login-body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    background: #ffffff;
+}
+
+body.avynexo-login-body .auth-pagina {
+    display: block;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 0;
+    overflow: visible;
+}
+
+/* ELIMINAR DECORACIONES EXTERNAS */
+
+body.avynexo-login-body .auth-decoracion {
+    display: none;
+}
+
+/* CONTENEDOR COMPLETO */
+
+body.avynexo-login-body .auth-contenedor {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(0, 0.95fr);
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   PANEL IZQUIERDO
+========================================================= */
+
+body.avynexo-login-body .auth-panel-marca {
+    min-width: 0;
+
+    padding: clamp(32px, 4vw, 70px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* CONTENIDO CENTRADO VERTICALMENTE */
+
+body.avynexo-login-body .auth-marca-contenido {
+    width: 100%;
+    max-width: 650px;
+
+    margin: auto 0;
+}
+
+/* TÍTULO PRINCIPAL */
+
+body.avynexo-login-body .auth-marca-contenido h1 {
+    max-width: 630px;
+
+    font-size: clamp(2rem, 3.2vw, 3.4rem);
+
+    line-height: 1.12;
+}
+
+/* BENEFICIOS */
+
+body.avynexo-login-body .auth-beneficios {
+    max-width: 610px;
+}
+
+/* =========================================================
+   BOTÓN ME INTERESA
+========================================================= */
+
+body.avynexo-login-body .auth-me-interesa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 28px;
+    padding: 15px 24px;
+
+    border-radius: 12px;
+
+    background: #16a34a;
+    color: #ffffff;
+
+    font-size: 0.78rem;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 8px 24px rgba(22, 163, 74, 0.18);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+body.avynexo-login-body .auth-me-interesa:hover {
+    background: #15803d;
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 28px rgba(22, 163, 74, 0.28);
+}
+
+body.avynexo-login-body .auth-me-interesa i {
+    transition: transform 0.25s ease;
+}
+
+body.avynexo-login-body .auth-me-interesa:hover i {
+    transform: translateX(4px);
+}
+
+body.avynexo-login-body .auth-me-interesa:focus-visible {
+    outline: 3px solid #86efac;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   PANEL DERECHO - FORMULARIO
+========================================================= */
+
+body.avynexo-login-body .auth-panel-formulario {
+    min-width: 0;
+
+    padding:
+        clamp(28px, 3.5vw, 60px)
+        clamp(24px, 4vw, 75px);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* MANTENER ESCALA ORIGINAL DEL LOGIN */
+
+body.avynexo-login-body .auth-formulario-contenido {
+    width: min(420px, 100%);
+    margin: auto;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 960px) {
+
+    body.avynexo-login-body .auth-contenedor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.avynexo-login-body .auth-panel-marca {
+        min-height: 420px;
+
+        padding: 38px 32px;
+    }
+
+    body.avynexo-login-body .auth-marca-contenido {
+        margin: 35px 0;
+    }
+
+    body.avynexo-login-body .auth-panel-formulario {
+        min-height: 600px;
+
+        padding: 45px 32px;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE - MÓVIL
+========================================================= */
+
+@media (max-width: 650px) {
+
+    body.avynexo-login-body .auth-panel-marca {
+        min-height: auto;
+
+        padding: 32px 22px 38px;
+    }
+
+    body.avynexo-login-body .auth-marca-contenido {
+        margin: 26px 0 12px;
+    }
+
+    body.avynexo-login-body .auth-marca-contenido h1 {
+        font-size: 1.8rem;
+    }
+
+    body.avynexo-login-body .auth-beneficios {
+        display: none;
+    }
+
+    body.avynexo-login-body .auth-me-interesa {
+        width: 100%;
+
+        margin-top: 25px;
+        padding: 15px 20px;
+    }
+
+    body.avynexo-login-body .auth-panel-formulario {
+        min-height: auto;
+
+        padding: 40px 22px;
+    }
+
+    body.avynexo-login-body .auth-formulario-contenido {
+        margin: 20px auto;
+    }
+
+}
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.avynexo-login-body .auth-me-interesa,
+    body.avynexo-login-body .auth-me-interesa i {
+        transition: none;
+    }
+
+    body.avynexo-login-body .auth-me-interesa:hover,
+    body.avynexo-login-body .auth-me-interesa:hover i {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================================
+   AVYNEXO - AJUSTES FINALES DE TIPOGRAFÍA DEL LOGIN
+========================================================= */
+
+/* PANEL IZQUIERDO */
+
+body.avynexo-login-body .auth-marca-contenido {
+    max-width: 600px;
+}
+
+body.avynexo-login-body .auth-subtitulo {
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+body.avynexo-login-body .auth-marca-contenido h1 {
+    max-width: 590px;
+
+    font-size: clamp(1.9rem, 2.65vw, 3rem);
+    font-weight: 800;
+
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+
+    margin-bottom: 22px;
+}
+
+body.avynexo-login-body .auth-marca-contenido > p {
+    max-width: 550px;
+
+    font-size: 0.86rem;
+    line-height: 1.75;
+
+    color: #c0cad8;
+}
+
+/* TARJETAS PEQUEÑAS DE BENEFICIOS */
+
+body.avynexo-login-body .auth-beneficios {
+    max-width: 570px;
+
+    margin-top: 28px;
+    gap: 12px;
+}
+
+body.avynexo-login-body .auth-beneficios article {
+    padding: 13px 15px;
+}
+
+body.avynexo-login-body .auth-beneficios strong {
+    font-size: 0.76rem;
+    line-height: 1.4;
+}
+
+body.avynexo-login-body .auth-beneficios span {
+    font-size: 0.68rem;
+    line-height: 1.55;
+}
+
+/* BOTÓN COMERCIAL */
+
+body.avynexo-login-body .auth-me-interesa {
+    margin-top: 26px;
+    padding: 15px 26px;
+
+    font-size: 0.76rem;
+    letter-spacing: 0.01em;
+}
+
+/* =========================================================
+   PANEL DERECHO - FORMULARIO
+========================================================= */
+
+body.avynexo-login-body .auth-formulario-contenido {
+    width: min(420px, 100%);
+}
+
+body.avynexo-login-body .auth-formulario-encabezado h2 {
+    font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+    font-weight: 800;
+
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+body.avynexo-login-body .auth-formulario-encabezado p {
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+body.avynexo-login-body .auth-campo label {
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+body.avynexo-login-body .auth-input-contenedor input {
+    font-size: 0.80rem;
+}
+
+body.avynexo-login-body .auth-boton {
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+body.avynexo-login-body .auth-seguridad p {
+    font-size: 0.67rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   ADAPTACIÓN A TABLET Y MÓVIL
+========================================================= */
+
+@media (max-width: 960px) {
+
+    body.avynexo-login-body .auth-marca-contenido h1 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    body.avynexo-login-body .auth-marca-contenido h1 {
+        font-size: 1.75rem;
+        line-height: 1.18;
+    }
+
+    body.avynexo-login-body .auth-marca-contenido > p {
+        font-size: 0.78rem;
+    }
+
+    body.avynexo-login-body .auth-formulario-encabezado h2 {
+        font-size: 1.65rem;
+    }
+
+}
+
+
+/* =========================================================
+   AVYNEXO - PÁGINA INDEPENDIENTE DE PLANES
+========================================================= */
+
+body.avynexo-planes-body .landing-planes {
+    min-height: calc(100vh - 68px);
+    padding: 65px 24px 80px;
+}
+
+/* ENLACE VOLVER */
+
+.landing-planes-volver {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 45px;
+
+    color: #52525b;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    transition: color 0.25s ease;
+}
+
+.landing-planes-volver:hover {
+    color: #16a34a;
+}
+
+/* TÍTULO GENERAL */
+
+body.avynexo-planes-body
+.landing-planes-heading h1 {
+    margin-bottom: 15px;
+
+    color: #18181b;
+
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+/* TÍTULOS DE LAS TARJETAS */
+
+body.avynexo-planes-body
+.landing-plan h2 {
+    margin: 8px 0 15px;
+
+    color: #18181b;
+
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+/* NOTA COMERCIAL */
+
+.landing-planes-nota {
+    max-width: 750px;
+
+    margin: 35px auto 0;
+
+    color: #71717a;
+
+    font-size: 0.70rem;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+/* MÓVILES */
+
+@media (max-width: 650px) {
+
+    body.avynexo-planes-body .landing-planes {
+        padding: 32px 18px 65px;
+    }
+
+    .landing-planes-volver {
+        margin-bottom: 40px;
+    }
+
+}
+/* =========================================================
+   AVYNEXO - CORRECCIÓN DE MOVIMIENTO AL REFRESCAR
+   Evita desplazamiento y parpadeo de los paneles
+========================================================= */
+
+/* CONTENEDOR PRINCIPAL: SIN ANIMACIÓN DE ENTRADA */
+
+body.avynexo-login-body .auth-contenedor {
+    animation: none;
+    transform: none;
+    opacity: 1;
+}
+
+/* PANEL IZQUIERDO: POSICIÓN ESTABLE DESDE EL INICIO */
+
+body.avynexo-login-body .auth-panel-marca {
+    animation: none;
+    transform: none;
+    opacity: 1;
+}

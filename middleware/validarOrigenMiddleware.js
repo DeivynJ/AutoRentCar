@@ -1,5 +1,6 @@
+
 /* =========================================================
-   AUTORENTCAR - VALIDACIÓN DE ORIGEN
+   AVYNEXO - VALIDACIÓN DE ORIGEN POR DOMINIO
 ========================================================= */
 
 const METODOS_SEGUROS =
@@ -9,33 +10,44 @@ const METODOS_SEGUROS =
         "OPTIONS"
     ]);
 
-
 /* =========================================================
-   NORMALIZAR ORIGEN
+   NORMALIZAR ORIGEN HTTP / HTTPS
 ========================================================= */
 
 function normalizarOrigen(
     valor
 ) {
 
-    if (!valor) {
+    if (
+        !valor ||
+        typeof valor !== "string"
+    ) {
 
         return null;
 
     }
 
-
     try {
 
         const url =
             new URL(
-                String(valor)
-                    .trim()
+                valor.trim()
             );
 
+        if (
+            (
+                url.protocol !== "https:" &&
+                url.protocol !== "http:"
+            ) ||
+            url.username ||
+            url.password
+        ) {
+
+            return null;
+
+        }
 
         return url.origin;
-
 
     } catch {
 
@@ -45,77 +57,76 @@ function normalizarOrigen(
 
 }
 
-
 /* =========================================================
-   OBTENER ORÍGENES PERMITIDOS
+   OBTENER ORIGEN DE LA SOLICITUD ACTUAL
 ========================================================= */
 
-function obtenerOrigenesPermitidos() {
+function obtenerOrigenSolicitudActual(
+    req
+) {
 
-    const origenes =
-        new Set();
+    const protocolo =
+        String(
+            req.protocol || ""
+        ).toLowerCase();
 
-
-    const appUrl =
-        normalizarOrigen(
-            process.env.APP_URL
+    const host =
+        req.get(
+            "host"
         );
-
-
-    const publicUrl =
-        normalizarOrigen(
-            process.env.PUBLIC_URL
-        );
-
-
-    if (appUrl) {
-
-        origenes.add(
-            appUrl
-        );
-
-    }
-
-
-    if (publicUrl) {
-
-        origenes.add(
-            publicUrl
-        );
-
-    }
-
 
     if (
-        process.env.NODE_ENV !==
-        "production"
+        !["http", "https"].includes(
+            protocolo
+        ) ||
+        typeof host !== "string" ||
+        !host.trim() ||
+        /[\s\/@?#\\]/.test(host)
     ) {
 
-        const puerto =
-            Number(
-                process.env.PORT
-            ) || 3000;
-
-
-        origenes.add(
-            `http://localhost:${puerto}`
-        );
-
-
-        origenes.add(
-            `http://127.0.0.1:${puerto}`
-        );
+        return null;
 
     }
 
+    try {
 
-    return origenes;
+        const url =
+            new URL(
+                `${protocolo}://${host}`
+            );
+
+        const hostname =
+            String(
+                req.hostname || ""
+            )
+                .toLowerCase()
+                .replace(/\.$/, "");
+
+        const hostnameHost =
+            url.hostname
+                .toLowerCase()
+                .replace(/\.$/, "");
+
+        if (
+            hostname !== hostnameHost
+        ) {
+
+            return null;
+
+        }
+
+        return url.origin;
+
+    } catch {
+
+        return null;
+
+    }
 
 }
 
-
 /* =========================================================
-   VALIDAR ORIGEN
+   VALIDAR ORIGEN DE LA SOLICITUD
 ========================================================= */
 
 function validarOrigenMismaAplicacion(
@@ -123,6 +134,8 @@ function validarOrigenMismaAplicacion(
     res,
     next
 ) {
+
+    /* MÉTODOS SEGUROS */
 
     if (
         METODOS_SEGUROS.has(
@@ -134,48 +147,25 @@ function validarOrigenMismaAplicacion(
 
     }
 
+    /* ================================================
+       VALIDAR CONTEXTO DEL DOMINIO
+    ================================================= */
 
-    const origenesPermitidos =
-        obtenerOrigenesPermitidos();
-
-
-    const origin =
-        req.get(
-            "origin"
-        );
-
-
-    let origenSolicitud =
-        normalizarOrigen(
-            origin
-        );
-
-
-    /*
-     * Si Origin no está disponible,
-     * utilizamos Referer como respaldo.
-     */
-
-    if (!origenSolicitud) {
-
-        const referer =
-            req.get(
-                "referer"
-            );
-
-
-        origenSolicitud =
-            normalizarOrigen(
-                referer
-            );
-
-    }
-
+    const contexto =
+        req.contextoDominio;
 
     if (
-        !origenSolicitud ||
-        !origenesPermitidos.has(
-            origenSolicitud
+        !contexto ||
+        ![
+            "local",
+            "plataforma",
+            "agencia"
+        ].includes(
+            contexto.tipo
+        ) ||
+        (
+            contexto.tipo === "agencia" &&
+            !contexto.agencia
         )
     ) {
 
@@ -187,11 +177,61 @@ function validarOrigenMismaAplicacion(
 
     }
 
+    /* ================================================
+       COMPROBAR ORIGEN EXACTO
+    ================================================= */
+
+    const origenDestino =
+        obtenerOrigenSolicitudActual(
+            req
+        );
+
+    const origenRecibido =
+        req.get(
+            "origin"
+        );
+
+    /*
+     * Utilizar Referer solamente cuando
+     * Origin no está presente.
+     *
+     * Un Origin inválido nunca debe
+     * sustituirse por Referer.
+     */
+
+    const origenFuente =
+        origenRecibido !== undefined &&
+        origenRecibido !== null
+
+            ? normalizarOrigen(
+                origenRecibido
+            )
+
+            : normalizarOrigen(
+                req.get("referer")
+            );
+
+    /* ================================================
+       RECHAZAR ORÍGENES DIFERENTES
+    ================================================= */
+
+    if (
+        !origenDestino ||
+        !origenFuente ||
+        origenDestino !== origenFuente
+    ) {
+
+        return res
+            .status(403)
+            .send(
+                "La solicitud fue rechazada por seguridad."
+            );
+
+    }
 
     return next();
 
 }
-
 
 /* =========================================================
    EXPORTACIONES

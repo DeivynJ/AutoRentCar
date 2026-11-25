@@ -3093,12 +3093,124 @@ async function actualizarUnidadPanel(
 
 }
 
+
+/* =========================================================
+   AVYNEXO - INVENTARIO GENERAL DE VEHÍCULOS
+========================================================= */
+
+async function mostrarVehiculosPanel(req, res) {
+
+    let conexion;
+
+    try {
+
+        const agenciaId = Number(req.agencia?.id);
+
+        if (
+            !Number.isInteger(agenciaId) ||
+            agenciaId <= 0
+        ) {
+            return res.status(403).send(
+                "No fue posible identificar la agencia."
+            );
+        }
+
+        conexion = await pool.getConnection();
+
+        const unidades = await conexion.query(
+            `
+            SELECT
+                v.id,
+                v.modelo_id,
+                v.codigo_interno,
+                v.placa,
+                v.vin,
+                v.color,
+                v.kilometraje,
+                v.estado,
+
+                m.nombre AS modelo_nombre,
+                m.marca,
+                m.anio,
+
+                s.nombre AS sucursal_nombre
+
+            FROM vehiculos v
+
+            INNER JOIN modelos_vehiculos m
+                ON m.id = v.modelo_id
+                AND m.agencia_id = v.agencia_id
+
+            INNER JOIN sucursales s
+                ON s.id = v.sucursal_id
+                AND s.agencia_id = v.agencia_id
+
+            WHERE v.agencia_id = ?
+
+            ORDER BY v.id DESC
+            `,
+            [agenciaId]
+        );
+
+        const contarEstado = (estado) =>
+            unidades.filter(
+                unidad => unidad.estado === estado
+            ).length;
+
+        const resumen = {
+            total: unidades.length,
+            disponibles: contarEstado("disponible"),
+            reservadas: contarEstado("reservado"),
+            alquiladas: contarEstado("alquilado"),
+            mantenimiento: contarEstado("mantenimiento"),
+            inactivas: contarEstado("inactivo")
+        };
+
+        return res.render(
+            "panel/vehiculos/index",
+            {
+                titulo: "Vehículos",
+                subtituloPagina: "Inventario general",
+                paginaActual: "vehiculos",
+
+                usuario: req.usuarioAgencia,
+                agencia: req.agencia,
+                suscripcion: req.suscripcion,
+                plan: req.plan,
+
+                unidades,
+                resumen
+            }
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Error cargando inventario de vehículos:",
+            error
+        );
+
+        return res.status(500).send(
+            "No fue posible cargar el inventario."
+        );
+
+    } finally {
+
+        if (conexion) {
+            conexion.release();
+        }
+
+    }
+
+}
+
 /* =========================================================
    EXPORTACIONES
 ========================================================= */
 
 module.exports =
 {
+    mostrarVehiculosPanel,
 
     mostrarUnidadesModeloPanel,
 

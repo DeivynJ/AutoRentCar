@@ -1,3 +1,9 @@
+<!-- AVYNEXO - SEGURIDAD DE SESIÓN -->
+<script
+    defer
+    src="/js/sesion-aviso.js"
+></script>
+
 <header class="panel-topbar">
 
     <div class="panel-topbar-left">
@@ -129,7 +135,8 @@
         ============================================== -->
 
         <a
-            href="/index.html?agencia=<%= encodeURIComponent(agencia.slug) %>"
+            href="https://<%= encodeURIComponent(agencia.slug) %>.avynexo.com/"
+
             class="panel-site-button"
             target="_blank"
             rel="noopener"

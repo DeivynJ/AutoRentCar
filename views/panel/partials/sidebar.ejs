@@ -196,17 +196,20 @@
 </a>
 
 
-            <span class="panel-nav-link panel-nav-disabled">
+<a
+    href="/panel/vehiculos"
+    class="panel-nav-link <%= paginaActual === 'vehiculos' ? 'activo' : '' %>"
+>
 
-                <span class="panel-nav-icon">
-                    <i class="fa-solid fa-warehouse"></i>
-                </span>
+    <span class="panel-nav-icon">
+        <i class="fa-solid fa-warehouse"></i>
+    </span>
 
-                <span class="panel-nav-text">
-                    Vehículos
-                </span>
+    <span class="panel-nav-text">
+        Vehículos
+    </span>
 
-            </span>
+</a>
 
 
             <a
@@ -250,17 +253,24 @@
             </span>
 
 
-            <span class="panel-nav-link panel-nav-disabled">
+            <% if (esAdministradorAgenciaSidebar) { %>
 
-                <span class="panel-nav-icon">
-                    <i class="fa-solid fa-chart-line"></i>
-                </span>
+    <a
+        href="/panel/reportes"
+        class="panel-nav-link <%= paginaActual === 'reportes' ? 'activo' : '' %>"
+    >
 
-                <span class="panel-nav-text">
-                    Reportes
-                </span>
+        <span class="panel-nav-icon">
+            <i class="fa-solid fa-chart-line"></i>
+        </span>
 
-            </span>
+        <span class="panel-nav-text">
+            Reportes
+        </span>
+
+    </a>
+
+<% } %>
 
             <% if (esAdministradorAgenciaSidebar) { %>
 

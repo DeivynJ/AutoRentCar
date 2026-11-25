@@ -15,6 +15,16 @@ const {
     "../middleware/contextoAgenciaMiddleware"
 );
 
+/* =========================================================
+   AVYNEXO - PROTECCIÓN POR SUBDOMINIO
+========================================================= */
+
+const {
+    verificarAgenciaDelSubdominio
+} = require(
+    "../middleware/verificarAgenciaDominioMiddleware"
+);
+
 const {
     cargarNotificacionesAgencia
 } = require(
@@ -26,6 +36,16 @@ const {
     mostrarInicioPanel
 } = require(
     "../controllers/panelController"
+);
+
+/* =========================================================
+   AVYNEXO - REPORTES
+========================================================= */
+
+const {
+    mostrarReportesPanel
+} = require(
+    "../controllers/panelReporteController"
 );
 
 const {
@@ -100,6 +120,8 @@ const {
 );
 
 const {
+    
+    mostrarVehiculosPanel,
 
     mostrarUnidadesModeloPanel,
 
@@ -227,6 +249,8 @@ router.use(
 
     cargarContextoAgencia,
 
+    verificarAgenciaDelSubdominio,
+
     cargarNotificacionesAgencia
 );
 
@@ -238,6 +262,16 @@ router.use(
 router.get(
     "/panel",
     mostrarInicioPanel
+);
+
+/* =========================================================
+   REPORTES DE AGENCIA
+========================================================= */
+
+router.get(
+    "/panel/reportes",
+    requerirAdministradorAgencia,
+    mostrarReportesPanel
 );
 
 /* =========================================================
@@ -448,6 +482,11 @@ router.post(
 /* =========================================================
    UNIDADES FÍSICAS
 ========================================================= */
+
+router.get(
+    "/panel/vehiculos",
+    mostrarVehiculosPanel
+);
 
 router.get(
     "/panel/vehiculos/modelos/:modeloId/unidades",

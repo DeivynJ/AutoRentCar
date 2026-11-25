@@ -10,6 +10,10 @@ const session = require(
     "express-session"
 );
 
+const MariaDbSessionStore = require(
+    "./services/mariaDbSessionStore"
+);
+
 
 /* =========================================================
    VARIABLES DE ENTORNO
@@ -82,6 +86,7 @@ if (
 ========================================================= */
 
 const {
+    pool,
     probarConexion
 } = require(
     "./config/database"
@@ -145,10 +150,36 @@ const {
 );
 
 /* =========================================================
+   AVYNEXO - CONTEXTO DE DOMINIO
+========================================================= */
+
+const {
+    cargarContextoDominio
+} = require(
+    "./middleware/contextoDominioMiddleware"
+);
+
+const {
+    restringirAdminAlDominioPrincipal
+} = require(
+    "./middleware/restringirAdminDominioMiddleware"
+);
+
+/* =========================================================
    APLICACIÓN
 ========================================================= */
 
 const app = express();
+
+/*
+ * Nginx se comunica con Node desde loopback.
+ * Permitimos que Express use correctamente
+ * X-Forwarded-Proto y demás cabeceras del proxy.
+ */
+app.set(
+    "trust proxy",
+    "loopback"
+);
 
 app.disable(
     "x-powered-by"
@@ -257,6 +288,22 @@ app.use(
     )
 );
 
+/* =========================================================
+   AVYNEXO - FAVICON GLOBAL
+========================================================= */
+
+app.get("/favicon.ico", (req, res) => {
+
+    return res.sendFile(
+        path.join(
+            __dirname,
+            "img",
+            "logo",
+            "favicon.ico"
+        )
+    );
+
+});
 
 /* =========================================================
    PARSERS
@@ -272,18 +319,30 @@ app.use(
     express.json()
 );
 
-
 /* =========================================================
-   SESIONES
+   AVYNEXO - TIEMPO MÁXIMO DE INACTIVIDAD
 ========================================================= */
+
+const TIEMPO_INACTIVIDAD_MS =
+    20 * 60 * 1000; 
+
+const sessionStore =
+    new MariaDbSessionStore({
+        pool,
+        ttlMs: TIEMPO_INACTIVIDAD_MS
+    });
 
 app.use(
     session({
-        name:
-            "autorentcar.sid",
 
-        secret:
-            process.env.SESSION_SECRET,
+name:
+    "autorentcar.sid",
+
+store:
+    sessionStore,
+
+secret:
+    process.env.SESSION_SECRET,
 
         resave:
             false,
@@ -301,15 +360,72 @@ app.use(
 
             secure:
                 process.env.NODE_ENV ===
-                "production",
-
-            maxAge:
-                1000 *
-                60 *
-                60 *
-                8
+                "production"
         }
     })
+);
+
+/* =========================================================
+   AVYNEXO - INVALIDAR SESIONES ANTIGUAS
+========================================================= */
+
+app.use((req, res, next) => {
+
+    const sesion = req.session;
+
+    if (!sesion?.usuario) {
+        return next();
+    }
+
+    const duracionAnterior =
+        sesion.cookie?.originalMaxAge;
+
+    /*
+     * Las sesiones creadas anteriormente
+     * podían durar hasta ocho horas.
+     *
+     * Se invalidan para aplicar la nueva
+     * política sin conservar sesiones antiguas.
+     */
+
+    if (
+        typeof duracionAnterior === "number" &&
+        duracionAnterior > TIEMPO_INACTIVIDAD_MS
+    ) {
+
+        return sesion.destroy((error) => {
+
+            if (error) {
+                return next(error);
+            }
+
+            res.clearCookie(
+                "autorentcar.sid",
+                { path: "/" }
+            );
+
+            return res.redirect(
+                303,
+                "/login"
+            );
+
+        });
+
+    }
+
+    return next();
+
+});
+
+/* =========================================================
+   AVYNEXO - IDENTIFICAR DOMINIO DE CADA SOLICITUD
+
+   Debe ejecutarse después de las sesiones
+   y antes de las rutas de la aplicación.
+========================================================= */
+
+app.use(
+    cargarContextoDominio
 );
 
 /* =========================================================
@@ -374,6 +490,19 @@ app.use(
     validarOrigenMismaAplicacion
 );
 
+/*
+ * Restringir todas las rutas administrativas
+ * al dominio principal de AVYNEXO.
+ *
+ * También protege las rutas registradas
+ * posteriormente en otros routers.
+ */
+
+app.use(
+    "/admin",
+    restringirAdminAlDominioPrincipal
+);
+
 app.use(
     adminRoutes
 );
@@ -410,15 +539,15 @@ app.use(
 );
 
 /* =========================================================
-   RUTA PRINCIPAL TEMPORAL
+   RUTA PRINCIPAL
 ========================================================= */
 
 app.get(
     "/",
     (req, res) => {
 
-        res.send(
-            "AVYNEXO - Backend funcionando correctamente"
+        return res.redirect(
+            "/login"
         );
     }
 );
@@ -444,12 +573,14 @@ async function iniciarServidor() {
          */
         app.listen(
     PORT,
+    process.env.NODE_ENV === "production"
+        ? "127.0.0.1"
+        : "0.0.0.0",
     () => {
 
         console.log(
             `🚗 AVYNEXO ejecutándose en http://localhost:${PORT}`
         );
-
 
         /*
          * Express ya está iniciado y MariaDB

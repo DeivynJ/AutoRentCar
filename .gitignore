@@ -19,3 +19,8 @@ Thumbs.db
 
 # Comprobantes privados de pagos
 storage/comprobantes/
+
+# Respaldos temporales de AVYNEXO
+_respaldo-*/
+package-lock.pre-security-*.json
+server.pre-produccion-sesiones-*.js

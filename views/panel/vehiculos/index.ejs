@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/x-icon" href="/img/logo/favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= titulo %> | <%= agencia.nombre %></title>
+
+    <%- include("../partials/tema") %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/css/panel.css">
+</head>
+
+<body>
+
+<div class="panel-shell">
+
+    <%- include("../partials/sidebar") %>
+
+    <div class="panel-content-wrapper">
+
+        <%- include("../partials/header") %>
+
+        <main class="panel-main">
+
+            <!-- ENCABEZADO -->
+
+            <section class="panel-module-hero">
+
+                <div>
+
+                    <span class="panel-module-badge">
+                        <i class="fa-solid fa-warehouse"></i>
+                        Inventario de vehículos
+                    </span>
+
+                    <h2>
+                        Flota de
+                        <span><%= agencia.nombre %></span>
+                    </h2>
+
+                    <p>
+                        Consulta todos los vehículos físicos de tu
+                        agencia, sus sucursales y su disponibilidad
+                        operativa.
+                    </p>
+
+                </div>
+
+                <div class="panel-module-actions">
+
+                    <a
+                        href="/panel/catalogo"
+                        class="panel-action-primary"
+                    >
+                        <i class="fa-solid fa-car-side"></i>
+                        Gestionar modelos
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- INDICADORES -->
+
+            <%
+                const indicadores = [
+                    {
+                        nombre: "Total de unidades",
+                        valor: resumen.total,
+                        icono: "fa-car-side",
+                        detalle: "Vehículos registrados"
+                    },
+                    {
+                        nombre: "Disponibles",
+                        valor: resumen.disponibles,
+                        icono: "fa-circle-check",
+                        detalle: "Listos para operar"
+                    },
+                    {
+                        nombre: "Reservados",
+                        valor: resumen.reservadas,
+                        icono: "fa-calendar-check",
+                        detalle: "Unidades reservadas"
+                    },
+                    {
+                        nombre: "Alquilados",
+                        valor: resumen.alquiladas,
+                        icono: "fa-key",
+                        detalle: "Unidades en alquiler"
+                    },
+                    {
+                        nombre: "Mantenimiento",
+                        valor: resumen.mantenimiento,
+                        icono: "fa-screwdriver-wrench",
+                        detalle: "Fuera de operación"
+                    },
+                    {
+                        nombre: "Inactivos",
+                        valor: resumen.inactivas,
+                        icono: "fa-ban",
+                        detalle: "Unidades desactivadas"
+                    }
+                ];
+            %>
+
+            <section class="panel-summary-grid catalog-summary">
+
+                <% indicadores.forEach((indicador) => { %>
+
+                    <article class="panel-summary-card">
+
+                        <div class="panel-summary-icon">
+                            <i class="fa-solid <%= indicador.icono %>"></i>
+                        </div>
+
+                        <small>
+                            <%= indicador.nombre %>
+                        </small>
+
+                        <strong>
+                            <%= indicador.valor %>
+                        </strong>
+
+                        <span>
+                            <%= indicador.detalle %>
+                        </span>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+            <!-- INVENTARIO -->
+
+            <section class="panel-units-card">
+
+                
+<div
+    class="panel-units-header"
+    style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+    "
+>
+
+    <!-- INFORMACIÓN DEL INVENTARIO -->
+
+    <div style="flex: 1 1 260px;">
+
+        <span>Flota general</span>
+
+        <h3>Vehículos registrados</h3>
+
+        <p>
+            Inventario de todas las sucursales
+            pertenecientes a tu agencia.
+        </p>
+
+    </div>
+
+    <!-- BUSCADOR A LA DERECHA -->
+
+    <div
+        style="
+            flex: 1 1 320px;
+            max-width: 480px;
+            min-width: 0;
+            margin-left: auto;
+        "
+    >
+
+        <div
+            class="panel-reservation-search"
+            role="search"
+        >
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="search"
+                id="buscar-vehiculos"
+                placeholder="Buscar por placa, modelo, VIN, sucursal..."
+                aria-label="Buscar vehículos del inventario"
+                maxlength="120"
+                autocomplete="off"
+            >
+
+        </div>
+
+        <p
+            id="resultado-busqueda-vehiculos"
+            aria-live="polite"
+            style="
+                margin-top: 8px;
+                text-align: right;
+            "
+        >
+            Mostrando <%= unidades.length %>
+            de <%= unidades.length %> vehículos
+        </p>
+
+    </div>
+
+</div>
+
+
+                <% if (unidades.length > 0) { %>
+
+                    <div class="panel-units-table-wrapper">
+
+                        <table class="panel-units-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Modelo</th>
+                                    <th>Placa / VIN</th>
+                                    <th>Sucursal</th>
+                                    <th>Color</th>
+                                    <th>Kilometraje</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <% unidades.forEach((unidad) => { %>
+
+                                    <tr>
+
+                                        <td>
+                                            <strong>
+                                                <%= unidad.codigo_interno %>
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                <%= unidad.marca %>
+                                                <%= unidad.modelo_nombre %>
+                                            </strong>
+
+                                            <% if (unidad.anio) { %>
+                                                <small>
+                                                    <%= unidad.anio %>
+                                                </small>
+                                            <% } %>
+                                        </td>
+
+                                        <td>
+                                            <%= unidad.placa || "—" %>
+
+                                            <% if (unidad.vin) { %>
+                                                <small>
+                                                    VIN:
+                                                    <%= unidad.vin %>
+                                                </small>
+                                            <% } %>
+                                        </td>
+
+                                        <td>
+                                            <%= unidad.sucursal_nombre %>
+                                        </td>
+
+                                        <td>
+                                            <%= unidad.color || "—" %>
+                                        </td>
+
+                                        <td>
+                                            <%= Number(
+                                                unidad.kilometraje || 0
+                                            ).toLocaleString("es-DO") %>
+                                            km
+                                        </td>
+
+                                        <td>
+                                            <span class="unit-status unit-status-<%= unidad.estado %>">
+                                                <%= unidad.estado %>
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <a
+                                                href="/panel/vehiculos/modelos/<%= unidad.modelo_id %>/unidades"
+                                                class="unit-edit-button"
+                                            >
+                                                <i class="fa-solid fa-eye"></i>
+                                                Ver unidades
+                                            </a>
+                                        </td>
+
+                                    </tr>
+
+                                <% }); %>
+
+                            <tr
+    id="vehiculos-sin-coincidencias"
+    style="display: none;"
+>
+    <td
+        colspan="8"
+        style="text-align: center; padding: 28px;"
+    >
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <strong style="display: block; margin-top: 10px;">
+            No encontramos vehículos
+        </strong>
+
+        <small>
+            Intenta buscar con otra placa,
+            modelo, código o sucursal.
+        </small>
+    </td>
+</tr>    
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                <% } else { %>
+
+                    <div class="catalog-empty">
+
+                        <div>
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+
+                        <h3>
+                            Todavía no hay vehículos registrados
+                        </h3>
+
+                        <p>
+                            Las unidades que registres desde
+                            el catálogo aparecerán aquí
+                            automáticamente.
+                        </p>
+
+                        <a
+                            href="/panel/catalogo"
+                            class="panel-action-primary"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                            Ir al catálogo
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+            </section>
+
+            <footer class="panel-footer">
+
+                <span><%= agencia.nombre %></span>
+
+                <span>
+                    AVYNEXO Platform ·
+                    © <%= new Date().getFullYear() %>
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="/js/panel.js"></script>
+
+
+<script>
+(() => {
+    "use strict";
+
+    const buscador = document.getElementById(
+        "buscar-vehiculos"
+    );
+
+    const contador = document.getElementById(
+        "resultado-busqueda-vehiculos"
+    );
+
+    const tabla = document.querySelector(
+        ".panel-units-table"
+    );
+
+    const filaSinResultados = document.getElementById(
+        "vehiculos-sin-coincidencias"
+    );
+
+    if (!buscador || !tabla || !contador || !filaSinResultados) {
+        return;
+    }
+
+    const normalizar = (texto) =>
+        String(texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("es")
+            .trim();
+
+    const filas = Array.from(
+        tabla.tBodies[0].rows
+    ).filter(
+        fila => fila !== filaSinResultados
+    );
+
+    const registros = filas.map(fila => ({
+        fila,
+        texto: normalizar(
+            Array.from(fila.cells)
+                .slice(0, 7)
+                .map(celda => celda.textContent)
+                .join(" ")
+        )
+    }));
+
+    function filtrarVehiculos() {
+
+        const busqueda = normalizar(
+            buscador.value
+        );
+
+        let visibles = 0;
+
+        registros.forEach(({ fila, texto }) => {
+
+            const coincide = texto.includes(busqueda);
+
+            fila.style.display = coincide ? "" : "none";
+
+            if (coincide) {
+                visibles++;
+            }
+
+        });
+
+        filaSinResultados.style.display =
+            visibles === 0 ? "" : "none";
+
+        contador.textContent =
+            `Mostrando ${visibles} de ${registros.length} vehículos`;
+
+    }
+
+    buscador.addEventListener(
+        "input",
+        filtrarVehiculos
+    );
+
+    filtrarVehiculos();
+
+})();
+
+</script>
+
+</body>
+</html>

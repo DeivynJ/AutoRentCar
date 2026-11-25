@@ -28,25 +28,19 @@ document.addEventListener("DOMContentLoaded", () => {
    CONTEXTO DE AGENCIA
 ========================================================= */
 
+/* =========================================================
+   AVYNEXO - CONTEXTO DE AGENCIA PARA RESERVACIONES
+
+   Prioridad:
+   1. Subdominio de la agencia.
+   2. Parámetro antiguo ?agencia=.
+
+   La identificación central está en app.js.
+========================================================= */
+
 function obtenerSlugAgenciaReserva() {
 
-    const parametros =
-        new URLSearchParams(
-            window.location.search
-        );
-
-
-    const slug =
-        String(
-            parametros.get("agencia") ||
-            "autorentcar"
-        )
-            .trim()
-            .toLowerCase();
-
-
-    return slug ||
-        "autorentcar";
+    return obtenerSlugAgenciaPublica();
 
 }
 
@@ -2960,10 +2954,27 @@ setTimeout(
         const slugAgencia =
             obtenerSlugAgenciaReserva();
 
-        window.location.href =
-            `confirmacion.html?agencia=${encodeURIComponent(
-                slugAgencia
-            )}`;
+        
+/* =========================================================
+   AVYNEXO - REDIRECCIÓN A CONFIRMACIÓN
+
+   Subdominio: URL limpia.
+   Dominio principal/localhost: compatibilidad anterior.
+========================================================= */
+
+if (obtenerSlugSubdominioAgencia()) {
+
+    window.location.href = "/confirmacion";
+
+} else {
+
+    window.location.href =
+        `confirmacion.html?agencia=${encodeURIComponent(
+            slugAgencia
+        )}`;
+
+}
+
 
     },
     1200
