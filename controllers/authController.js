@@ -251,6 +251,7 @@ async function procesarLogin(req, res) {
                     u.correo,
                     u.foto_perfil,
                     u.password_hash,
+u.version_autenticacion,
 u.estado,
 u.intentos_fallidos,
 u.bloqueado_hasta,
@@ -261,10 +262,11 @@ CASE
     THEN 1
     ELSE 0
 END AS bloqueo_temporal_activo,
-r.id AS rol_id,
+                    r.id AS rol_id,
                     r.nombre AS rol_nombre,
                     r.codigo AS rol_codigo,
-                    r.nivel AS rol_nivel
+                    r.nivel AS rol_nivel,
+                    r.activo AS rol_activo
                 FROM usuarios u
                 INNER JOIN roles r
                     ON r.id = u.rol_id
@@ -294,6 +296,7 @@ const passwordCorrecta =
 if (
     !usuario ||
     usuario.estado !== "activo" ||
+    Number(usuario.rol_activo) !== 1 ||
     Number(
         usuario.bloqueo_temporal_activo
     ) === 1 ||
@@ -424,11 +427,12 @@ if (
                 });
             });
 
-            const transferencia = await emitirTransferencia({
-                usuarioId: usuario.id,
-                agenciaId: usuario.agencia_id
-            });
-
+           const transferencia = await emitirTransferencia({
+    usuarioId: usuario.id,
+    agenciaId: usuario.agencia_id,
+    versionAutenticacion:
+        Number(usuario.version_autenticacion)
+});
             const { token, slug } = transferencia;
 
             // Evitar almacenar en caché la redirección.
@@ -498,10 +502,13 @@ return res.redirect(303, urlTransferencia);
 
 
 
-        req.session.usuario = {
+       req.session.usuario = {
 
     id:
         usuario.id,
+
+    versionAutenticacion:
+        Number(usuario.version_autenticacion),
 
     agenciaId:
         usuario.agencia_id,

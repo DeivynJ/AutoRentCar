@@ -328,13 +328,13 @@ function esFechaISOValida(
     return (
 
         fecha.getUTCFullYear() ===
-            anio &&
+        anio &&
 
         fecha.getUTCMonth() ===
-            mes - 1 &&
+        mes - 1 &&
 
         fecha.getUTCDate() ===
-            dia
+        dia
 
     );
 
@@ -837,7 +837,7 @@ async function exportarResumenDashboard(
         filas.push(
             [
                 escaparCampoCsv(
-                     "AVYNEXO - RESUMEN ADMINISTRATIVO"
+                    "AVYNEXO - RESUMEN ADMINISTRATIVO"
                 )
             ].join(",")
         );
@@ -1287,7 +1287,7 @@ async function mostrarAgencias(
 
                 mensajeExito:
                     req.query.creada ===
-                    "1"
+                        "1"
                         ? "La agencia fue registrada correctamente."
                         : null
 
@@ -1807,27 +1807,27 @@ async function crearAgencia(
                     slug,
 
                     datos.nombre_legal ||
-                        null,
+                    null,
 
                     datos.identificacion_fiscal ||
-                        null,
+                    null,
 
                     datos.correo,
 
                     datos.telefono ||
-                        null,
+                    null,
 
                     datos.whatsapp ||
-                        null,
+                    null,
 
                     datos.direccion ||
-                        null,
+                    null,
 
                     datos.ciudad ||
-                        null,
+                    null,
 
                     datos.provincia ||
-                        null,
+                    null,
 
                     datos.pais,
 
@@ -1931,8 +1931,8 @@ async function crearAgencia(
    CREAR ADICIONALES INICIALES
 ------------------------------------------------- */
 
-await conexion.query(
-    `
+        await conexion.query(
+            `
         INSERT INTO adicionales_agencia (
             agencia_id,
             codigo,
@@ -1947,32 +1947,32 @@ await conexion.query(
             (?, ?, ?, ?, ?, ?, ?),
             (?, ?, ?, ?, ?, ?, ?)
     `,
-    [
-        agenciaId,
-        "seguro-ampliado",
-        "Seguro ampliado",
-        "Mayor protección durante el alquiler.",
-        12.00,
-        1,
-        10,
+            [
+                agenciaId,
+                "seguro-ampliado",
+                "Seguro ampliado",
+                "Mayor protección durante el alquiler.",
+                12.00,
+                1,
+                10,
 
-        agenciaId,
-        "gps-adicional",
-        "Sistema GPS",
-        "Navegación para tus recorridos.",
-        5.00,
-        1,
-        20,
+                agenciaId,
+                "gps-adicional",
+                "Sistema GPS",
+                "Navegación para tus recorridos.",
+                5.00,
+                1,
+                20,
 
-        agenciaId,
-        "asiento-infantil",
-        "Asiento infantil",
-        "Seguridad adicional para niños.",
-        4.00,
-        1,
-        30
-    ]
-);
+                agenciaId,
+                "asiento-infantil",
+                "Asiento infantil",
+                "Seguridad adicional para niños.",
+                4.00,
+                1,
+                30
+            ]
+        );
 
 
         /* -------------------------------------------------
@@ -2003,7 +2003,7 @@ await conexion.query(
                 await conexion.rollback();
 
             } catch (
-                rollbackError
+            rollbackError
             ) {
 
                 console.error(
@@ -2165,8 +2165,8 @@ async function mostrarDetalleAgencia(
 
 
         const resumenResultado =
-    await conexion.query(
-        `
+            await conexion.query(
+                `
         SELECT
 
             (
@@ -2262,17 +2262,17 @@ async function mostrarDetalleAgencia(
                     agencia_id = ?
             ) AS clientes
         `,
-        [
-            agenciaId,
-            agenciaId,
-            agenciaId,
-            agenciaId
-        ]
-    );
+                [
+                    agenciaId,
+                    agenciaId,
+                    agenciaId,
+                    agenciaId
+                ]
+            );
 
 
-const resumenFila =
-    resumenResultado[0];
+        const resumenFila =
+            resumenResultado[0];
 
 
         return res.render(
@@ -2294,43 +2294,43 @@ const resumenFila =
                 agencia,
 
                 resumen:
-{
+                {
 
-    usuarios:
-        Number(
-            resumenFila
-                ?.usuarios ||
-            0
-        ),
+                    usuarios:
+                        Number(
+                            resumenFila
+                                ?.usuarios ||
+                            0
+                        ),
 
-    vehiculos:
-        Number(
-            resumenFila
-                ?.vehiculos ||
-            0
-        ),
+                    vehiculos:
+                        Number(
+                            resumenFila
+                                ?.vehiculos ||
+                            0
+                        ),
 
-    reservas:
-        Number(
-            resumenFila
-                ?.reservas ||
-            0
-        ),
+                    reservas:
+                        Number(
+                            resumenFila
+                                ?.reservas ||
+                            0
+                        ),
 
-    clientes:
-        Number(
-            resumenFila
-                ?.clientes ||
-            0
-        )
+                    clientes:
+                        Number(
+                            resumenFila
+                                ?.clientes ||
+                            0
+                        )
 
-}
+                }
 
             }
         );
 
 
-    } catch(error) {
+    } catch (error) {
 
         console.error(
             "Error mostrando detalle de agencia:",
@@ -2347,7 +2347,7 @@ const resumenFila =
 
     } finally {
 
-        if(conexion){
+        if (conexion) {
 
             conexion.release();
 
@@ -2364,7 +2364,7 @@ const resumenFila =
 async function mostrarEditarAgencia(
     req,
     res
-){
+) {
 
     let conexion;
 
@@ -2384,8 +2384,8 @@ async function mostrarEditarAgencia(
 
 
         const agencia =
-    await conexion.query(
-        `
+            await conexion.query(
+                `
         SELECT
 
             id,
@@ -2424,16 +2424,16 @@ async function mostrarEditarAgencia(
 
         LIMIT 1
         `,
-        [
-            agenciaId
-        ]
-    );
+                [
+                    agenciaId
+                ]
+            );
 
 
 
-        if(
+        if (
             agencia.length === 0
-        ){
+        ) {
 
             return res
                 .status(404)
@@ -2444,33 +2444,33 @@ async function mostrarEditarAgencia(
         }
 
         return res.render(
-    "admin/agencias/editarAgencia",
-    {
+            "admin/agencias/editarAgencia",
+            {
 
-        titulo:
-            "Editar agencia",
+                titulo:
+                    "Editar agencia",
 
-        subtituloPagina:
-            "Modificar agencia",
+                subtituloPagina:
+                    "Modificar agencia",
 
-        paginaActual:
-            "agencias",
+                paginaActual:
+                    "agencias",
 
-        usuario:
-            req.session.usuario,
+                usuario:
+                    req.session.usuario,
 
-        agencia:
-            agencia[0],
+                agencia:
+                    agencia[0],
 
-        error:
-            null
+                error:
+                    null
 
-    }
-);
+            }
+        );
 
 
 
-    } catch(error){
+    } catch (error) {
 
 
         console.error(
@@ -2489,7 +2489,7 @@ async function mostrarEditarAgencia(
     } finally {
 
 
-        if(conexion){
+        if (conexion) {
 
             conexion.release();
 
@@ -2750,27 +2750,27 @@ async function actualizarAgencia(
                 datos.nombre,
 
                 datos.nombre_legal ||
-                    null,
+                null,
 
                 datos.identificacion_fiscal ||
-                    null,
+                null,
 
                 datos.correo,
 
                 datos.telefono ||
-                    null,
+                null,
 
                 datos.whatsapp ||
-                    null,
+                null,
 
                 datos.direccion ||
-                    null,
+                null,
 
                 datos.ciudad ||
-                    null,
+                null,
 
                 datos.provincia ||
-                    null,
+                null,
 
                 datos.pais,
 
@@ -2934,7 +2934,7 @@ async function mostrarUsuariosAgencia(
         );
 
 
-    } catch(error) {
+    } catch (error) {
 
 
         console.error(
@@ -2953,7 +2953,7 @@ async function mostrarUsuariosAgencia(
     } finally {
 
 
-        if(conexion){
+        if (conexion) {
 
             conexion.release();
 
@@ -2971,7 +2971,7 @@ async function mostrarUsuariosAgencia(
 async function mostrarNuevoUsuario(
     req,
     res
-){
+) {
 
     let conexion;
 
@@ -3013,7 +3013,7 @@ async function mostrarNuevoUsuario(
 
         if (
             agencia.length === 0
-        ){
+        ) {
 
             return res
                 .status(404)
@@ -3046,37 +3046,37 @@ async function mostrarNuevoUsuario(
 
 
         return res.render(
-    "admin/agencias/nuevoUsuario",
-    {
+            "admin/agencias/nuevoUsuario",
+            {
 
-        titulo:
-            "Nuevo usuario",
+                titulo:
+                    "Nuevo usuario",
 
-        subtituloPagina:
-            "Crear usuario de agencia",
+                subtituloPagina:
+                    "Crear usuario de agencia",
 
-        paginaActual:
-            "agencias",
+                paginaActual:
+                    "agencias",
 
-        usuario:
-            req.session.usuario,
+                usuario:
+                    req.session.usuario,
 
-        agencia:
-            agencia[0],
+                agencia:
+                    agencia[0],
 
-        roles,
+                roles,
 
-        error:
-            null,
+                error:
+                    null,
 
-        datos:
-            {}
+                datos:
+                    {}
 
-    }
-);
+            }
+        );
 
 
-    } catch(error){
+    } catch (error) {
 
 
         console.error(
@@ -3096,7 +3096,7 @@ async function mostrarNuevoUsuario(
     } finally {
 
 
-        if(conexion){
+        if (conexion) {
 
             conexion.release();
 
@@ -3263,8 +3263,8 @@ async function crearUsuarioAgencia(
 
 
         const agencia =
-    await conexion.query(
-        `
+            await conexion.query(
+                `
             SELECT
 
                 id,
@@ -3277,10 +3277,10 @@ async function crearUsuarioAgencia(
 
             LIMIT 1
         `,
-        [
-            agenciaId
-        ]
-    );
+                [
+                    agenciaId
+                ]
+            );
 
 
         if (
@@ -3317,58 +3317,58 @@ async function crearUsuarioAgencia(
    VALIDAR SUSCRIPCIÓN Y LÍMITE DE USUARIOS
 ------------------------------------------------- */
 
-const suscripcionActual =
-    await obtenerSuscripcionActualAgencia(
-        conexion,
-        agenciaId
-    );
+        const suscripcionActual =
+            await obtenerSuscripcionActualAgencia(
+                conexion,
+                agenciaId
+            );
 
 
-if (!suscripcionActual) {
+        if (!suscripcionActual) {
 
-    return res
-        .status(409)
-        .send(
-            "La agencia no tiene una suscripción asociada."
-        );
+            return res
+                .status(409)
+                .send(
+                    "La agencia no tiene una suscripción asociada."
+                );
 
-}
-
-
-const estadosConAcceso = [
-    "prueba",
-    "activa"
-];
+        }
 
 
-if (
-    !estadosConAcceso.includes(
-        suscripcionActual.suscripcion_estado
-    )
-) {
-
-    return res
-        .status(409)
-        .send(
-            "No se pueden activar nuevos usuarios porque la suscripción de la agencia no está activa."
-        );
-
-}
+        const estadosConAcceso = [
+            "prueba",
+            "activa"
+        ];
 
 
-/*
- * Solamente una cuenta activa consume
- * capacidad del plan.
- */
+        if (
+            !estadosConAcceso.includes(
+                suscripcionActual.suscripcion_estado
+            )
+        ) {
 
-if (
-    datos.estado === "activo" &&
-    suscripcionActual.limite_empleados !== null
-) {
+            return res
+                .status(409)
+                .send(
+                    "No se pueden activar nuevos usuarios porque la suscripción de la agencia no está activa."
+                );
 
-    const usuariosActivos =
-        await conexion.query(
-            `
+        }
+
+
+        /*
+         * Solamente una cuenta activa consume
+         * capacidad del plan.
+         */
+
+        if (
+            datos.estado === "activo" &&
+            suscripcionActual.limite_empleados !== null
+        ) {
+
+            const usuariosActivos =
+                await conexion.query(
+                    `
             SELECT
                 COUNT(*) AS total
             FROM usuarios
@@ -3376,33 +3376,33 @@ if (
                 agencia_id = ?
                 AND estado = 'activo'
             `,
-            [
-                agenciaId
-            ]
-        );
+                    [
+                        agenciaId
+                    ]
+                );
 
 
-    const totalUsuariosActivos =
-        Number(
-            usuariosActivos[0].total ||
-            0
-        );
+            const totalUsuariosActivos =
+                Number(
+                    usuariosActivos[0].total ||
+                    0
+                );
 
 
-    const limiteUsuarios =
-        Number(
-            suscripcionActual.limite_empleados
-        );
+            const limiteUsuarios =
+                Number(
+                    suscripcionActual.limite_empleados
+                );
 
 
-    if (
-    totalUsuariosActivos >=
-    limiteUsuarios
-) {
+            if (
+                totalUsuariosActivos >=
+                limiteUsuarios
+            ) {
 
-    const roles =
-        await conexion.query(
-            `
+                const roles =
+                    await conexion.query(
+                        `
             SELECT
 
                 id,
@@ -3416,71 +3416,71 @@ if (
 
             ORDER BY nivel ASC
             `
-        );
+                    );
 
 
-    const textoLimite =
-        limiteUsuarios === 1
+                const textoLimite =
+                    limiteUsuarios === 1
 
-            ? "1 usuario activo"
+                        ? "1 usuario activo"
 
-            : `${limiteUsuarios} usuarios activos`;
+                        : `${limiteUsuarios} usuarios activos`;
 
 
-    return res
-        .status(409)
-        .render(
-            "admin/agencias/nuevoUsuario",
-            {
+                return res
+                    .status(409)
+                    .render(
+                        "admin/agencias/nuevoUsuario",
+                        {
 
-                titulo:
-                    "Nuevo usuario",
+                            titulo:
+                                "Nuevo usuario",
 
-                subtituloPagina:
-                    "Crear usuario de agencia",
+                            subtituloPagina:
+                                "Crear usuario de agencia",
 
-                paginaActual:
-                    "agencias",
+                            paginaActual:
+                                "agencias",
 
-                usuario:
-                    req.session.usuario,
+                            usuario:
+                                req.session.usuario,
 
-                agencia:
-                    agencia[0],
+                            agencia:
+                                agencia[0],
 
-                roles,
+                            roles,
 
-                error:
-                    `La agencia alcanzó el límite de ${textoLimite} permitido por el plan ${suscripcionActual.plan_nombre}.`,
+                            error:
+                                `La agencia alcanzó el límite de ${textoLimite} permitido por el plan ${suscripcionActual.plan_nombre}.`,
 
-                datos:
-                {
+                            datos:
+                            {
 
-                    nombre:
-                        datos.nombre,
+                                nombre:
+                                    datos.nombre,
 
-                    apellido:
-                        datos.apellido,
+                                apellido:
+                                    datos.apellido,
 
-                    correo:
-                        datos.correo,
+                                correo:
+                                    datos.correo,
 
-                    telefono:
-                        datos.telefono,
+                                telefono:
+                                    datos.telefono,
 
-                    rol_id:
-                        datos.rolId,
+                                rol_id:
+                                    datos.rolId,
 
-                    estado:
-                        datos.estado
+                                estado:
+                                    datos.estado
 
-                }
+                            }
 
+                        }
+                    );
             }
-        );
-    }
 
-}
+        }
 
         const usuarioExistente =
             await conexion.query(
@@ -3498,13 +3498,13 @@ if (
 
 
         if (
-    usuarioExistente.length >
-    0
-) {
+            usuarioExistente.length >
+            0
+        ) {
 
-    const roles =
-        await conexion.query(
-            `
+            const roles =
+                await conexion.query(
+                    `
             SELECT
 
                 id,
@@ -3518,62 +3518,62 @@ if (
 
             ORDER BY nivel ASC
             `
-        );
+                );
 
 
-    return res
-        .status(409)
-        .render(
-            "admin/agencias/nuevoUsuario",
-            {
+            return res
+                .status(409)
+                .render(
+                    "admin/agencias/nuevoUsuario",
+                    {
 
-                titulo:
-                    "Nuevo usuario",
+                        titulo:
+                            "Nuevo usuario",
 
-                subtituloPagina:
-                    "Crear usuario de agencia",
+                        subtituloPagina:
+                            "Crear usuario de agencia",
 
-                paginaActual:
-                    "agencias",
+                        paginaActual:
+                            "agencias",
 
-                usuario:
-                    req.session.usuario,
+                        usuario:
+                            req.session.usuario,
 
-                agencia:
-                    agencia[0],
+                        agencia:
+                            agencia[0],
 
-                roles,
+                        roles,
 
-                error:
-                    "El correo electrónico ya está registrado.",
+                        error:
+                            "El correo electrónico ya está registrado.",
 
-                datos:
-                {
+                        datos:
+                        {
 
-                    nombre:
-                        datos.nombre,
+                            nombre:
+                                datos.nombre,
 
-                    apellido:
-                        datos.apellido,
+                            apellido:
+                                datos.apellido,
 
-                    correo:
-                        datos.correo,
+                            correo:
+                                datos.correo,
 
-                    telefono:
-                        datos.telefono,
+                            telefono:
+                                datos.telefono,
 
-                    rol_id:
-                        datos.rolId,
+                            rol_id:
+                                datos.rolId,
 
-                    estado:
-                        datos.estado
+                            estado:
+                                datos.estado
 
-                }
+                        }
 
-            }
-        );
+                    }
+                );
 
-}
+        }
 
         const passwordHash =
             await bcrypt.hash(
@@ -3614,14 +3614,14 @@ if (
                 datos.nombre,
 
                 datos.apellido ||
-                    null,
+                null,
 
                 datos.correo,
 
                 passwordHash,
 
                 datos.telefono ||
-                    null,
+                null,
 
                 datos.estado
 
@@ -3669,7 +3669,7 @@ if (
 async function mostrarEditarUsuario(
     req,
     res
-){
+) {
 
     let conexion;
 
@@ -3716,9 +3716,9 @@ async function mostrarEditarUsuario(
 
 
 
-        if(
+        if (
             agencia.length === 0
-        ){
+        ) {
 
             return res
                 .status(404)
@@ -3770,9 +3770,9 @@ async function mostrarEditarUsuario(
 
 
 
-        if(
+        if (
             usuario.length === 0
-        ){
+        ) {
 
             return res
                 .status(404)
@@ -3836,10 +3836,24 @@ async function mostrarEditarUsuario(
 
 
                 usuarioEditar:
-                usuario[0],
-                
+                    usuario[0],
+
                 roles,
-            
+
+                mensajeExitoPassword:
+                    req.method === "GET" &&
+                        req.query.password === "1"
+
+                        ? "La contraseña del usuario fue restablecida correctamente. Deberá iniciar sesión con su nueva contraseña."
+
+                        : null,
+
+                errorPassword:
+                    res.locals.errorPassword || null,
+
+                bloqueoPassword:
+                    res.statusCode === 429,
+
                 error: null
 
             }
@@ -3847,7 +3861,7 @@ async function mostrarEditarUsuario(
 
 
 
-    } catch(error){
+    } catch (error) {
 
 
         console.error(
@@ -3867,7 +3881,7 @@ async function mostrarEditarUsuario(
     } finally {
 
 
-        if(conexion){
+        if (conexion) {
 
             conexion.release();
 
@@ -3885,7 +3899,7 @@ async function mostrarEditarUsuario(
 async function actualizarUsuario(
     req,
     res
-){
+) {
 
     let conexion;
 
@@ -4409,7 +4423,7 @@ async function actualizarUsuario(
 
 
 
-    } catch(error){
+    } catch (error) {
 
 
         console.error(
@@ -4429,7 +4443,7 @@ async function actualizarUsuario(
     } finally {
 
 
-        if(conexion){
+        if (conexion) {
 
             conexion.release();
 
@@ -4734,33 +4748,33 @@ async function mostrarSuscripciones(
         };
 
 
-       return res.render(
-    "admin/suscripciones/index",
-    {
+        return res.render(
+            "admin/suscripciones/index",
+            {
 
-        titulo:
-            "Suscripciones",
+                titulo:
+                    "Suscripciones",
 
-        subtituloPagina:
-            "Gestión de suscripciones",
+                subtituloPagina:
+                    "Gestión de suscripciones",
 
-        paginaActual:
-            "suscripciones",
+                paginaActual:
+                    "suscripciones",
 
-        usuario:
-            req.session.usuario,
+                usuario:
+                    req.session.usuario,
 
-        suscripciones,
+                suscripciones,
 
-        estadisticas,
+                estadisticas,
 
-        mensajeExito:
-            req.query.actualizada === "1"
-                ? "La suscripción fue actualizada correctamente."
-                : null
+                mensajeExito:
+                    req.query.actualizada === "1"
+                        ? "La suscripción fue actualizada correctamente."
+                        : null
 
-    }
-);
+            }
+        );
 
 
     } catch (error) {
@@ -4871,8 +4885,8 @@ async function mostrarSuscripcionAgencia(
 
 
         const planes =
-    await conexion.query(
-        `
+            await conexion.query(
+                `
         SELECT
 
             id,
@@ -4911,10 +4925,10 @@ async function mostrarSuscripcionAgencia(
 
             id ASC
         `,
-        [
-            agenciaId
-        ]
-    );
+                [
+                    agenciaId
+                ]
+            );
 
 
         const suscripciones =
@@ -5264,9 +5278,9 @@ async function actualizarSuscripcionAgencia(
 
         }
 
-       const planes =
-    await conexion.query(
-        `
+        const planes =
+            await conexion.query(
+                `
         SELECT
 
             id,
@@ -5300,14 +5314,14 @@ async function actualizarSuscripcionAgencia(
 
         LIMIT 1
         `,
-        [
+                [
 
-            planId,
+                    planId,
 
-            agenciaId
+                    agenciaId
 
-        ]
-    );
+                ]
+            );
 
         if (
             planes.length === 0
@@ -5373,7 +5387,7 @@ async function actualizarSuscripcionAgencia(
                     fechaInicio,
 
                     fechaFin ||
-                        null,
+                    null,
 
                     estado,
 
@@ -5427,7 +5441,7 @@ async function actualizarSuscripcionAgencia(
                     fechaInicio,
 
                     fechaFin ||
-                        null,
+                    null,
 
                     estado,
 
@@ -5468,9 +5482,9 @@ async function actualizarSuscripcionAgencia(
         await conexion.commit();
 
 
-return res.redirect(
-    "/admin/suscripciones?actualizada=1"
-);
+        return res.redirect(
+            "/admin/suscripciones?actualizada=1"
+        );
 
 
     } catch (error) {
@@ -5724,11 +5738,11 @@ async function actualizarPerfilAdmin(
 
 
         usuarioId =
-    Number(
-        req.session
-            ?.usuario
-            ?.id
-    );
+            Number(
+                req.session
+                    ?.usuario
+                    ?.id
+            );
 
 
         const datos =
@@ -5914,8 +5928,8 @@ async function actualizarPerfilAdmin(
 
 
         const usuarioActual =
-    await conexion.query(
-        `
+            await conexion.query(
+                `
         SELECT
 
             u.id,
@@ -5933,10 +5947,10 @@ async function actualizarPerfilAdmin(
 
         LIMIT 1
         `,
-        [
-            usuarioId
-        ]
-    );
+                [
+                    usuarioId
+                ]
+            );
 
 
         if (
@@ -5952,9 +5966,9 @@ async function actualizarPerfilAdmin(
         }
 
         fotoAnterior =
-    usuarioActual[0]
-        .foto_perfil ||
-    null;
+            usuarioActual[0]
+                .foto_perfil ||
+            null;
 
 
         const correoExistente =
@@ -5989,29 +6003,29 @@ async function actualizarPerfilAdmin(
 
         }
 
-/* -------------------------------------------------
-   GUARDAR NUEVA FOTO DE PERFIL
+        /* -------------------------------------------------
+           GUARDAR NUEVA FOTO DE PERFIL
+        
+           req.file solamente existirá cuando el formulario
+           haya recibido una nueva imagen válida.
+        ------------------------------------------------- */
 
-   req.file solamente existirá cuando el formulario
-   haya recibido una nueva imagen válida.
-------------------------------------------------- */
+        if (
+            req.file &&
+            req.fotoPerfilSegura
+        ) {
 
-if (
-    req.file &&
-    req.fotoPerfilSegura
-) {
+            nuevaFotoGuardada =
+                await guardarNuevaFotoPerfil(
+                    usuarioId,
+                    req.file.buffer,
+                    req.fotoPerfilSegura.extension
+                );
 
-    nuevaFotoGuardada =
-        await guardarNuevaFotoPerfil(
-            usuarioId,
-            req.file.buffer,
-            req.fotoPerfilSegura.extension
-        );
-
-}
+        }
 
         await conexion.query(
-    `
+            `
     UPDATE usuarios
 
     SET
@@ -6023,30 +6037,30 @@ if (
 
     WHERE id = ?
     `,
-    [
+            [
 
-        datos.nombre,
+                datos.nombre,
 
-        datos.apellido ||
-            null,
+                datos.apellido ||
+                null,
 
-        datos.correo,
+                datos.correo,
 
-        datos.telefono ||
-            null,
+                datos.telefono ||
+                null,
 
-        nuevaFotoGuardada
-            ?.rutaPublica ||
-        fotoAnterior,
+                nuevaFotoGuardada
+                    ?.rutaPublica ||
+                fotoAnterior,
 
-        usuarioId
+                usuarioId
 
-    ]
-);
+            ]
+        );
 
 
-perfilActualizado =
-    true;
+        perfilActualizado =
+            true;
 
 
         /*
@@ -6067,44 +6081,44 @@ perfilActualizado =
         req.session.usuario.correo =
             datos.correo;
 
-        
+
         req.session.usuario.foto_perfil =
-    nuevaFotoGuardada
-        ?.rutaPublica ||
-    fotoAnterior;
+            nuevaFotoGuardada
+                ?.rutaPublica ||
+            fotoAnterior;
 
 
-    /*
- * Solo eliminamos la imagen anterior después de que
- * la nueva ruta haya quedado registrada en MariaDB.
- */
+        /*
+     * Solo eliminamos la imagen anterior después de que
+     * la nueva ruta haya quedado registrada en MariaDB.
+     */
 
-if (
-    nuevaFotoGuardada &&
-    fotoAnterior &&
-    fotoAnterior !==
-        nuevaFotoGuardada.rutaPublica
-) {
+        if (
+            nuevaFotoGuardada &&
+            fotoAnterior &&
+            fotoAnterior !==
+            nuevaFotoGuardada.rutaPublica
+        ) {
 
-    try {
+            try {
 
-        await eliminarFotoPerfil(
-            usuarioId,
-            fotoAnterior
-        );
+                await eliminarFotoPerfil(
+                    usuarioId,
+                    fotoAnterior
+                );
 
-    } catch (
-        errorEliminandoFotoAnterior
-    ) {
-
-        console.error(
-            "Perfil actualizado, pero no fue posible eliminar la foto anterior:",
+            } catch (
             errorEliminandoFotoAnterior
-        );
+            ) {
 
-    }
+                console.error(
+                    "Perfil actualizado, pero no fue posible eliminar la foto anterior:",
+                    errorEliminandoFotoAnterior
+                );
 
-}
+            }
+
+        }
 
 
         return res.redirect(
@@ -6115,29 +6129,29 @@ if (
     } catch (error) {
 
         if (
-    nuevaFotoGuardada &&
-    !perfilActualizado
-) {
+            nuevaFotoGuardada &&
+            !perfilActualizado
+        ) {
 
-    try {
+            try {
 
-        await eliminarFotoPerfil(
-            usuarioId,
-            nuevaFotoGuardada.rutaPublica
-        );
+                await eliminarFotoPerfil(
+                    usuarioId,
+                    nuevaFotoGuardada.rutaPublica
+                );
 
-    } catch (
-        errorLimpiandoFotoNueva
-    ) {
-
-        console.error(
-            "No fue posible eliminar la foto nueva después del error:",
+            } catch (
             errorLimpiandoFotoNueva
-        );
+            ) {
 
-    }
+                console.error(
+                    "No fue posible eliminar la foto nueva después del error:",
+                    errorLimpiandoFotoNueva
+                );
 
-}
+            }
+
+        }
 
         console.error(
             "Error actualizando perfil del SuperAdministrador:",
@@ -6175,6 +6189,7 @@ async function actualizarPasswordAdmin(
 ) {
 
     let conexion;
+    let transaccion = false;
 
 
     try {
@@ -6344,6 +6359,19 @@ async function actualizarPasswordAdmin(
 
         }
 
+        if (
+            Buffer.byteLength(
+                passwordNueva,
+                "utf8"
+            ) > 72
+        ) {
+
+            return await renderizarErrorPassword(
+                "La nueva contraseña supera la longitud máxima permitida."
+            );
+
+        }
+
 
         if (
             passwordNueva !==
@@ -6357,45 +6385,127 @@ async function actualizarPasswordAdmin(
         }
 
 
-        const usuarios =
-            await conexion.query(
-                `
-                SELECT
+        /* =================================================
+           VALIDAR VERSION DE AUTENTICACION
+        ================================================= */
 
-                    u.id,
-
-                    u.password_hash
-
-                FROM usuarios u
-
-                INNER JOIN roles r
-                    ON r.id = u.rol_id
-
-                WHERE
-                    u.id = ?
-                    AND r.codigo = 'superadmin'
-                    AND u.estado = 'activo'
-
-                LIMIT 1
-                `,
-                [
-                    usuarioId
-                ]
+        const versionSesion =
+            Number(
+                req.session.usuario.versionAutenticacion
             );
 
 
         if (
-            !usuarios.length
+            !Number.isSafeInteger(versionSesion) ||
+            versionSesion <= 0
         ) {
 
-            return res
-                .status(404)
-                .send(
-                    "No fue posible localizar la cuenta administrativa."
-                );
+            return res.status(403).send(
+                "Tu sesión ya no se encuentra autorizada."
+            );
 
         }
 
+
+        /* =================================================
+           INICIAR TRANSACCION
+        ================================================= */
+
+        await conexion.beginTransaction();
+
+        transaccion = true;
+
+
+        /* =================================================
+           VALIDAR CUENTA ADMINISTRATIVA
+        ================================================= */
+
+        const usuarios =
+            await conexion.query(
+                `
+        SELECT
+
+            u.id,
+
+            u.password_hash,
+
+            u.intentos_confirmacion_admin,
+
+            CASE
+
+                WHEN
+                    u.bloqueo_confirmacion_admin IS NOT NULL
+
+                    AND
+                    u.bloqueo_confirmacion_admin > NOW()
+
+                THEN 1
+
+                ELSE 0
+
+            END AS confirmacion_bloqueada
+
+        FROM usuarios u
+
+        INNER JOIN roles r
+            ON r.id = u.rol_id
+
+        WHERE u.id = ?
+
+        AND r.codigo = 'superadmin'
+
+        AND r.activo = 1
+
+        AND u.estado = 'activo'
+
+        AND u.version_autenticacion = ?
+
+        LIMIT 1
+
+        FOR UPDATE
+        `,
+                [
+                    usuarioId,
+                    versionSesion
+                ]
+            );
+
+
+        if (!usuarios.length) {
+
+            return res.status(403).send(
+                "No tienes autorización para realizar esta operación."
+            );
+
+        }
+
+
+        /* =================================================
+           COMPROBAR BLOQUEO TEMPORAL
+        ================================================= */
+
+        if (
+            Number(
+                usuarios[0].confirmacion_bloqueada
+            ) === 1
+        ) {
+
+            await conexion.rollback();
+
+            transaccion = false;
+
+
+            return await renderizarErrorPassword(
+                "Has realizado demasiados intentos incorrectos. Espera a que finalice el bloqueo temporal.",
+                429
+            );
+
+        }
+
+
+        /* =================================================
+           VALIDAR CONTRASEÑA ACTUAL
+        ================================================= */
 
         const coincidePasswordActual =
             await bcrypt.compare(
@@ -6404,9 +6514,52 @@ async function actualizarPasswordAdmin(
             );
 
 
-        if (
-            !coincidePasswordActual
-        ) {
+        if (!coincidePasswordActual) {
+
+            await conexion.query(
+                `
+        UPDATE usuarios
+
+        SET
+
+            bloqueo_confirmacion_admin =
+                CASE
+
+                    WHEN intentos_confirmacion_admin >= 4
+
+                    THEN DATE_ADD(
+                        NOW(),
+                        INTERVAL 15 MINUTE
+                    )
+
+                    ELSE NULL
+
+                END,
+
+            intentos_confirmacion_admin =
+                CASE
+
+                    WHEN intentos_confirmacion_admin >= 4
+
+                    THEN 0
+
+                    ELSE LEAST(
+                        intentos_confirmacion_admin + 1,
+                        65535
+                    )
+
+                END
+
+        WHERE id = ?
+        `,
+                [usuarioId]
+            );
+
+
+            await conexion.commit();
+
+            transaccion = false;
+
 
             return await renderizarErrorPassword(
                 "La contraseña actual no es correcta.",
@@ -6416,6 +6569,10 @@ async function actualizarPasswordAdmin(
         }
 
 
+        /* =================================================
+           EVITAR REUTILIZAR LA CONTRASEÑA ACTUAL
+        ================================================= */
+
         const esMismaPassword =
             await bcrypt.compare(
                 passwordNueva,
@@ -6423,9 +6580,12 @@ async function actualizarPasswordAdmin(
             );
 
 
-        if (
-            esMismaPassword
-        ) {
+        if (esMismaPassword) {
+
+            await conexion.rollback();
+
+            transaccion = false;
+
 
             return await renderizarErrorPassword(
                 "La nueva contraseña debe ser diferente de la contraseña actual."
@@ -6434,6 +6594,10 @@ async function actualizarPasswordAdmin(
         }
 
 
+        /* =================================================
+           GENERAR NUEVO HASH
+        ================================================= */
+
         const nuevoHash =
             await bcrypt.hash(
                 passwordNueva,
@@ -6441,21 +6605,66 @@ async function actualizarPasswordAdmin(
             );
 
 
-        await conexion.query(
-            `
-            UPDATE usuarios
+        /* =================================================
+           ACTUALIZAR CONTRASEÑA Y VERSION
+        ================================================= */
 
-            SET
-                password_hash = ?,
-                intentos_fallidos = 0
+        const resultado =
+            await conexion.query(
+                `
+        UPDATE usuarios
 
-            WHERE id = ?
-            `,
-            [
-                nuevoHash,
-                usuarioId
-            ]
-        );
+        SET
+
+            password_hash = ?,
+
+            intentos_fallidos = 0,
+
+            intentos_confirmacion_admin = 0,
+
+            bloqueo_confirmacion_admin = NULL,
+
+            version_autenticacion =
+                version_autenticacion + 1
+
+        WHERE id = ?
+
+        AND version_autenticacion = ?
+        `,
+                [
+                    nuevoHash,
+                    usuarioId,
+                    versionSesion
+                ]
+            );
+
+
+        if (
+            Number(resultado.affectedRows) !== 1
+        ) {
+
+            throw new Error(
+                "No fue posible actualizar la contraseña administrativa."
+            );
+
+        }
+
+
+        /* =================================================
+           CONFIRMAR OPERACION
+        ================================================= */
+
+        await conexion.commit();
+
+        transaccion = false;
+
+
+        /* =================================================
+           CONSERVAR LA SESION ADMINISTRATIVA ACTUAL
+        ================================================= */
+
+        req.session.usuario.versionAutenticacion =
+            versionSesion + 1;
 
 
         return res.redirect(
@@ -6467,7 +6676,7 @@ async function actualizarPasswordAdmin(
 
         console.error(
             "Error cambiando contraseña del SuperAdministrador:",
-            error
+            error.code || error.name
         );
 
 
@@ -6481,6 +6690,25 @@ async function actualizarPasswordAdmin(
     } finally {
 
         if (conexion) {
+
+            if (transaccion) {
+
+                try {
+
+                    await conexion.rollback();
+
+                } catch (errorRollback) {
+
+                    console.error(
+                        "Error revirtiendo cambio de contraseña:",
+                        errorRollback.code ||
+                        errorRollback.name
+                    );
+
+                }
+
+            }
+
 
             conexion.release();
 
@@ -6577,17 +6805,17 @@ async function mostrarPlanes(
 
                 estadisticas,
 
-               mensajeExito:
+                mensajeExito:
 
-    req.query.creado === "1"
+                    req.query.creado === "1"
 
-        ? "El plan fue creado correctamente."
+                        ? "El plan fue creado correctamente."
 
-        : req.query.actualizado === "1"
+                        : req.query.actualizado === "1"
 
-            ? "El plan fue actualizado correctamente."
+                            ? "El plan fue actualizado correctamente."
 
-            : null
+                            : null
 
             }
         );
@@ -6754,74 +6982,74 @@ async function crearPlan(
 
         }
 
-/* -------------------------------------------------
-   VALIDAR LONGITUD DE CAMPOS
-------------------------------------------------- */
+        /* -------------------------------------------------
+           VALIDAR LONGITUD DE CAMPOS
+        ------------------------------------------------- */
 
-if (
-    datos.nombre.length > 80
-) {
+        if (
+            datos.nombre.length > 80
+        ) {
 
-    return res
-        .status(400)
-        .render(
-            "admin/planes/nuevo",
-            {
+            return res
+                .status(400)
+                .render(
+                    "admin/planes/nuevo",
+                    {
 
-                titulo:
-                    "Nuevo plan",
+                        titulo:
+                            "Nuevo plan",
 
-                subtituloPagina:
-                    "Crear plan",
+                        subtituloPagina:
+                            "Crear plan",
 
-                paginaActual:
-                    "planes",
+                        paginaActual:
+                            "planes",
 
-                usuario:
-                    req.session.usuario,
+                        usuario:
+                            req.session.usuario,
 
-                datos,
+                        datos,
 
-                error:
-                    "El nombre del plan no puede superar los 80 caracteres."
+                        error:
+                            "El nombre del plan no puede superar los 80 caracteres."
 
-            }
-        );
+                    }
+                );
 
-}
+        }
 
 
-if (
-    datos.descripcion.length > 255
-) {
+        if (
+            datos.descripcion.length > 255
+        ) {
 
-    return res
-        .status(400)
-        .render(
-            "admin/planes/nuevo",
-            {
+            return res
+                .status(400)
+                .render(
+                    "admin/planes/nuevo",
+                    {
 
-                titulo:
-                    "Nuevo plan",
+                        titulo:
+                            "Nuevo plan",
 
-                subtituloPagina:
-                    "Crear plan",
+                        subtituloPagina:
+                            "Crear plan",
 
-                paginaActual:
-                    "planes",
+                        paginaActual:
+                            "planes",
 
-                usuario:
-                    req.session.usuario,
+                        usuario:
+                            req.session.usuario,
 
-                datos,
+                        datos,
 
-                error:
-                    "La descripción no puede superar los 255 caracteres."
+                        error:
+                            "La descripción no puede superar los 255 caracteres."
 
-            }
-        );
+                    }
+                );
 
-}
+        }
 
 
         /* -------------------------------------------------
@@ -7056,7 +7284,7 @@ if (
                 datos.nombre,
 
                 datos.descripcion ||
-                    null,
+                null,
 
                 precioMensual,
 
@@ -7402,25 +7630,25 @@ async function actualizarPlan(
         }
 
         if (
-    datos.nombre.length > 80
-) {
+            datos.nombre.length > 80
+        ) {
 
-    return renderizarError(
-        "El nombre del plan no puede superar los 80 caracteres."
-    );
+            return renderizarError(
+                "El nombre del plan no puede superar los 80 caracteres."
+            );
 
-}
+        }
 
 
-if (
-    datos.descripcion.length > 255
-) {
+        if (
+            datos.descripcion.length > 255
+        ) {
 
-    return renderizarError(
-        "La descripción no puede superar los 255 caracteres."
-    );
+            return renderizarError(
+                "La descripción no puede superar los 255 caracteres."
+            );
 
-}
+        }
 
 
         const precioMensual =
@@ -7594,7 +7822,7 @@ if (
                 datos.nombre,
 
                 datos.descripcion ||
-                    null,
+                null,
 
                 precioMensual,
 
@@ -7644,11 +7872,568 @@ if (
 
 }
 
+/* =========================================================
+   RESTABLECER CONTRASEÑA DE USUARIO DE AGENCIA
+========================================================= */
+
+async function restablecerPasswordUsuarioAgencia(
+    req,
+    res
+) {
+
+    let conexion;
+    let transaccion = false;
+
+
+    /* =================================================
+       MOSTRAR ERRORES DE RESTABLECIMIENTO
+    ================================================= */
+
+    async function renderizarErrorRestablecimiento(
+        mensaje,
+        estadoHttp = 400
+    ) {
+
+        if (conexion) {
+
+            if (transaccion) {
+
+                await conexion.rollback();
+
+                transaccion = false;
+
+            }
+
+            conexion.release();
+
+            conexion = null;
+
+        }
+
+
+        res.locals.errorPassword =
+            mensaje;
+
+
+        res.status(
+            estadoHttp
+        );
+
+
+        return await mostrarEditarUsuario(
+            req,
+            res
+        );
+
+    }
+
+
+    try {
+
+        /* =============================================
+           1. VALIDAR IDENTIFICADORES
+        ============================================= */
+
+        const agenciaId =
+            Number(req.params.id);
+
+        const usuarioId =
+            Number(req.params.usuarioId);
+
+        const administradorId =
+            Number(req.session?.usuario?.id);
+
+
+        if (
+            !Number.isSafeInteger(agenciaId) ||
+            agenciaId <= 0 ||
+            !Number.isSafeInteger(usuarioId) ||
+            usuarioId <= 0
+        ) {
+
+            return res.status(400).send(
+                "Los identificadores proporcionados no son válidos."
+            );
+
+        }
+
+
+        if (
+            !Number.isSafeInteger(administradorId) ||
+            administradorId <= 0 ||
+            req.session?.usuario?.rolCodigo !==
+            "superadmin"
+        ) {
+
+            return res.status(403).send(
+                "Acceso no autorizado."
+            );
+
+        }
+
+
+        /* =============================================
+           2. VALIDAR CONTRASEÑAS RECIBIDAS
+        ============================================= */
+
+        const {
+            passwordActualAdmin,
+            passwordNueva,
+            passwordConfirmacion
+        } = req.body || {};
+
+
+        if (
+            typeof passwordActualAdmin !== "string" ||
+            typeof passwordNueva !== "string" ||
+            typeof passwordConfirmacion !== "string" ||
+            !passwordActualAdmin ||
+            !passwordNueva.trim() ||
+            !passwordConfirmacion
+        ) {
+
+            return res.status(400).send(
+                "Debes completar todos los campos de contraseña."
+            );
+
+        }
+
+
+        if (
+            Array.from(passwordNueva).length < 12
+        ) {
+
+            return res.status(400).send(
+                "La nueva contraseña debe tener al menos 12 caracteres."
+            );
+
+        }
+
+
+        if (
+            Buffer.byteLength(
+                passwordNueva,
+                "utf8"
+            ) > 72
+        ) {
+
+            return res.status(400).send(
+                "La nueva contraseña supera la longitud máxima permitida."
+            );
+
+        }
+
+
+        if (
+            passwordNueva !==
+            passwordConfirmacion
+        ) {
+
+            return res.status(400).send(
+                "Las contraseñas no coinciden."
+            );
+
+        }
+
+
+        /* =============================================
+           3. INICIAR TRANSACCIÓN
+        ============================================= */
+
+        conexion =
+            await pool.getConnection();
+
+        await conexion.beginTransaction();
+
+        transaccion = true;
+
+/* =============================================
+   4. VALIDAR AL SUPERADMINISTRADOR
+============================================= */
+
+        const versionSesion =
+            Number(
+                req.session.usuario.versionAutenticacion
+            );
+
+
+        if (
+            !Number.isSafeInteger(versionSesion) ||
+            versionSesion <= 0
+        ) {
+
+            return res.status(403).send(
+                "Tu sesión administrativa ya no se encuentra autorizada."
+            );
+
+        }
+
+
+        const administradores =
+            await conexion.query(
+                `
+        SELECT
+            u.id,
+            u.password_hash,
+            u.intentos_confirmacion_admin,
+            u.bloqueo_confirmacion_admin,
+
+            CASE
+
+                WHEN
+                    u.bloqueo_confirmacion_admin IS NOT NULL
+                    AND u.bloqueo_confirmacion_admin > NOW()
+
+                THEN 1
+
+                ELSE 0
+
+            END AS confirmacion_bloqueada
+
+        FROM usuarios u
+
+        INNER JOIN roles r
+            ON r.id = u.rol_id
+
+        WHERE u.id = ?
+
+        AND u.estado = 'activo'
+
+        AND r.codigo = 'superadmin'
+
+        AND r.activo = 1
+
+        AND u.version_autenticacion = ?
+
+        LIMIT 1
+
+        FOR UPDATE
+        `,
+                [
+                    administradorId,
+                    versionSesion
+                ]
+            );
+
+
+        if (!administradores.length) {
+
+            return res.status(403).send(
+                "No tienes autorización para realizar esta operación."
+            );
+
+        }
+
+
+        /* =============================================
+           COMPROBAR BLOQUEO TEMPORAL
+        ============================================= */
+
+        if (
+            Number(
+                administradores[0].confirmacion_bloqueada
+            ) === 1
+        ) {
+
+            return res.status(429).send(
+                "Has realizado demasiados intentos incorrectos. Espera a que finalice el bloqueo temporal de 15 minutos."
+            );
+
+        }
+
+
+        /* =============================================
+           VALIDAR CONTRASEÑA ADMINISTRATIVA
+        ============================================= */
+
+        const passwordAdminValida =
+            await bcrypt.compare(
+                passwordActualAdmin,
+                administradores[0].password_hash
+            );
+
+
+        if (!passwordAdminValida) {
+
+            await conexion.query(
+                `
+        UPDATE usuarios
+
+        SET
+
+            bloqueo_confirmacion_admin =
+                CASE
+
+                    WHEN intentos_confirmacion_admin >= 4
+
+                    THEN DATE_ADD(
+                        NOW(),
+                        INTERVAL 15 MINUTE
+                    )
+
+                    ELSE NULL
+
+                END,
+
+            intentos_confirmacion_admin =
+                CASE
+
+                    WHEN intentos_confirmacion_admin >= 4
+
+                    THEN 0
+
+                    ELSE LEAST(
+                        intentos_confirmacion_admin + 1,
+                        65535
+                    )
+
+                END
+
+        WHERE id = ?
+        `,
+                [administradorId]
+            );
+
+
+            await conexion.commit();
+
+            transaccion = false;
+
+
+            return res.status(401).send(
+                "La contraseña del superadministrador no es correcta."
+            );
+
+        }
+
+
+        /* =============================================
+           5. VALIDAR USUARIO Y AGENCIA
+        ============================================= */
+
+        const usuarios =
+            await conexion.query(
+                `
+                SELECT
+                    u.id,
+                    u.agencia_id,
+                    u.password_hash
+
+                FROM usuarios u
+
+                INNER JOIN roles r
+                    ON r.id = u.rol_id
+
+                WHERE u.id = ?
+
+                AND u.agencia_id = ?
+
+                AND r.codigo <> 'superadmin'
+
+                LIMIT 1
+
+                FOR UPDATE
+                `,
+                [
+                    usuarioId,
+                    agenciaId
+                ]
+            );
+
+
+        if (!usuarios.length) {
+
+            return res.status(404).send(
+                "No se encontró el usuario en la agencia indicada."
+            );
+
+        }
+
+
+        const esMismaPassword =
+            await bcrypt.compare(
+                passwordNueva,
+                usuarios[0].password_hash
+            );
+
+
+        if (esMismaPassword) {
+
+            return res.status(400).send(
+                "La nueva contraseña debe ser diferente de la anterior."
+            );
+
+        }
+
+
+        /* =============================================
+           6. GENERAR NUEVO HASH
+        ============================================= */
+
+        const nuevoHash =
+            await bcrypt.hash(
+                passwordNueva,
+                12
+            );
+
+
+        /* =============================================
+           7. ACTUALIZAR CONTRASEÑA Y DESBLOQUEAR
+        ============================================= */
+
+        const resultado =
+            await conexion.query(
+                `
+                UPDATE usuarios
+
+                SET
+    password_hash = ?,
+    intentos_fallidos = 0,
+    bloqueado_hasta = NULL,
+
+    version_autenticacion =
+        version_autenticacion + 1
+
+WHERE id = ?
+
+AND agencia_id = ?
+                `,
+                [
+                    nuevoHash,
+                    usuarioId,
+                    agenciaId
+                ]
+            );
+
+
+        if (
+            Number(resultado.affectedRows) !== 1
+        ) {
+
+            throw new Error(
+                "No fue posible actualizar la contraseña."
+            );
+
+        }
+
+
+        /* =============================================
+           8. INVALIDAR TRANSFERENCIAS DE LOGIN
+        ============================================= */
+
+        await conexion.query(
+            `
+            DELETE FROM transferencias_login_agencia
+
+            WHERE usuario_id = ?
+
+            AND fecha_consumo IS NULL
+            `,
+            [usuarioId]
+        );
+
+
+        /* =============================================
+           9. ELIMINAR SESIONES DEL USUARIO
+        ============================================= */
+
+        await conexion.query(
+            `
+            DELETE FROM sesiones
+
+            WHERE
+                CASE
+                    WHEN JSON_VALID(datos) = 1
+                    THEN JSON_UNQUOTE(
+                        JSON_EXTRACT(
+                            datos,
+                            '$.usuario.id'
+                        )
+                    )
+                    ELSE NULL
+                END = ?
+            `,
+            [String(usuarioId)]
+        );
+
+
+        /* =============================================
+           10. CONFIRMAR OPERACIÓN
+        ============================================= */
+
+        await conexion.query(
+            `
+    UPDATE usuarios
+
+    SET
+        intentos_confirmacion_admin = 0,
+        bloqueo_confirmacion_admin = NULL
+
+    WHERE id = ?
+    `,
+            [administradorId]
+        );
+
+
+        await conexion.commit();
+
+        transaccion = false;
+
+
+        return res.redirect(
+            303,
+            `/admin/agencias/${agenciaId}/usuarios/${usuarioId}/editar?password=1`
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Error restableciendo contraseña de usuario:",
+            error.code || error.name
+        );
+
+
+        return res.status(500).send(
+            "No fue posible restablecer la contraseña del usuario."
+        );
+
+
+    } finally {
+
+        if (conexion) {
+
+            if (transaccion) {
+
+                try {
+
+                    await conexion.rollback();
+
+                } catch (errorRollback) {
+
+                    console.error(
+                        "Error revirtiendo restablecimiento:",
+                        errorRollback.code ||
+                        errorRollback.name
+                    );
+
+                }
+
+            }
+
+            conexion.release();
+
+        }
+
+    }
+
+}
+
 module.exports = {
 
     mostrarDashboard,
 
-     exportarResumenDashboard,
+    exportarResumenDashboard,
 
     mostrarConfiguracionAdmin,
 
@@ -7666,9 +8451,9 @@ module.exports = {
 
     mostrarEditarAgencia,
 
-   actualizarAgencia,
+    actualizarAgencia,
 
-   mostrarUsuariosGlobales,
+    mostrarUsuariosGlobales,
 
     mostrarUsuariosAgencia,
 
@@ -7679,6 +8464,8 @@ module.exports = {
     mostrarEditarUsuario,
 
     actualizarUsuario,
+
+    restablecerPasswordUsuarioAgencia,
 
     mostrarSuscripciones,
 

@@ -6,25 +6,16 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
         <%= titulo %> | AVYNEXO
     </title>
 
 
-    <link
-        rel="stylesheet"
-        href="/css/admin.css"
-    >
+    <link rel="stylesheet" href="/css/admin.css">
 
-    <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 </head>
 
@@ -32,395 +23,562 @@
 <body>
 
 
-<div class="admin-shell">
+    <div class="admin-shell">
 
 
-    <%- include("../partials/sidebar") %>
-
-
-
-    <div class="admin-content-wrapper">
-
-
-        <%- include("../partials/header") %>
+        <%- include("../partials/sidebar") %>
 
 
 
-        <main class="admin-main-content">
+            <div class="admin-content-wrapper">
 
 
-            <div class="form-page-top">
+                <%- include("../partials/header") %>
 
 
-                <a
-                    href="/admin/agencias/<%= agencia.id %>/usuarios"
-                    class="back-link"
-                >
 
-                    <i class="fa-solid fa-arrow-left"></i>
+                    <main class="admin-main-content">
 
-                    Volver a usuarios
 
-                </a>
+                        <div class="form-page-top">
+
+
+                            <a href="/admin/agencias/<%= agencia.id %>/usuarios" class="back-link">
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                                Volver a usuarios
+
+                            </a>
+
+
+                        </div>
+
+
+
+
+
+                        <section class="dashboard-panel">
+
+
+                            <div class="panel-header">
+
+
+                                <div>
+
+                                    <span class="panel-eyebrow">
+
+                                        Editar usuario
+
+                                    </span>
+
+
+                                    <h3>
+
+                                        Modificar información de <%= usuarioEditar.nombre %>
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        Actualiza los datos y permisos del usuario.
+
+                                    </p>
+
+
+                                </div>
+
+
+                            </div>
+
+                            <!-- =====================================
+     MENSAJE DE ERROR
+====================================== -->
+
+                            <% if ( typeof error !=="undefined" && error ) { %>
+
+                                <div class="admin-alert admin-alert-danger">
+
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+
+
+                                    <div>
+
+                                        <strong>
+                                            No fue posible actualizar el usuario
+                                        </strong>
+
+
+                                        <span>
+                                            <%= error %>
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <% } %>
+
+
+
+                                    <div class="user-form-card">
+
+
+                                        <form method="POST"
+                                            action="/admin/agencias/<%= agencia.id %>/usuarios/<%= usuarioEditar.id %>/editar">
+
+
+
+                                            <div class="user-form-grid">
+
+
+
+
+
+                                                <div class="user-form-group">
+
+                                                    <label>
+                                                        Nombre
+                                                    </label>
+
+
+                                                    <input type="text" name="nombre" value="<%= usuarioEditar.nombre %>"
+                                                        required>
+
+                                                </div>
+
+
+
+
+
+
+                                                <div class="user-form-group">
+
+                                                    <label>
+                                                        Apellido
+                                                    </label>
+
+
+                                                    <input type="text" name="apellido"
+                                                        value="<%= usuarioEditar.apellido || '' %>">
+
+                                                </div>
+
+
+
+
+
+
+                                                <div class="user-form-group">
+
+                                                    <label>
+                                                        Correo electrónico
+                                                    </label>
+
+
+                                                    <input type="email" name="correo"
+                                                        value="<%= usuarioEditar.correo %>" required>
+
+                                                </div>
+
+
+
+
+
+
+                                                <div class="user-form-group">
+
+                                                    <label>
+                                                        Teléfono
+                                                    </label>
+
+
+                                                    <input type="text" name="telefono"
+                                                        value="<%= usuarioEditar.telefono || '' %>">
+
+                                                </div>
+
+
+
+
+
+
+                                                <div class="user-form-group">
+
+                                                    <label>
+                                                        Rol
+                                                    </label>
+
+
+                                                    <select name="rol_id" required>
+
+
+                                                        <% roles.forEach(rol=> { %>
+
+
+                                                            <option value="<%= rol.id %>"
+                                                                <%=Number(usuarioEditar.rol_id)===Number(rol.id)
+                                                                ? "selected" : "" %>
+
+                                                                >
+
+                                                                <%= rol.nombre %>
+
+                                                            </option>
+
+
+                                                            <% }) %>
+
+
+                                                    </select>
+
+
+                                                </div>
+
+
+
+
+
+
+                                                <div class="user-form-group">
+
+                                                    <label>
+                                                        Estado
+                                                    </label>
+
+
+                                                    <select name="estado">
+
+
+                                                        <option value="activo" <%=usuarioEditar.estado==="activo"
+                                                            ? "selected" : "" %>
+
+                                                            >
+
+                                                            Activo
+
+                                                        </option>
+
+
+
+                                                        <option value="inactivo" <%=usuarioEditar.estado==="inactivo"
+                                                            ? "selected" : "" %>
+
+                                                            >
+
+                                                            Inactivo
+
+                                                        </option>
+
+
+                                                    </select>
+
+
+                                                </div>
+
+
+
+
+
+                                            </div>
+
+
+
+
+
+                                            <div class="user-form-actions">
+
+
+                                                <a href="/admin/agencias/<%= agencia.id %>/usuarios"
+                                                    class="form-cancel btn">
+
+                                                    <i class="fa-solid fa-xmark"></i>
+
+                                                    Cancelar
+
+                                                </a>
+
+
+
+
+
+                                                <button type="submit" class="user-btn-create">
+
+                                                    <i class="fa-solid fa-floppy-disk"></i>
+
+                                                    Guardar cambios
+
+                                                </button>
+
+
+
+                                            </div>
+
+
+
+
+
+                                        </form>
+
+
+                                    </div>
+
+
+                        </section>
+
+<!-- =====================================================
+     SEGURIDAD - RESTABLECER CONTRASEÑA DEL USUARIO
+====================================================== -->
+
+                        <section class="dashboard-panel" id="seguridad-usuario" style="margin-top: 24px;">
+
+
+                            <div class="panel-header">
+
+                                <div>
+
+                                    <span class="panel-eyebrow">
+
+                                        Seguridad de la cuenta
+
+                                    </span>
+
+
+                                    <h3>
+
+                                        Restablecer contraseña
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        Establece una nueva contraseña de acceso
+                                        para <%= usuarioEditar.nombre %>.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- =================================================
+     MENSAJE DE RESTABLECIMIENTO EXITOSO
+================================================== -->
+
+                            <% if ( typeof mensajeExitoPassword !=="undefined" && mensajeExitoPassword ) { %>
+
+                                <div class="admin-alert admin-alert-success" role="status">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    <div>
+
+                                        <strong>
+
+                                            Contraseña restablecida correctamente
+
+                                        </strong>
+
+                                        <span>
+
+                                            <%= mensajeExitoPassword %>
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <% } %>
+
+
+                                    <!-- =================================================
+     MENSAJE DE ERROR DE RESTABLECIMIENTO
+================================================== -->
+
+                                    <% if ( typeof errorPassword !=="undefined" && errorPassword ) { %>
+
+                                        <div class="admin-alert admin-alert-danger" role="alert">
+
+                                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                                            <div>
+
+                                                <strong>
+
+                                                    <% if ( typeof bloqueoPassword !=="undefined" && bloqueoPassword ) {
+                                                        %>
+
+                                                        Confirmación temporalmente bloqueada
+
+                                                        <% } else { %>
+
+                                                            No fue posible restablecer la contraseña
+
+                                                            <% } %>
+
+                                                </strong>
+
+                                                <span>
+
+                                                    <%= errorPassword %>
+
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                        <% } %>
+
+
+                                            <!-- AVISO DE SEGURIDAD -->
+
+                                            <div class="admin-alert admin-alert-danger">
+
+                                                <i class="fa-solid fa-shield-halved"></i>
+
+                                                <div>
+
+                                                    <strong>
+
+                                                        Operación de seguridad
+
+                                                    </strong>
+
+                                                    <span>
+
+                                                        Las sesiones anteriores del usuario
+                                                        serán invalidadas y deberá iniciar
+                                                        sesión nuevamente.
+
+                                                        Esta operación no modifica su rol,
+                                                        estado ni permisos.
+
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div class="user-form-card">
+
+
+                                                <form method="POST"
+                                                    action="/admin/agencias/<%= agencia.id %>/usuarios/<%= usuarioEditar.id %>/password"
+                                                    id="formRestablecerPasswordUsuario">
+
+
+                                                    <!-- CONFIRMACIÓN ADMINISTRATIVA -->
+
+                                                    <div class="user-form-group">
+
+                                                        <label for="passwordActualAdmin">
+
+                                                            Contraseña actual del superadministrador
+
+                                                        </label>
+
+                                                        <input type="password" id="passwordActualAdmin"
+                                                            name="passwordActualAdmin"
+                                                            placeholder="Introduce tu contraseña actual"
+                                                            autocomplete="current-password" required>
+
+                                                    </div>
+
+
+                                                    <br>
+
+
+                                                    <div class="user-form-grid">
+
+
+                                                        <!-- NUEVA CONTRASEÑA -->
+
+                                                        <div class="user-form-group">
+
+                                                            <label for="passwordNueva">
+
+                                                                Nueva contraseña del usuario
+
+                                                            </label>
+
+                                                            <input type="password" id="passwordNueva"
+                                                                name="passwordNueva" placeholder="Mínimo 12 caracteres"
+                                                                autocomplete="new-password" minlength="12"
+                                                                maxlength="72" required>
+
+                                                        </div>
+
+
+                                                        <!-- CONFIRMAR CONTRASEÑA -->
+
+                                                        <div class="user-form-group">
+
+                                                            <label for="passwordConfirmacion">
+
+                                                                Confirmar nueva contraseña
+
+                                                            </label>
+
+                                                            <input type="password" id="passwordConfirmacion"
+                                                                name="passwordConfirmacion"
+                                                                placeholder="Repite la nueva contraseña"
+                                                                autocomplete="new-password" minlength="12"
+                                                                maxlength="72" required>
+
+                                                        </div>
+
+
+                                                    </div>
+
+
+                                                    <div class="user-form-actions">
+
+
+                                                        <button type="reset" class="form-cancel btn">
+
+                                                            <i class="fa-solid fa-eraser"></i>
+
+                                                            Limpiar campos
+
+                                                        </button>
+
+
+                                                        <button type="submit" class="user-btn-create">
+
+                                                            <i class="fa-solid fa-key"></i>
+
+                                                            Restablecer contraseña
+
+                                                        </button>
+
+
+                                                    </div>
+
+
+                                                </form>
+
+
+                                            </div>
+
+
+                        </section>
+
+                    </main>
 
 
             </div>
 
 
-
-
-
-            <section class="dashboard-panel">
-
-
-                <div class="panel-header">
-
-
-                    <div>
-
-                        <span class="panel-eyebrow">
-
-                            Editar usuario
-
-                        </span>
-
-
-                        <h3>
-
-                            Modificar información de <%= usuarioEditar.nombre %>
-
-                        </h3>
-
-
-                        <p>
-
-                            Actualiza los datos y permisos del usuario.
-
-                        </p>
-
-
-                    </div>
-
-
-                </div>
-
-<!-- =====================================
-     MENSAJE DE ERROR
-====================================== -->
-
-<% if (
-    typeof error !== "undefined" &&
-    error
-) { %>
-
-    <div class="admin-alert admin-alert-danger">
-
-        <i class="fa-solid fa-circle-exclamation"></i>
-
-
-        <div>
-
-            <strong>
-                No fue posible actualizar el usuario
-            </strong>
-
-
-            <span>
-                <%= error %>
-            </span>
-
-        </div>
-
-    </div>
-
-<% } %>
-
-
-
-                <div class="user-form-card">
-
-
-                    <form
-
-                        method="POST"
-
-                        action="/admin/agencias/<%= agencia.id %>/usuarios/<%= usuarioEditar.id %>/editar"
-
-                    >
-
-
-
-                        <div class="user-form-grid">
-
-
-
-
-
-                            <div class="user-form-group">
-
-                                <label>
-                                    Nombre
-                                </label>
-
-
-                                <input
-
-                                    type="text"
-
-                                    name="nombre"
-
-                                    value="<%= usuarioEditar.nombre %>"
-
-                                    required
-
-                                >
-
-                            </div>
-
-
-
-
-
-
-                            <div class="user-form-group">
-
-                                <label>
-                                    Apellido
-                                </label>
-
-
-                                <input
-
-                                    type="text"
-
-                                    name="apellido"
-
-                                    value="<%= usuarioEditar.apellido || '' %>"
-
-                                >
-
-                            </div>
-
-
-
-
-
-
-                            <div class="user-form-group">
-
-                                <label>
-                                    Correo electrónico
-                                </label>
-
-
-                                <input
-
-                                    type="email"
-
-                                    name="correo"
-
-                                    value="<%= usuarioEditar.correo %>"
-
-                                    required
-
-                                >
-
-                            </div>
-
-
-
-
-
-
-                            <div class="user-form-group">
-
-                                <label>
-                                    Teléfono
-                                </label>
-
-
-                                <input
-
-                                    type="text"
-
-                                    name="telefono"
-
-                                    value="<%= usuarioEditar.telefono || '' %>"
-
-                                >
-
-                            </div>
-
-
-
-
-
-
-                            <div class="user-form-group">
-
-                                <label>
-                                    Rol
-                                </label>
-
-
-                                <select
-
-                                    name="rol_id"
-
-                                    required
-
-                                >
-
-
-                                    <% roles.forEach(rol => { %>
-
-
-                                        <option
-
-                                            value="<%= rol.id %>"
-
-                                            <%= Number(usuarioEditar.rol_id) === Number(rol.id) ? "selected" : "" %>
-
-                                        >
-
-                                            <%= rol.nombre %>
-
-                                        </option>
-
-
-                                    <% }) %>
-
-
-                                </select>
-
-
-                            </div>
-
-
-
-
-
-
-                            <div class="user-form-group">
-
-                                <label>
-                                    Estado
-                                </label>
-
-
-                                <select
-
-                                    name="estado"
-
-                                >
-
-
-                                    <option
-
-                                        value="activo"
-
-                                        <%= usuarioEditar.estado === "activo" ? "selected" : "" %>
-
-                                    >
-
-                                        Activo
-
-                                    </option>
-
-
-
-                                    <option
-
-                                        value="inactivo"
-
-                                        <%= usuarioEditar.estado === "inactivo" ? "selected" : "" %>
-
-                                    >
-
-                                        Inactivo
-
-                                    </option>
-
-
-                                </select>
-
-
-                            </div>
-
-
-
-
-
-                        </div>
-
-
-
-
-
-                        <div class="user-form-actions">
-
-
-    <a
-
-        href="/admin/agencias/<%= agencia.id %>/usuarios"
-
-        class="form-cancel btn"
-
-    >
-
-        <i class="fa-solid fa-xmark"></i>
-
-        Cancelar
-
-    </a>
-
-
-
-
-
-                            <button
-
-                                type="submit"
-
-                                class="user-btn-create"
-
-                            >
-
-                                <i class="fa-solid fa-floppy-disk"></i>
-                                
-                                Guardar cambios
-
-                            </button>
-
-
-
-                        </div>
-
-
-
-
-
-                    </form>
-
-
-                </div>
-
-
-            </section>
-
-
-
-        </main>
-
-
     </div>
 
 
-</div>
 
-
-
-<script src="/js/admin.js"></script>
+    <script src="/js/admin.js"></script>
 
 
 </body>

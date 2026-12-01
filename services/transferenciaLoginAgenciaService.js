@@ -42,12 +42,14 @@ function crearServicioTransferenciaLoginAgencia({
     );
 
     async function emitirTransferencia({
-        usuarioId,
-        agenciaId
-    }) {
+    usuarioId,
+    agenciaId,
+    versionAutenticacion
+}) {
 
-        const usuario = validarId(usuarioId);
-        const agencia = validarId(agenciaId);
+    const usuario = validarId(usuarioId);
+    const agencia = validarId(agenciaId);
+    const version = validarId(versionAutenticacion);
 
         const token = crypto
             .randomBytes(32)
@@ -72,9 +74,10 @@ function crearServicioTransferenciaLoginAgencia({
                 INNER JOIN agencias a
                     ON a.id = u.agencia_id
                 WHERE u.id = ?
-                  AND u.agencia_id = ?
-                  AND u.estado = 'activo'
-                  AND (
+                AND u.agencia_id = ?
+                AND u.version_autenticacion = ?
+                AND u.estado = 'activo'
+                AND (
                       u.bloqueado_hasta IS NULL
                       OR u.bloqueado_hasta <= NOW()
                   )
@@ -83,7 +86,7 @@ function crearServicioTransferenciaLoginAgencia({
                   AND a.estado IN ('prueba', 'activa')
                 LIMIT 1
                 FOR UPDATE
-            `, [usuario, agencia]);
+            `, [usuario, agencia, version]);
 
             if (!filas.length) {
                 throw new Error(
@@ -208,6 +211,7 @@ function crearServicioTransferenciaLoginAgencia({
                     u.apellido,
                     u.correo,
                     u.foto_perfil,
+                    u.version_autenticacion,
                     r.id AS rol_id,
                     r.nombre AS rol_nombre,
                     r.codigo AS rol_codigo,
@@ -269,9 +273,13 @@ function crearServicioTransferenciaLoginAgencia({
             transaccion = false;
 
             return {
-                id: Number(fila.id),
-                agenciaId:
-                    Number(fila.agencia_id),
+    id: Number(fila.id),
+
+    versionAutenticacion:
+        Number(fila.version_autenticacion),
+
+    agenciaId:
+        Number(fila.agencia_id),
                 nombre: fila.nombre,
                 apellido: fila.apellido,
                 correo: fila.correo,

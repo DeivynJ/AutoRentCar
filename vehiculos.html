@@ -5,43 +5,22 @@
     <link rel="icon" type="image/x-icon" href="/img/logo/favicon.ico?v=20261124">
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="description"
-        content="Explora nuestro catálogo de vehículos disponibles para alquiler."
-    >
+    <meta name="description" content="Explora nuestro catálogo de vehículos disponibles para alquiler.">
 
     <title>Vehículos</title>
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link
-        rel="stylesheet"
-        href="css/estilos.css"
-    >
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
@@ -56,49 +35,29 @@
 
             <div class="contenedor navegacion-contenido">
 
-                <a
-    href="index.html"
-    class="logo"
-    id="logo-agencia-cabecera"
-    aria-label="Ir al inicio"
->
+                <a href="index.html" class="logo" id="logo-agencia-cabecera" aria-label="Ir al inicio">
 
                     <span class="logo-icono">
                         <i class="fa-solid fa-car-side"></i>
                     </span>
 
-                    <span
-    class="logo-texto"
-    id="nombre-agencia-cabecera"
->
-    Agencia
-</span>
+                    <span class="logo-texto" id="nombre-agencia-cabecera">
+                        Agencia
+                    </span>
 
                 </a>
 
-                <button
-                    type="button"
-                    class="boton-menu"
-                    id="boton-menu"
-                    aria-label="Abrir menú"
-                >
+                <button type="button" class="boton-menu" id="boton-menu" aria-label="Abrir menú">
                     <i class="fa-solid fa-bars"></i>
                 </button>
 
-                <div
-                    class="menu-principal"
-                    id="menu-principal"
-                >
+                <div class="menu-principal" id="menu-principal">
 
                     <a href="index.html">
                         Inicio
                     </a>
 
-                    <a
-                        href="vehiculos.html"
-                        class="activo"
-                        aria-current="page"
-                    >
+                    <a href="vehiculos.html" class="activo" aria-current="page">
                         Vehículos
                     </a>
 
@@ -118,19 +77,11 @@
                         Mis reservaciones
                     </a>
 
-                    <button
-                        type="button"
-                        class="boton-modo"
-                        id="boton-modo"
-                        aria-label="Cambiar modo de color"
-                    >
+                    <button type="button" class="boton-modo" id="boton-modo" aria-label="Cambiar modo de color">
                         <i class="fa-solid fa-moon"></i>
                     </button>
 
-                    <a
-                        href="vehiculos.html"
-                        class="boton boton-menu-reserva"
-                    >
+                    <a href="vehiculos.html" class="boton boton-menu-reserva">
                         Reservar ahora
                     </a>
 
@@ -212,11 +163,7 @@
 
                     <!-- Panel de filtros -->
 
-                    <aside
-                        class="panel-filtros"
-                        id="panel-filtros"
-                        aria-label="Filtros del catálogo"
-                    >
+                    <aside class="panel-filtros" id="panel-filtros" aria-label="Filtros del catálogo">
 
                         <div class="filtros-encabezado">
 
@@ -230,12 +177,8 @@
 
                             </div>
 
-                            <button
-                                type="button"
-                                class="boton-cerrar-filtros"
-                                id="boton-cerrar-filtros"
-                                aria-label="Cerrar filtros"
-                            >
+                            <button type="button" class="boton-cerrar-filtros" id="boton-cerrar-filtros"
+                                aria-label="Cerrar filtros">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
 
@@ -253,12 +196,8 @@
 
                                 <i class="fa-solid fa-magnifying-glass"></i>
 
-                                <input
-                                    type="search"
-                                    id="buscar-vehiculo"
-                                    placeholder="Toyota, Kia, BMW..."
-                                    autocomplete="off"
-                                >
+                                <input type="search" id="buscar-vehiculo" placeholder="Toyota, Kia, BMW..."
+                                    autocomplete="off">
 
                             </div>
 
@@ -362,14 +301,7 @@
 
                             </div>
 
-                            <input
-                                type="range"
-                                id="filtro-precio"
-                                min="0"
-                                max="1000"
-                                value="1000"
-                                step="5"
-                            >
+                            <input type="range" id="filtro-precio" min="0" max="1000" value="1000" step="5">
 
                             <div class="rango-valores">
                                 <span>US$Min</span>
@@ -388,10 +320,7 @@
 
                             <label class="opcion-checkbox">
 
-                                <input
-                                    type="checkbox"
-                                    id="solo-destacados"
-                                >
+                                <input type="checkbox" id="solo-destacados">
 
                                 <span class="checkbox-personalizado">
                                     <i class="fa-solid fa-check"></i>
@@ -403,10 +332,7 @@
 
                             <label class="opcion-checkbox">
 
-                                <input
-                                    type="checkbox"
-                                    id="solo-favoritos"
-                                >
+                                <input type="checkbox" id="solo-favoritos">
 
                                 <span class="checkbox-personalizado">
                                     <i class="fa-solid fa-check"></i>
@@ -418,11 +344,7 @@
 
                         </div>
 
-                        <button
-                            type="button"
-                            class="boton-limpiar-filtros"
-                            id="boton-limpiar-filtros"
-                        >
+                        <button type="button" class="boton-limpiar-filtros" id="boton-limpiar-filtros">
                             <i class="fa-solid fa-rotate-left"></i>
                             Limpiar filtros
                         </button>
@@ -437,12 +359,8 @@
 
                             <div class="cantidad-resultados">
 
-                                <button
-                                    type="button"
-                                    class="boton-abrir-filtros"
-                                    id="boton-abrir-filtros"
-                                    aria-label="Abrir filtros del catálogo"
-                                >
+                                <button type="button" class="boton-abrir-filtros" id="boton-abrir-filtros"
+                                    aria-label="Abrir filtros del catálogo">
                                     <i class="fa-solid fa-sliders"></i>
                                     Filtros
                                 </button>
@@ -495,16 +413,10 @@
 
                         </div>
 
-                        <div
-                            class="rejilla-vehiculos catalogo-rejilla"
-                            id="contenedor-todos-vehiculos"
-                            aria-live="polite"
-                        ></div>
+                        <div class="rejilla-vehiculos catalogo-rejilla" id="contenedor-todos-vehiculos"
+                            aria-live="polite"></div>
 
-                        <div
-                            class="sin-resultados"
-                            id="sin-resultados"
-                        >
+                        <div class="sin-resultados" id="sin-resultados">
 
                             <div class="sin-resultados-icono">
                                 <i class="fa-solid fa-car-burst"></i>
@@ -517,11 +429,7 @@
                                 opciones disponibles.
                             </p>
 
-                            <button
-                                type="button"
-                                class="boton boton-principal"
-                                id="boton-restablecer-resultados"
-                            >
+                            <button type="button" class="boton boton-principal" id="boton-restablecer-resultados">
                                 Restablecer filtros
                             </button>
 
@@ -631,10 +539,7 @@
 
                 </div>
 
-                <a
-                    href="contacto.html"
-                    class="boton boton-claro"
-                >
+                <a href="contacto.html" class="boton boton-claro">
                     Hablar con un asesor
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -655,21 +560,15 @@
 
             <div class="pie-marca">
 
-                <a
-                    href="index.html"
-                    class="logo logo-pie"
-                >
+                <a href="index.html" class="logo logo-pie">
 
                     <span class="logo-icono">
                         <i class="fa-solid fa-car-side"></i>
                     </span>
 
-                    <span
-    class="logo-texto"
-    id="nombre-agencia-pie"
->
-    Agencia
-</span>
+                    <span class="logo-texto" id="nombre-agencia-pie">
+                        Agencia
+                    </span>
 
                 </a>
 
@@ -680,31 +579,19 @@
 
                 <div class="redes-pie">
 
-                    <a
-                        href="#"
-                        aria-label="Facebook"
-                    >
+                    <a href="#" aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
 
-                    <a
-                        href="#"
-                        aria-label="Instagram"
-                    >
+                    <a href="#" aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
 
-                    <a
-                        href="#"
-                        aria-label="TikTok"
-                    >
+                    <a href="#" aria-label="TikTok">
                         <i class="fa-brands fa-tiktok"></i>
                     </a>
 
-                    <a
-                        href="#"
-                        aria-label="WhatsApp"
-                    >
+                    <a href="#" aria-label="WhatsApp">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
 
@@ -747,16 +634,16 @@
                 <h3>Contacto</h3>
 
                 <p hidden>
-    <i class="fa-solid fa-location-dot"></i>
-</p>
+                    <i class="fa-solid fa-location-dot"></i>
+                </p>
 
-<p hidden>
-    <i class="fa-solid fa-phone"></i>
-</p>
+                <p hidden>
+                    <i class="fa-solid fa-phone"></i>
+                </p>
 
-<p hidden>
-    <i class="fa-solid fa-envelope"></i>
-</p>
+                <p hidden>
+                    <i class="fa-solid fa-envelope"></i>
+                </p>
 
             </div>
 
@@ -767,10 +654,10 @@
             <div class="contenedor pie-inferior-contenido">
 
                 <p>
-    &copy;
-    <span id="anio-actual"></span>
-    AVYNEXO.
-</p>
+                    &copy;
+                    <span id="anio-actual"></span>
+                    AVYNEXO.
+                </p>
 
                 <div>
                     <a href="#">Política de privacidad</a>
@@ -787,38 +674,21 @@
          WHATSAPP
     ====================================================== -->
 
-    <a
-    href="#"
-    class="boton-whatsapp"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Contactar por WhatsApp"
-    hidden
->
-    <i class="fa-brands fa-whatsapp"></i>
-    <span>¿Necesitas ayuda?</span>
-</a>
+    <a href="#" class="boton-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"
+        hidden>
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>¿Necesitas ayuda?</span>
+    </a>
 
     <!-- =====================================================
          MODAL DE VEHÍCULO
     ====================================================== -->
 
-    <div
-        class="modal"
-        id="modal-vehiculo"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Detalles del vehículo"
-    >
+    <div class="modal" id="modal-vehiculo" role="dialog" aria-modal="true" aria-label="Detalles del vehículo">
 
         <div class="modal-contenido">
 
-            <button
-                type="button"
-                class="modal-cerrar"
-                id="cerrar-modal"
-                aria-label="Cerrar ventana"
-            >
+            <button type="button" class="modal-cerrar" id="cerrar-modal" aria-label="Cerrar ventana">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
@@ -832,12 +702,7 @@
          NOTIFICACIÓN
     ====================================================== -->
 
-    <div
-        class="notificacion"
-        id="notificacion"
-        role="status"
-        aria-live="polite"
-    >
+    <div class="notificacion" id="notificacion" role="status" aria-live="polite">
 
         <i class="fa-solid fa-circle-check"></i>
 

@@ -8,6 +8,11 @@ const {
     "../config/database"
 );
 
+const {
+    revocarSesion
+} = require(
+    "../utils/revocarSesion"
+);
 
 /* =========================================================
    CARGAR CONTEXTO DE LA AGENCIA
@@ -55,12 +60,14 @@ async function cargarContextoAgencia(
     u.apellido,
     u.correo,
     u.foto_perfil,
+    u.version_autenticacion,
     u.estado,
 
-                    r.id AS rol_id,
-                    r.nombre AS rol_nombre,
-                    r.codigo AS rol_codigo,
-                    r.nivel AS rol_nivel
+r.id AS rol_id,
+r.nombre AS rol_nombre,
+r.codigo AS rol_codigo,
+r.nivel AS rol_nivel,
+r.activo AS rol_activo
 
                 FROM usuarios u
 
@@ -79,31 +86,73 @@ async function cargarContextoAgencia(
 
         if (!usuarios.length) {
 
-            return res
-                .status(403)
-                .send(
-                    "El usuario de esta sesión ya no existe."
-                );
+    return revocarSesion(
+        req,
+        res,
+        "El usuario de esta sesión ya no existe."
+    );
 
-        }
-
+}
 
         const usuario =
             usuarios[0];
+    
+/* =================================================
+   VALIDAR VERSION DE AUTENTICACION
+================================================= */
 
+const versionSesion =
+    Number(
+        usuarioSesion.versionAutenticacion
+    );
+
+const versionActual =
+    Number(
+        usuario.version_autenticacion
+    );
+
+
+if (
+    !Number.isSafeInteger(versionSesion) ||
+    versionSesion <= 0 ||
+    !Number.isSafeInteger(versionActual) ||
+    versionActual <= 0 ||
+    versionSesion !== versionActual
+) {
+
+    return revocarSesion(
+        req,
+        res,
+        "Tu sesión ha sido invalidada por seguridad. Debes iniciar sesión nuevamente."
+    );
+
+}
 
         if (
-            usuario.estado !==
-            "activo"
-        ) {
+    usuario.estado !==
+    "activo"
+) {
 
-            return res
-                .status(403)
-                .send(
-                    "Tu cuenta ya no se encuentra activa."
-                );
+    return revocarSesion(
+        req,
+        res,
+        "Tu cuenta ya no se encuentra activa."
+    );
 
-        }
+}
+
+
+if (
+    Number(usuario.rol_activo) !== 1
+) {
+
+    return revocarSesion(
+        req,
+        res,
+        "Tu rol de usuario ya no se encuentra activo."
+    );
+
+}
 
 
         /*
@@ -124,21 +173,55 @@ async function cargarContextoAgencia(
 
 
         if (
-            !usuario.agencia_id ||
-            Number(
-                usuario.agencia_id
-            ) <= 0
-        ) {
+    !usuario.agencia_id ||
+    Number(
+        usuario.agencia_id
+    ) <= 0
+) {
 
-            return res
-                .status(403)
-                .send(
-                    "Tu usuario no está asociado a una agencia."
-                );
+    return revocarSesion(
+        req,
+        res,
+        "Tu usuario no está asociado a una agencia."
+    );
 
-        }
+}
+
+/* =================================================
+   VALIDAR AGENCIA ORIGINAL DE LA SESIÓN
+================================================= */
+
+const agenciaSesionId =
+    Number(
+        usuarioSesion.agenciaId
+    );
 
 
+const agenciaActualId =
+    Number(
+        usuario.agencia_id
+    );
+
+
+if (
+    !Number.isSafeInteger(
+        agenciaSesionId
+    ) ||
+    agenciaSesionId <= 0 ||
+    !Number.isSafeInteger(
+        agenciaActualId
+    ) ||
+    agenciaActualId <= 0 ||
+    agenciaSesionId !== agenciaActualId
+) {
+
+    return revocarSesion(
+        req,
+        res,
+        "La agencia asociada a tu sesión ha cambiado. Debes iniciar sesión nuevamente."
+    );
+
+}
         /* =================================================
            2. VALIDAR LA AGENCIA REAL DEL USUARIO
         ================================================= */

@@ -106,8 +106,12 @@ async function procesarTransferenciaLogin(req, res) {
 
         // Mantener la estructura de sesión de AVYNEXO.
         req.session.usuario = {
-            id: usuario.id,
-            agenciaId: usuario.agenciaId,
+    id: usuario.id,
+
+    versionAutenticacion:
+        usuario.versionAutenticacion,
+
+    agenciaId: usuario.agenciaId,
             nombre: usuario.nombre,
             apellido: usuario.apellido,
             correo: usuario.correo,

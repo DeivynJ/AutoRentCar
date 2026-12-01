@@ -1,6 +1,18 @@
 const express = require("express");
 
 const {
+    pool
+} = require(
+    "../config/database"
+);
+
+const {
+    revocarSesion
+} = require(
+    "../utils/revocarSesion"
+);
+
+const {
     mostrarLogin,
     procesarLogin,
     cerrarSesion
@@ -78,7 +90,7 @@ router.post(
 router.post(
     "/sesion/continuar",
     validarOrigenMismaAplicacion,
-    (req, res, next) => {
+    async (req, res, next) => {
 
         res.setHeader(
             "Cache-Control",
@@ -111,6 +123,87 @@ router.post(
                 ok: false
             });
         }
+
+        /* =================================================
+   VALIDAR AUTORIZACION ANTES DE RENOVAR LA SESION
+================================================= */
+
+try {
+
+    const usuarios =
+        await pool.query(
+            `
+            SELECT
+                u.id,
+                u.agencia_id,
+                u.estado,
+                u.version_autenticacion,
+
+                r.codigo AS rol_codigo,
+                r.activo AS rol_activo
+
+            FROM usuarios u
+
+            INNER JOIN roles r
+                ON r.id = u.rol_id
+
+            WHERE u.id = ?
+
+            LIMIT 1
+            `,
+            [usuario.id]
+        );
+
+
+    const usuarioActual =
+        usuarios[0];
+
+
+    const versionSesion =
+        Number(
+            usuario.versionAutenticacion
+        );
+
+    const versionActual =
+        Number(
+            usuarioActual?.version_autenticacion
+        );
+
+
+    if (
+        !usuarioActual ||
+        usuarioActual.estado !== "activo" ||
+        Number(usuarioActual.rol_activo) !== 1 ||
+        usuarioActual.rol_codigo !== usuario.rolCodigo ||
+        Number(usuarioActual.agencia_id) !==
+            Number(usuario.agenciaId) ||
+        !Number.isSafeInteger(versionSesion) ||
+        versionSesion <= 0 ||
+        !Number.isSafeInteger(versionActual) ||
+        versionActual <= 0 ||
+        versionSesion !== versionActual
+    ) {
+
+        return revocarSesion(
+            req,
+            res,
+            "Tu sesión ya no se encuentra autorizada."
+        );
+
+    }
+
+} catch (error) {
+
+    console.error(
+        "Error validando renovación de sesión:",
+        error.code || error.name
+    );
+
+    return res.status(500).json({
+        ok: false
+    });
+
+}
 
         /*
          * Guardar la sesión renueva su expiración

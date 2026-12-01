@@ -37,6 +37,8 @@ const {
 
     actualizarUsuario,
 
+    restablecerPasswordUsuarioAgencia,
+
     mostrarSuscripciones,
 
     mostrarSuscripcionAgencia,
@@ -258,6 +260,15 @@ router.get(
 router.post(
     "/admin/agencias/:id/usuarios/:usuarioId/editar",
     actualizarUsuario
+);
+
+/* =========================================================
+   RESTABLECER CONTRASEÑA DE USUARIO DE AGENCIA
+========================================================= */
+
+router.post(
+    "/admin/agencias/:id/usuarios/:usuarioId/password",
+    restablecerPasswordUsuarioAgencia
 );
 
 /* =========================================================

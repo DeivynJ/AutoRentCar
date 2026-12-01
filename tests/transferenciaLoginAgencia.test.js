@@ -19,8 +19,9 @@ function crearBaseSimulada({ autorizado = true } = {}) {
     let siguienteId = 1;
 
     const usuario = {
-        id: 11,
-        agencia_id: 2,
+    id: 11,
+    agencia_id: 2,
+    version_autenticacion: 2,
         nombre: "Usuario",
         apellido: "De prueba",
         correo: "usuario@example.invalid",
@@ -48,9 +49,11 @@ function crearBaseSimulada({ autorizado = true } = {}) {
                 consulta.includes("select a.slug") &&
                 consulta.includes("from usuarios u")
             ) {
-                return autorizado
-                    ? [{ slug: usuario.agencia_slug }]
-                    : [];
+                return autorizado &&
+    parametros[2] === usuario.version_autenticacion
+
+    ? [{ slug: usuario.agencia_slug }]
+    : [];
             }
 
             if (
@@ -136,7 +139,8 @@ const dominioCorrecto = {
 async function emitir(servicio) {
     return servicio.emitirTransferencia({
         usuarioId: 11,
-        agenciaId: 2
+        agenciaId: 2,
+        versionAutenticacion: 2
     });
 }
 
@@ -181,6 +185,7 @@ test("permite acceso desde la agencia correcta", async () => {
     });
 
     assert.equal(usuario.id, 11);
+    assert.equal(usuario.versionAutenticacion, 2);
     assert.equal(usuario.agenciaId, 2);
     assert.equal(usuario.rolCodigo, "admin_agencia");
     assert.notEqual(
@@ -311,3 +316,25 @@ test("rechaza transferencias de usuarios no autorizados", async () => {
         0
     );
 });
+
+test(
+    "rechaza emitir una transferencia con una versión anterior",
+    async () => {
+
+        const bd = crearBaseSimulada();
+
+        await assert.rejects(
+            bd.servicio.emitirTransferencia({
+                usuarioId: 11,
+                agenciaId: 2,
+                versionAutenticacion: 1
+            })
+        );
+
+        assert.equal(
+            bd.transferencias.length,
+            0
+        );
+
+    }
+);
