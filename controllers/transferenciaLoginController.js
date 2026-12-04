@@ -123,13 +123,65 @@ async function procesarTransferenciaLogin(req, res) {
             rolNivel: usuario.rolNivel
         };
 
-        // Confirmar almacenamiento antes de conceder acceso.
-        await new Promise((resolve, reject) => {
-            req.session.save(error => {
-                if (error) return reject(error);
-                resolve();
+        
+        /* =================================================
+           CONFIRMAR ALMACENAMIENTO DE SESIÓN
+        ================================================= */
+
+        try {
+
+            await new Promise((resolve, reject) => {
+
+                req.session.save(error => {
+
+                    if (error) return reject(error);
+
+                    resolve();
+
+                });
+
             });
-        });
+
+        } catch (error) {
+
+            delete req.session.usuario;
+
+            await new Promise(resolve => {
+
+                req.session.destroy(errorCierre => {
+
+                    if (errorCierre) {
+
+                        console.error(
+                            "Error limpiando sesión fallida:",
+                            errorCierre.code || errorCierre.name
+                        );
+
+                    }
+
+                    resolve();
+
+                });
+
+            });
+
+            res.clearCookie("autorentcar.sid", {
+
+                path: "/",
+
+                httpOnly: true,
+
+                sameSite: "lax",
+
+                secure:
+                    process.env.NODE_ENV === "production"
+
+            });
+
+            throw error;
+
+        }
+
 
         return res.status(200).json({
             ok: true,

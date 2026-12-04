@@ -8,6 +8,23 @@ const {
     emitirTransferencia
 } = require("../services/transferenciaLoginAgenciaService");
 
+const {
+
+    obtenerUrlComercial
+
+} = require(
+    "../utils/urlComercial"
+);
+
+
+const {
+
+    renderizarInicioComercial
+
+} = require(
+    "./comercialController"
+);
+
 const MENSAJE_LOGIN_INVALIDO =
     "No fue posible iniciar sesión con las credenciales proporcionadas.";
 
@@ -17,22 +34,97 @@ const HASH_PASSWORD_FICTICIO =
         12
     );
 
-function renderizarLoginInvalido(
-    res
+
+/* =========================================================
+   MOSTRAR ERROR DE ACCESO EN LA PÁGINA COMERCIAL
+========================================================= */
+
+function renderizarErrorAcceso(
+    req,
+    res,
+    estadoHttp,
+    mensaje,
+    aviso
 ) {
 
-    return res.status(401).render(
-        "auth/login",
-        {
-            titulo:
-                "Iniciar sesión",
+    res.setHeader(
+        "Cache-Control",
+        "no-store, private"
+    );
 
-            error:
-                MENSAJE_LOGIN_INVALIDO
+
+    /*
+     * Compatibilidad con solicitudes de acceso
+     * provenientes de subdominios de agencias.
+     */
+
+    if (
+        req.contextoDominio?.tipo === "agencia"
+    ) {
+
+        return res.redirect(
+
+            303,
+
+            obtenerUrlComercial(
+                req,
+                {
+                    abrirLogin: true,
+                    aviso
+                }
+            )
+
+        );
+
+    }
+
+
+    return renderizarInicioComercial(
+
+        req,
+
+        res,
+
+        {
+
+            abrirLogin: true,
+
+            errorLogin: mensaje,
+
+            estadoHttp
+
         }
+
     );
 
 }
+
+
+/* =========================================================
+   CREDENCIALES NO VÁLIDAS
+========================================================= */
+
+function renderizarLoginInvalido(
+    req,
+    res
+) {
+
+    return renderizarErrorAcceso(
+
+        req,
+
+        res,
+
+        401,
+
+        MENSAJE_LOGIN_INVALIDO,
+
+        "login_invalido"
+
+    );
+
+}
+
 
 /* =========================================================
    RUTA DE INICIO SEGÚN EL USUARIO
@@ -136,83 +228,47 @@ function usuarioPuedeAccederDesdeDominio(
     );
 
 }
-
+/* =========================================================
+   AVYNEXO - COMPATIBILIDAD CON EL LOGIN ANTERIOR
+========================================================= */
 
 async function mostrarLogin(
     req,
     res
 ) {
 
-       if (req.session?.usuario) {
+    res.setHeader(
+        "Cache-Control",
+        "no-store, private"
+    );
 
-    const sesionAntiguaEnPlataforma =
-        req.contextoDominio?.tipo === "plataforma" &&
-        req.session.usuario.rolCodigo !== "superadmin";
-
-    if (!sesionAntiguaEnPlataforma) {
-
-        if (
-            !usuarioPuedeAccederDesdeDominio(
-                req.session.usuario,
-                req.contextoDominio
-            )
-        ) {
-            return res.status(403).send(
-                "Esta sesión no corresponde al dominio solicitado."
-            );
-        }
-
-        return res.redirect(
-            obtenerRutaInicioUsuario(
-                req.session.usuario
-            )
-        );
-    }
-
-    /*
-     * Una sesión antigua de agencia en
-     * avynexo.com debe mostrar el login.
-     *
-     * El POST /login realizará la
-     * transferencia al subdominio correcto.
-     */
-
-}
 
     const aviso =
-    String(
-        req.query.aviso ||
-        ""
-    ).trim();
+        req.query.aviso === "suscripcion_vencida"
+
+            ? "suscripcion_vencida"
+
+            : null;
 
 
-let mensajeLogin =
-    null;
+    return res.redirect(
 
+        302,
 
-if (
-    aviso ===
-    "suscripcion_vencida"
-) {
+        obtenerUrlComercial(
+            req,
+            {
 
-    mensajeLogin =
-        "La suscripción de tu agencia ha vencido. Comunícate con el administrador de la plataforma para renovar el servicio.";
+                abrirLogin: true,
+
+                aviso
+
+            }
+        )
+
+    );
 
 }
-
-
-return res.render(
-    "auth/login",
-    {
-        titulo:
-            "Iniciar sesión",
-
-        error:
-            mensajeLogin
-    }
-  );
-}
-
 async function procesarLogin(req, res) {
     const correo = String(
         req.body.correo || ""
@@ -225,14 +281,21 @@ async function procesarLogin(req, res) {
     );
 
     if (!correo || !password) {
-        return res.status(400).render(
-            "auth/login",
-            {
-                titulo: "Iniciar sesión",
-                error:
-                    "Completa el correo y la contraseña."
-            }
+
+        return renderizarErrorAcceso(
+
+            req,
+
+            res,
+
+            400,
+
+            "Completa el correo y la contraseña.",
+
+            "campos_incompletos"
+
         );
+
     }
 
     let conexion;
@@ -277,46 +340,47 @@ END AS bloqueo_temporal_activo,
             );
 
         const usuario =
-    usuarios[0] ||
-    null;
+            usuarios[0] ||
+            null;
 
 
-const hashComparacion =
-    usuario?.password_hash ||
-    HASH_PASSWORD_FICTICIO;
+        const hashComparacion =
+            usuario?.password_hash ||
+            HASH_PASSWORD_FICTICIO;
 
 
-const passwordCorrecta =
-    await bcrypt.compare(
-        password,
-        hashComparacion
-    );
+        const passwordCorrecta =
+            await bcrypt.compare(
+                password,
+                hashComparacion
+            );
 
 
-if (
-    !usuario ||
-    usuario.estado !== "activo" ||
-    Number(usuario.rol_activo) !== 1 ||
-    Number(
-        usuario.bloqueo_temporal_activo
-    ) === 1 ||
-    (
-        usuario.rol_codigo !==
-            "superadmin" &&
-        !usuario.agencia_id
-    )
-) {
+        if (
+            !usuario ||
+            usuario.estado !== "activo" ||
+            Number(usuario.rol_activo) !== 1 ||
+            Number(
+                usuario.bloqueo_temporal_activo
+            ) === 1 ||
+            (
+                usuario.rol_codigo !==
+                "superadmin" &&
+                !usuario.agencia_id
+            )
+        ) {
 
-    return renderizarLoginInvalido(
-        res
-    );
+            return renderizarLoginInvalido(
+                req,
+                res
+            );
 
-}
+        }
 
-       if (!passwordCorrecta) {
+        if (!passwordCorrecta) {
 
-    await conexion.query(
-        `
+            await conexion.query(
+                `
         UPDATE usuarios
         SET
             bloqueado_hasta =
@@ -340,16 +404,26 @@ if (
                 END
 
         WHERE id = ?
-        `,
-        [usuario.id]
-    );
+AND version_autenticacion = ?
+AND estado = 'activo'
+AND (
+    bloqueado_hasta IS NULL
+    OR bloqueado_hasta <= NOW()
+)
+`,
+[
+    usuario.id,
+    Number(usuario.version_autenticacion)
+]
+            );
 
 
-    return renderizarLoginInvalido(
-        res
-    );
+            return renderizarLoginInvalido(
+                req,
+                res
+            );
 
-}
+        }
         /* =================================================
            VALIDAR AGENCIA ANTES DE CREAR LA SESIÓN
         ================================================= */
@@ -372,6 +446,7 @@ if (
         ) {
 
             return renderizarLoginInvalido(
+                req,
                 res
             );
 
@@ -383,18 +458,19 @@ if (
         ============================================= */
 
         if (
-    (
-        req.contextoDominio?.tipo === "plataforma" ||
-        (
-            req.contextoDominio?.tipo === "local" &&
-            process.env.NODE_ENV !== "production"
-        )
-    ) &&
-    usuario.rol_codigo !== "superadmin"
-) {
+            (
+                req.contextoDominio?.tipo === "plataforma" ||
+                (
+                    req.contextoDominio?.tipo === "local" &&
+                    process.env.NODE_ENV !== "production"
+                )
+            ) &&
+            usuario.rol_codigo !== "superadmin"
+        ) {
 
             // Registrar el inicio de sesión correcto.
-            await conexion.query(
+
+            const resultadoAcceso = await conexion.query(
                 `
                 UPDATE usuarios
                 SET
@@ -402,9 +478,28 @@ if (
                     intentos_fallidos = 0,
                     bloqueado_hasta = NULL
                 WHERE id = ?
+                AND version_autenticacion = ?
+                AND estado = 'activo'
+                AND (
+                    bloqueado_hasta IS NULL
+                    OR bloqueado_hasta <= NOW()
+                )
                 `,
-                [usuario.id]
+                [
+                    usuario.id,
+                    Number(usuario.version_autenticacion)
+                ]
             );
+
+            if (Number(resultadoAcceso.affectedRows) !== 1) {
+
+                return renderizarLoginInvalido(
+                    req,
+                    res
+                );
+
+            }
+
 
             /*
              * Liberar la conexión utilizada por el login
@@ -427,12 +522,12 @@ if (
                 });
             });
 
-           const transferencia = await emitirTransferencia({
-    usuarioId: usuario.id,
-    agenciaId: usuario.agencia_id,
-    versionAutenticacion:
-        Number(usuario.version_autenticacion)
-});
+            const transferencia = await emitirTransferencia({
+                usuarioId: usuario.id,
+                agenciaId: usuario.agencia_id,
+                versionAutenticacion:
+                    Number(usuario.version_autenticacion)
+            });
             const { token, slug } = transferencia;
 
             // Evitar almacenar en caché la redirección.
@@ -453,46 +548,87 @@ if (
              * no como parámetro de consulta HTTP.
              */
             const esEntornoLocal =
-    req.contextoDominio?.tipo === "local" &&
-    process.env.NODE_ENV !== "production";
+                req.contextoDominio?.tipo === "local" &&
+                process.env.NODE_ENV !== "production";
 
-let urlTransferencia;
+            let urlTransferencia;
 
-if (esEntornoLocal) {
+            if (esEntornoLocal) {
 
-    const puerto = Number(process.env.PORT) || 3000;
+                const puerto = Number(process.env.PORT) || 3000;
 
-    if (
-        !Number.isSafeInteger(puerto) ||
-        puerto < 1 ||
-        puerto > 65535
-    ) {
-        throw new Error("Puerto local inválido.");
-    }
+                if (
+                    !Number.isSafeInteger(puerto) ||
+                    puerto < 1 ||
+                    puerto > 65535
+                ) {
+                    throw new Error("Puerto local inválido.");
+                }
 
-    urlTransferencia =
-        `http://${slug}.localhost:${puerto}` +
-        `/transferencia-login#token=${token}`;
+                urlTransferencia =
+                    `http://${slug}.localhost:${puerto}` +
+                    `/transferencia-login#token=${token}`;
 
-} else {
+            } else {
 
-    urlTransferencia =
-        `https://${slug}.avynexo.com` +
-        `/transferencia-login#token=${token}`;
+                urlTransferencia =
+                    `https://${slug}.avynexo.com` +
+                    `/transferencia-login#token=${token}`;
 
-}
+            }
 
-return res.redirect(303, urlTransferencia);
+            return res.redirect(303, urlTransferencia);
+        }
+
+        /* =================================================
+           REGISTRAR ACCESO ANTES DE CREAR LA SESIÓN
+        ================================================= */
+
+        
+        const resultadoAcceso = await conexion.query(
+            `
+            UPDATE usuarios
+            SET
+                ultimo_acceso = NOW(),
+                intentos_fallidos = 0,
+                bloqueado_hasta = NULL
+            WHERE id = ?
+            AND version_autenticacion = ?
+            AND estado = 'activo'
+            AND (
+                bloqueado_hasta IS NULL
+                OR bloqueado_hasta <= NOW()
+            )
+            `,
+            [
+                usuario.id,
+                Number(usuario.version_autenticacion)
+            ]
+        );
+
+        if (Number(resultadoAcceso.affectedRows) !== 1) {
+
+            return renderizarLoginInvalido(
+                req,
+                res
+            );
+
         }
 
 
-                await new Promise((resolve, reject) => {
+        conexion.release();
+        conexion = null;
 
-            req.session.regenerate((error) => {
 
-                if (error) {
-                    return reject(error);
-                }
+        /* =================================================
+           REGENERAR SESIÓN
+        ================================================= */
+
+        await new Promise((resolve, reject) => {
+
+            req.session.regenerate(error => {
+
+                if (error) return reject(error);
 
                 resolve();
 
@@ -501,62 +637,107 @@ return res.redirect(303, urlTransferencia);
         });
 
 
+        /* =================================================
+           ESTABLECER USUARIO AUTENTICADO
+        ================================================= */
 
-       req.session.usuario = {
+        req.session.usuario = {
 
-    id:
-        usuario.id,
+            id: usuario.id,
 
-    versionAutenticacion:
-        Number(usuario.version_autenticacion),
+            versionAutenticacion:
+                Number(usuario.version_autenticacion),
 
-    agenciaId:
-        usuario.agencia_id,
+            agenciaId: usuario.agencia_id,
 
-    nombre:
-        usuario.nombre,
+            nombre: usuario.nombre,
 
-    apellido:
-        usuario.apellido,
+            apellido: usuario.apellido,
 
-    correo:
-        usuario.correo,
+            correo: usuario.correo,
 
-    foto_perfil:
-        usuario.foto_perfil ||
-        null,
+            foto_perfil:
+                usuario.foto_perfil || null,
 
-    rolId:
-        usuario.rol_id,
+            rolId: usuario.rol_id,
 
-    rolNombre:
-        usuario.rol_nombre,
+            rolNombre: usuario.rol_nombre,
 
-    rolCodigo:
-        usuario.rol_codigo,
+            rolCodigo: usuario.rol_codigo,
 
-    rolNivel:
-        usuario.rol_nivel
+            rolNivel: usuario.rol_nivel
 
-};
+        };
 
-        await conexion.query(
-            `
-            UPDATE usuarios
-SET
-    ultimo_acceso = NOW(),
-    intentos_fallidos = 0,
-    bloqueado_hasta = NULL
-WHERE id = ?
-            `,
-            [usuario.id]
-        );
+
+        /* =================================================
+           CONFIRMAR ALMACENAMIENTO DE SESIÓN
+        ================================================= */
+
+        try {
+
+            await new Promise((resolve, reject) => {
+
+                req.session.save(error => {
+
+                    if (error) return reject(error);
+
+                    resolve();
+
+                });
+
+            });
+
+        } catch (error) {
+
+            delete req.session.usuario;
+
+            await new Promise(resolve => {
+
+                req.session.destroy(errorCierre => {
+
+                    if (errorCierre) {
+
+                        console.error(
+                            "Error limpiando sesión fallida:",
+                            errorCierre.code || errorCierre.name
+                        );
+
+                    }
+
+                    resolve();
+
+                });
+
+            });
+
+            res.clearCookie("autorentcar.sid", {
+
+                path: "/",
+
+                httpOnly: true,
+
+                sameSite: "lax",
+
+                secure:
+                    process.env.NODE_ENV === "production"
+
+            });
+
+            throw error;
+
+        }
+
 
         return res.redirect(
-    obtenerRutaInicioUsuario(
-        req.session.usuario
-    )
-);
+
+            obtenerRutaInicioUsuario(
+                req.session.usuario
+            )
+
+        );
+
+
 
     } catch (error) {
         console.error(
@@ -564,13 +745,18 @@ WHERE id = ?
             error
         );
 
-        return res.status(500).render(
-            "auth/login",
-            {
-                titulo: "Iniciar sesión",
-                error:
-                    "Ocurrió un error al iniciar sesión."
-            }
+        return renderizarErrorAcceso(
+
+            req,
+
+            res,
+
+            500,
+
+            "Ocurrió un error al iniciar sesión.",
+
+            "error_acceso"
+
         );
     } finally {
         if (conexion) {
@@ -579,47 +765,96 @@ WHERE id = ?
     }
 }
 
+
+/* =========================================================
+   AVYNEXO - CIERRE SEGURO DE SESIÓN
+========================================================= */
+
 function cerrarSesion(
     req,
     res
 ) {
 
-    const rutaActual =
-        obtenerRutaInicioUsuario(
-            req.session?.usuario
+    res.setHeader(
+        "Cache-Control",
+        "no-store, private"
+    );
+
+
+    const destino =
+        obtenerUrlComercial(req);
+
+
+    function finalizarCierreSesion() {
+
+        res.clearCookie(
+
+            "autorentcar.sid",
+
+            {
+
+                path: "/",
+
+                httpOnly: true,
+
+                sameSite: "lax",
+
+                secure:
+                    process.env.NODE_ENV ===
+                    "production"
+
+            }
+
         );
 
 
-    req.session.destroy(
+        return res.redirect(
+            303,
+            destino
+        );
+
+    }
+
+
+    if (!req.session) {
+
+        return finalizarCierreSesion();
+
+    }
+
+
+    return req.session.destroy(
+
         (error) => {
 
             if (error) {
 
                 console.error(
+
                     "No fue posible cerrar la sesión:",
-                    error
+
+                    error.code || error.name
+
                 );
 
 
-                return res.redirect(
-                    rutaActual
+                return res.status(500).send(
+
+                    "No fue posible cerrar la sesión correctamente. Inténtalo nuevamente."
+
                 );
 
             }
 
 
-            res.clearCookie(
-                "autorentcar.sid"
-            );
-
-
-            return res.redirect(
-                "/login"
-            );
+            return finalizarCierreSesion();
 
         }
+
     );
+
 }
+
 
 module.exports = {
     mostrarLogin,

@@ -119,6 +119,10 @@ const authRoutes = require(
     "./routes/authRoutes"
 );
 
+const comercialRoutes = require(
+    "./routes/comercialRoutes"
+);
+
 const adminRoutes = require(
     "./routes/adminRoutes"
 );
@@ -539,17 +543,11 @@ app.use(
 );
 
 /* =========================================================
-   RUTA PRINCIPAL
+   AVYNEXO - PÁGINA COMERCIAL PRINCIPAL
 ========================================================= */
 
-app.get(
-    "/",
-    (req, res) => {
-
-        return res.redirect(
-            "/login"
-        );
-    }
+app.use(
+    comercialRoutes
 );
 
 

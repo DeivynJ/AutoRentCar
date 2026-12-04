@@ -33,6 +33,14 @@ const {
     "../controllers/transferenciaLoginController"
 );
 
+const {
+
+    obtenerUrlComercial
+
+} = require(
+    "../utils/urlComercial"
+);
+
 const router = express.Router();
 
 /* =========================================================
@@ -63,24 +71,87 @@ router.get(
    AVYNEXO - PÁGINA PÚBLICA DE PLANES
 ========================================================= */
 
+
+/* =========================================================
+   AVYNEXO - COMPATIBILIDAD DE PLANES COMERCIALES
+========================================================= */
+
 router.get(
+
     "/planes",
+
     (req, res) => {
 
-        return res.render(
-            "auth/planes",
-            {
-                titulo: "Planes"
-            }
+        const url =
+            new URL(
+                obtenerUrlComercial(req)
+            );
+
+
+        url.hash =
+            "planes";
+
+
+        const estadoHttp =
+
+            process.env.NODE_ENV === "production"
+
+                ? 301
+
+                : 302;
+
+
+        return res.redirect(
+
+            estadoHttp,
+
+            url.toString()
+
         );
 
     }
+
 );
+
 
 router.post(
     "/login",
     validarOrigenMismaAplicacion,
     procesarLogin
+);
+
+/* =========================================================
+   AVYNEXO - ACCESO DESDE LA PÁGINA COMERCIAL
+========================================================= */
+
+router.post(
+
+    "/",
+
+    (req, res, next) => {
+
+        const tipo =
+            req.contextoDominio?.tipo;
+
+
+        if (
+            tipo !== "plataforma" &&
+            tipo !== "local"
+        ) {
+
+            return next("route");
+
+        }
+
+
+        return next();
+
+    },
+
+    validarOrigenMismaAplicacion,
+
+    procesarLogin
+
 );
 
 /* =========================================================

@@ -1,0 +1,1077 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="<%= descripcion %>"
+    >
+
+    <meta name="theme-color" content="#18181b">
+
+    <title><%= titulo %></title>
+
+    <!-- IDENTIDAD AVYNEXO -->
+
+    <link
+        rel="icon"
+        type="image/x-icon"
+        href="/img/logo/favicon.ico"
+    >
+
+    <!-- TIPOGRAFÍA -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ICONOGRAFÍA -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- ESTILOS COMERCIALES -->
+
+    <link
+        rel="stylesheet"
+        href="/css/comercial.css"
+    >
+
+</head>
+
+<body class="comercial-body">
+
+    <!-- =============================================
+         NAVEGACIÓN PRINCIPAL
+    ============================================== -->
+
+    <header class="comercial-header">
+
+        <div class="comercial-container comercial-nav">
+
+            <a
+                href="#inicio"
+                class="comercial-brand"
+                aria-label="AVYNEXO, inicio"
+            >
+
+                <img
+                    src="/img/comercial/avynexo-logo-comercial.webp"
+                    alt=""
+                    width="54"
+                    height="54"
+                >
+
+                <span>AVYNEXO</span>
+
+            </a>
+
+
+<!-- MENÚ PARA DISPOSITIVOS MÓVILES -->
+
+<button
+    type="button"
+    id="comercial-menu-toggle"
+    class="comercial-menu-toggle"
+    aria-label="Abrir menú de navegación"
+    aria-controls="comercial-menu"
+    aria-expanded="false"
+    hidden
+>
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+</button>
+
+
+            <nav
+                id="comercial-menu"
+                class="comercial-menu"
+                aria-label="Navegación principal"
+            >
+
+                <a
+    href="#inicio"
+    aria-current="location"
+>
+    Inicio
+</a>
+
+                <a href="#funciones">Funciones</a>
+
+                <a href="#planes">Planes</a>
+
+                <a href="#contacto">Contacto</a>
+
+            </nav>
+
+            <a
+    href="/?acceso=1"
+    class="comercial-btn comercial-btn-primary"
+    id="comercial-login"
+>
+
+                Iniciar sesión
+
+                <i
+                    class="fa-solid fa-arrow-right"
+                    aria-hidden="true"
+                ></i>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =========================================
+             HERO PRINCIPAL
+        ========================================== -->
+
+        <section
+            class="comercial-hero"
+            id="inicio"
+        >
+
+            <div class="comercial-container comercial-hero-grid">
+
+                <div class="comercial-hero-content">
+
+                    <span class="comercial-eyebrow">
+
+                        Gestión inteligente para agencias
+
+                    </span>
+
+                    <h1>
+
+                        Gestiona tu rent a car con más
+                        <span>control y crecimiento.</span>
+
+                    </h1>
+
+                    <p>
+
+                        Administra tus vehículos, reservaciones,
+                        clientes, sucursales y pagos desde una sola
+                        plataforma. Organiza tu operación y dedica
+                        más tiempo a hacer crecer tu agencia.
+
+                    </p>
+
+                    <div class="comercial-actions">
+
+                        <a
+                            href="#contacto"
+                            class="comercial-btn comercial-btn-primary"
+                        >
+
+                            Solicitar información
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+                        <a
+                            href="#planes"
+                            class="comercial-btn comercial-btn-outline"
+                        >
+
+                            Ver planes
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                
+<!-- =============================================
+     PRESENTACIÓN PREMIUM DEL PRODUCTO
+============================================== -->
+
+<div class="comercial-hero-visual">
+
+    <div class="comercial-visual-stage">
+
+        <div
+            class="comercial-visual-orbit"
+            aria-hidden="true"
+        ></div>
+
+
+        <!-- PANEL ADMINISTRATIVO ILUSTRATIVO -->
+
+        <div class="comercial-preview">
+
+            <!-- MENÚ LATERAL -->
+
+            <aside
+                class="comercial-preview-sidebar"
+                aria-hidden="true"
+            >
+
+                <div class="comercial-preview-brand">
+
+                    <img
+                        src="/img/comercial/avynexo-logo-comercial.webp"
+                        alt=""
+                        width="28"
+                        height="28"
+                    >
+
+                    <span>AVYNEXO</span>
+
+                </div>
+
+                <div class="comercial-preview-nav">
+
+                    <span class="is-active">
+
+                        <i class="fa-solid fa-house"></i>
+                        Inicio
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Reservaciones
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-car-side"></i>
+                        Vehículos
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-users"></i>
+                        Clientes
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-wallet"></i>
+                        Pagos
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-chart-line"></i>
+                        Reportes
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-gear"></i>
+                        Configuración
+
+                    </span>
+
+                </div>
+
+            </aside>
+
+
+            <!-- CONTENIDO DEL PANEL -->
+
+            <div class="comercial-preview-main">
+
+                <div class="comercial-preview-top">
+
+                    <div>
+
+                        <h2>Resumen de tu agencia</h2>
+
+                        <p>Demostración visual · Datos ilustrativos</p>
+
+                    </div>
+
+                    <span
+                        class="comercial-preview-avatar"
+                        aria-hidden="true"
+                    >
+
+                        A
+
+                    </span>
+
+                </div>
+
+
+                <!-- INDICADORES -->
+
+                <div class="comercial-preview-grid">
+
+                    <article>
+
+                        <i
+                            class="fa-solid fa-car-side"
+                            aria-hidden="true"
+                        ></i>
+
+                        <strong>42</strong>
+
+                        <small>Vehículos</small>
+
+                    </article>
+
+                    <article>
+
+                        <i
+                            class="fa-solid fa-calendar-check"
+                            aria-hidden="true"
+                        ></i>
+
+                        <strong>18</strong>
+
+                        <small>Reservaciones</small>
+
+                    </article>
+
+                    <article>
+
+                        <i
+                            class="fa-solid fa-users"
+                            aria-hidden="true"
+                        ></i>
+
+                        <strong>36</strong>
+
+                        <small>Clientes</small>
+
+                    </article>
+
+                    <article>
+
+                        <i
+                            class="fa-solid fa-wallet"
+                            aria-hidden="true"
+                        ></i>
+
+                        <strong>24</strong>
+
+                        <small>Pagos registrados</small>
+
+                    </article>
+
+                </div>
+
+
+                <!-- GRÁFICO ILUSTRATIVO -->
+
+                <div class="comercial-preview-chart">
+
+                    <div class="comercial-chart-heading">
+
+                        <h3>Actividad de reservaciones</h3>
+
+                        <span>Últimos 7 días</span>
+
+                    </div>
+
+                    <svg
+                        class="comercial-chart-svg"
+                        viewBox="0 0 400 140"
+                        role="img"
+                        aria-label="Gráfico ilustrativo de reservaciones"
+                    >
+
+                        <defs>
+
+                            <linearGradient
+                                id="comercialChartGradient"
+                                x1="0%"
+                                y1="0%"
+                                x2="0%"
+                                y2="100%"
+                            >
+
+                                <stop
+                                    offset="0%"
+                                    stop-color="#22c55e"
+                                    stop-opacity=".45"
+                                />
+
+                                <stop
+                                    offset="100%"
+                                    stop-color="#22c55e"
+                                    stop-opacity="0"
+                                />
+
+                            </linearGradient>
+
+                        </defs>
+
+                        <g class="comercial-chart-lines">
+
+                            <path d="M10 20 H390"/>
+                            <path d="M10 45 H390"/>
+                            <path d="M10 70 H390"/>
+                            <path d="M10 95 H390"/>
+                            <path d="M10 120 H390"/>
+
+                        </g>
+
+                        <path
+
+                            d="M10 110
+                               C30 110 40 85 65 85
+                               S100 100 125 75
+                               S160 50 185 65
+                               S220 90 250 45
+                               S290 62 315 32
+                               S365 45 390 15
+                               L390 130
+                               L10 130 Z"
+
+                            fill="url(#comercialChartGradient)"
+
+                        />
+
+                        <path
+
+                            class="comercial-chart-curve"
+                            pathLength="1"
+
+                            d="M10 110
+                               C30 110 40 85 65 85
+                               S100 100 125 75
+                               S160 50 185 65
+                               S220 90 250 45
+                               S290 62 315 32
+                               S365 45 390 15"
+
+                        />
+
+                        <circle
+                            cx="390"
+                            cy="15"
+                            r="4"
+                            fill="#86efac"
+                        />
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+ <!-- =============================================
+     VEHÍCULO DE PRESENTACIÓN PREMIUM
+============================================== -->
+
+<div
+    class="comercial-vehicle"
+    aria-hidden="true"
+>
+
+    <div class="comercial-vehicle-light"></div>
+
+    <div class="comercial-vehicle-shadow"></div>
+
+    <img
+        src="/img/comercial/avynexo-hero-suv.webp"
+        alt=""
+        width="1200"
+        height="568"
+        decoding="async"
+        fetchpriority="high"
+    >
+
+</div>
+         </div>
+
+    </div>
+
+</div>
+
+</section>
+
+       
+<!-- =============================================
+     AVYNEXO - FUNCIONALIDADES COMERCIALES
+============================================== -->
+
+<section
+    class="comercial-section comercial-features-section"
+    id="funciones"
+>
+
+    <div class="comercial-container">
+
+        <div class="comercial-section-heading">
+
+            <span class="comercial-eyebrow">
+
+                Funcionalidades AVYNEXO
+
+            </span>
+
+            <h2>
+
+                Todo lo que necesitas para
+                hacer crecer tu agencia.
+
+            </h2>
+
+            <p>
+
+                Simplifica tus operaciones con una plataforma
+                diseñada para empresas de alquiler de vehículos.
+
+            </p>
+
+        </div>
+
+
+        <!-- FUNCIONALIDADES DISPONIBLES -->
+
+        <%
+
+            const funcionalidadesComerciales = [
+
+                {
+                    icono: "fa-car-side",
+                    titulo: "Gestión de vehículos",
+                    descripcion:
+                        "Administra tu flota y consulta la disponibilidad de cada unidad desde un solo lugar."
+                },
+
+                {
+                    icono: "fa-calendar-check",
+                    titulo: "Reservaciones",
+                    descripcion:
+                        "Organiza tus alquileres y realiza el seguimiento de las reservaciones de tu agencia."
+                },
+
+                {
+                    icono: "fa-users",
+                    titulo: "Gestión de clientes",
+                    descripcion:
+                        "Centraliza la información de tus clientes y consulta sus operaciones."
+                },
+
+                {
+                    icono: "fa-wallet",
+                    titulo: "Pagos y comprobantes",
+                    descripcion:
+                        "Registra pagos y consulta los comprobantes asociados a tus operaciones."
+                },
+
+                {
+                    icono: "fa-building",
+                    titulo: "Sucursales",
+                    descripcion:
+                        "Administra diferentes ubicaciones de acuerdo con las capacidades de tu plan."
+                },
+
+                {
+                    icono: "fa-chart-line",
+                    titulo: "Reportes administrativos",
+                    descripcion:
+                        "Consulta información de tu agencia para apoyar la toma de decisiones."
+                },
+
+                {
+                    icono: "fa-globe",
+                    titulo: "Sitio web personalizado",
+                    descripcion:
+                        "Presenta tu agencia y catálogo público de vehículos mediante tu propio subdominio."
+                },
+
+                {
+                    icono: "fa-shield-halved",
+                    titulo: "Seguridad y permisos",
+                    descripcion:
+                        "Gestiona los accesos de tu equipo mediante roles y permisos administrativos."
+                }
+
+            ];
+
+        %>
+
+
+        <!-- TARJETAS DE FUNCIONALIDADES -->
+
+        <div class="comercial-features-grid">
+
+            <% funcionalidadesComerciales.forEach(
+                (funcionalidad, indice) => {
+            %>
+
+                <article class="comercial-feature">
+
+                    <div class="comercial-feature-top">
+
+                        <div class="comercial-feature-icon">
+
+                            <i
+                                class="fa-solid <%= funcionalidad.icono %>"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+                        <span
+                            class="comercial-feature-number"
+                            aria-hidden="true"
+                        >
+
+                            <%= String(indice + 1).padStart(2, "0") %>
+
+                        </span>
+
+                    </div>
+
+                    <h3>
+
+                        <%= funcionalidad.titulo %>
+
+                    </h3>
+
+                    <p>
+
+                        <%= funcionalidad.descripcion %>
+
+                    </p>
+
+                </article>
+
+            <% }); %>
+
+        </div>
+
+
+        <!-- MENSAJE DE CRECIMIENTO -->
+
+        <div class="comercial-features-banner">
+
+            <div class="comercial-features-banner-icon">
+
+                <i
+                    class="fa-solid fa-layer-group"
+                    aria-hidden="true"
+                ></i>
+
+            </div>
+
+            <div class="comercial-features-banner-content">
+
+                <h3>
+
+                    Una plataforma preparada
+                    para crecer contigo.
+
+                </h3>
+
+                <p>
+
+                    Desde tu primera operación hasta la
+                    administración de varias sucursales.
+
+                </p>
+
+            </div>
+
+            <a
+                href="#planes"
+                class="comercial-btn comercial-btn-outline"
+            >
+
+                Conocer planes
+
+                <i
+                    class="fa-solid fa-arrow-right"
+                    aria-hidden="true"
+                ></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        
+<!-- =============================================
+     AVYNEXO - PLANES COMERCIALES PREMIUM
+============================================== -->
+
+<section
+    class="comercial-section comercial-section-alt comercial-plans-section"
+    id="planes"
+>
+
+    <div class="comercial-container">
+
+        <div class="comercial-section-heading">
+
+            <span class="comercial-eyebrow">
+
+                Planes AVYNEXO
+
+            </span>
+
+            <h2>
+
+                El plan ideal para tu agencia
+
+            </h2>
+
+            <p>
+
+                Desde tu primera operación hasta la administración
+                de varias sucursales. Descubre cómo AVYNEXO
+                puede ayudarte a organizar y hacer crecer tu negocio.
+
+            </p>
+
+        </div>
+
+
+        <!-- TARJETAS COMERCIALES -->
+
+        <div class="comercial-plans-grid">
+
+            <% planesComerciales.forEach((plan) => { %>
+
+                <article
+                    class="comercial-plan <%= plan.destacado ? 'comercial-plan-featured' : '' %>"
+                >
+
+                    <% if (plan.destacado) { %>
+
+                        <span class="comercial-plan-badge">
+
+                            Para crecer
+
+                        </span>
+
+                    <% } %>
+
+
+                    <div class="comercial-plan-icon">
+
+                        <i
+                            class="fa-solid <%= plan.icono %>"
+                            aria-hidden="true"
+                        ></i>
+
+                    </div>
+
+
+                    <div class="comercial-plan-heading">
+
+                        <span class="comercial-plan-kicker">
+
+                            <%= plan.etiqueta %>
+
+                        </span>
+
+                        <h3>
+
+                            <%= plan.nombre %>
+
+                        </h3>
+
+                        <p>
+
+                            <%= plan.descripcion %>
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARACTERÍSTICAS -->
+
+                    <ul class="comercial-plan-features">
+
+                        <% plan.caracteristicas.forEach((caracteristica) => { %>
+
+                            <li>
+
+                                <i
+                                    class="fa-solid fa-check"
+                                    aria-hidden="true"
+                                ></i>
+
+                                <span>
+
+                                    <%= caracteristica %>
+
+                                </span>
+
+                            </li>
+
+                        <% }); %>
+
+                    </ul>
+
+
+                    <!-- CONTACTO PERSONALIZADO -->
+
+                    <a
+                        href="<%= crearEnlaceWhatsApp('Hola, me interesa el plan ' + plan.nombre + ' de AVYNEXO. Quisiera recibir más información.') %>"
+
+                        target="_blank"
+
+                        rel="noopener noreferrer"
+
+                        aria-label="Solicitar información del plan <%= plan.nombre %> por WhatsApp"
+
+                        class="comercial-btn <%= plan.destacado ? 'comercial-btn-primary' : 'comercial-btn-dark' %>"
+                    >
+
+                        <i
+                            class="fa-brands fa-whatsapp"
+                            aria-hidden="true"
+                        ></i>
+
+                        Solicitar información
+
+                    </a>
+
+                </article>
+
+            <% }); %>
+
+        </div>
+
+
+        <!-- CONDICIONES COMERCIALES -->
+
+        <p class="comercial-plans-note">
+
+            Las características y capacidades disponibles
+            están sujetas a las condiciones de cada plan.
+            Contáctanos para conocer los detalles.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+        
+<!-- =============================================
+     AVYNEXO - CONTACTO COMERCIAL PREMIUM
+============================================== -->
+
+<section
+    class="comercial-section comercial-contact-section"
+    id="contacto"
+>
+
+    <div class="comercial-container">
+
+        <div class="comercial-contact">
+
+            <div
+                class="comercial-contact-decoration"
+                aria-hidden="true"
+            ></div>
+
+
+            <div class="comercial-contact-icon">
+
+                <i
+                    class="fa-solid fa-chart-line"
+                    aria-hidden="true"
+                ></i>
+
+            </div>
+
+
+            <div class="comercial-contact-content">
+
+                <span class="comercial-eyebrow">
+
+                    Crece con AVYNEXO
+
+                </span>
+
+                <h2>
+
+                    ¿Listo para llevar tu agencia
+                    al siguiente nivel?
+
+                </h2>
+
+                <p>
+
+                    Conversemos sobre tu negocio y descubre
+                    cómo AVYNEXO puede ayudarte a organizar
+                    tus operaciones y encontrar el plan
+                    adecuado para tu agencia.
+
+                </p>
+
+                <div class="comercial-contact-details">
+
+                    <span>
+
+                        <i
+                            class="fa-solid fa-check-circle"
+                            aria-hidden="true"
+                        ></i>
+
+                        Atención personalizada
+
+                    </span>
+
+                    <span>
+
+                        <i
+                            class="fa-solid fa-check-circle"
+                            aria-hidden="true"
+                        ></i>
+
+                        Orientación sobre nuestros planes
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="comercial-contact-actions">
+
+                <a
+                    href="<%= crearEnlaceWhatsApp('Hola, me interesa conocer AVYNEXO. Quisiera recibir información sobre la plataforma y sus planes.') %>"
+
+                    target="_blank"
+
+                    rel="noopener noreferrer"
+
+                    class="comercial-btn comercial-btn-primary"
+                >
+
+                    <i
+                        class="fa-brands fa-whatsapp"
+                        aria-hidden="true"
+                    ></i>
+
+                    Contactar por WhatsApp
+
+                </a>
+
+                <small>
+
+                    Conoce nuestras soluciones para tu agencia.
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+    <!-- =============================================
+         PIE DE PÁGINA
+    ============================================== -->
+
+    <footer class="comercial-footer">
+
+        <div class="comercial-container comercial-footer-inner">
+
+            <a
+                href="#inicio"
+                class="comercial-brand"
+                aria-label="AVYNEXO, inicio"
+            >
+
+                <img
+                    src="/img/comercial/avynexo-logo-comercial.webp"
+                    alt=""
+                    width="42"
+                    height="42"
+                >
+
+                <span>AVYNEXO</span>
+
+            </a>
+
+            <p>
+
+                &copy; <%= anio %> AVYNEXO.
+                Todos los derechos reservados.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+<!-- =====================================================
+     AVYNEXO - MODAL DE INICIO DE SESIÓN
+====================================================== -->
+
+<%- include("partials/loginModal") %>
+
+<!-- =============================================
+     AVYNEXO - INTERACCIONES COMERCIALES
+============================================== -->
+
+<script
+    src="/js/comercial.js"
+    defer
+></script>
+
+</body>
+
+</html>

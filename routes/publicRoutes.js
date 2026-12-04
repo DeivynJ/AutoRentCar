@@ -50,7 +50,140 @@ const {
 const router =
     express.Router();
 
+/* =========================================================
+   AVYNEXO - RUTAS CANÓNICAS DE PÁGINAS PÚBLICAS
+========================================================= */
 
+const RUTAS_CANONICAS_PUBLICAS =
+    Object.freeze({
+
+        "index.html":
+            "/",
+
+        "vehiculos.html":
+            "/vehiculos",
+
+        "nosotros.html":
+            "/nosotros",
+
+        "contacto.html":
+            "/contacto"
+
+    });
+
+    /* =========================================================
+   AVYNEXO - CONFIGURACIÓN SEO MULTIAGENCIA
+========================================================= */
+
+function configurarSeoPaginaPublica(
+    req,
+    res,
+    nombreArchivo
+) {
+
+    const rutaCanonica =
+        RUTAS_CANONICAS_PUBLICAS[
+            nombreArchivo
+        ];
+
+
+    if (!rutaCanonica) {
+
+        return;
+
+    }
+
+
+    const contexto =
+        req.contextoDominio;
+
+
+    const hostname =
+        String(
+            req.hostname || ""
+        )
+            .toLowerCase()
+            .replace(/\.$/, "");
+
+
+    /* -----------------------------------------------------
+       VALIDAR CONTEXTO DE AGENCIA
+    ----------------------------------------------------- */
+
+    if (
+        contexto?.tipo !== "agencia" ||
+        !contexto.agencia
+    ) {
+
+        res.setHeader(
+            "X-Robots-Tag",
+            "noindex"
+        );
+
+        return;
+
+    }
+
+
+    const slug =
+        contexto.agencia.slug;
+
+
+    const patronSlug =
+        /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+
+
+    if (
+        typeof slug !== "string" ||
+        !patronSlug.test(slug)
+    ) {
+
+        res.setHeader(
+            "X-Robots-Tag",
+            "noindex"
+        );
+
+        return;
+
+    }
+
+
+    /* -----------------------------------------------------
+       IDENTIFICAR DOMINIO OFICIAL DE PRODUCCIÓN
+    ----------------------------------------------------- */
+
+    const dominioOficial =
+        `${slug}.avynexo.com`;
+
+
+    if (
+        hostname !== dominioOficial
+    ) {
+
+        res.setHeader(
+            "X-Robots-Tag",
+            "noindex"
+        );
+
+        return;
+
+    }
+
+
+    /* -----------------------------------------------------
+       GENERAR URL CANÓNICA
+    ----------------------------------------------------- */
+
+    const urlCanonica =
+        `https://${dominioOficial}${rutaCanonica}`;
+
+
+    res.setHeader(
+        "Link",
+        `<${urlCanonica}>; rel="canonical"`
+    );
+
+}
 /* =========================================================
    FUNCIÓN PARA MOSTRAR PÁGINAS PÚBLICAS
 ========================================================= */
@@ -63,6 +196,13 @@ function mostrarPaginaPublica(
         req,
         res
     ) => {
+
+        configurarSeoPaginaPublica(
+            req,
+            res,
+            nombreArchivo
+        );
+
 
         return res.sendFile(
             path.join(
@@ -111,6 +251,57 @@ function mostrarPaginaLimpiaAgencia(
         return mostrarPagina(
             req,
             res
+        );
+
+    };
+
+}
+
+/* =========================================================
+   AVYNEXO - REDIRECCIONES SEO DE URL ANTIGUAS
+========================================================= */
+
+function redirigirPaginaPublicaAnterior(
+    rutaDestino,
+    nombreArchivo
+) {
+
+    const mostrarPagina =
+        mostrarPaginaPublica(
+            nombreArchivo
+        );
+
+    return (req, res) => {
+
+        if (
+            req.contextoDominio?.tipo !== "agencia"
+        ) {
+
+            return mostrarPagina(
+                req,
+                res
+            );
+
+        }
+
+
+        const posicionConsulta =
+            req.originalUrl.indexOf("?");
+
+
+        const consulta =
+            posicionConsulta >= 0
+
+                ? req.originalUrl.slice(
+                    posicionConsulta
+                )
+
+                : "";
+
+
+        return res.redirect(
+            301,
+            rutaDestino + consulta
         );
 
     };
@@ -198,7 +389,8 @@ router.get(
 
 router.get(
     "/index.html",
-    mostrarPaginaPublica(
+    redirigirPaginaPublicaAnterior(
+        "/",
         "index.html"
     )
 );
@@ -206,7 +398,8 @@ router.get(
 
 router.get(
     "/vehiculos.html",
-    mostrarPaginaPublica(
+    redirigirPaginaPublicaAnterior(
+        "/vehiculos",
         "vehiculos.html"
     )
 );
@@ -238,7 +431,8 @@ router.get(
 
 router.get(
     "/nosotros.html",
-    mostrarPaginaPublica(
+    redirigirPaginaPublicaAnterior(
+        "/nosotros",
         "nosotros.html"
     )
 );
@@ -246,7 +440,8 @@ router.get(
 
 router.get(
     "/contacto.html",
-    mostrarPaginaPublica(
+    redirigirPaginaPublicaAnterior(
+        "/contacto",
         "contacto.html"
     )
 );

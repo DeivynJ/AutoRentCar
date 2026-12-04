@@ -1,0 +1,287 @@
+
+<!-- =====================================================
+     AVYNEXO - MODAL DE ACCESO ADMINISTRATIVO
+====================================================== -->
+
+<dialog
+    id="comercial-login-modal"
+    class="comercial-login-modal"
+    aria-labelledby="comercial-login-title"
+    aria-describedby="comercial-login-description"
+
+    <% if (typeof abrirLogin !== "undefined" && abrirLogin) { %>
+
+        open
+        data-auto-open="true"
+
+    <% } %>
+>
+
+    <div class="comercial-login-panel">
+
+        <!-- CERRAR MODAL -->
+
+        <button
+            type="button"
+            id="comercial-login-close"
+            class="comercial-login-close"
+            aria-label="Cerrar inicio de sesión"
+        >
+
+            <i
+                class="fa-solid fa-xmark"
+                aria-hidden="true"
+            ></i>
+
+        </button>
+
+
+        <!-- IDENTIDAD CORPORATIVA -->
+
+        <div class="comercial-login-brand">
+
+            <img
+                src="/img/logo/autorentcar-logo-oficial.png"
+                alt="AVYNEXO"
+                width="85"
+                height="85"
+            >
+
+        </div>
+
+
+        <!-- ENCABEZADO -->
+
+        <div class="comercial-login-heading">
+
+            <span class="comercial-login-eyebrow">
+
+                Acceso administrativo
+
+            </span>
+
+            <h2 id="comercial-login-title">
+
+                Bienvenido nuevamente
+
+            </h2>
+
+            <p id="comercial-login-description">
+
+                Ingresa tus credenciales para acceder
+                al panel de administración.
+
+            </p>
+
+        </div>
+
+        <!-- MENSAJES DE AUTENTICACIÓN -->
+
+<% if (typeof errorLogin !== "undefined" && errorLogin) { %>
+
+    <div
+        class="comercial-login-error"
+        role="alert"
+    >
+
+        <i
+            class="fa-solid fa-circle-exclamation"
+            aria-hidden="true"
+        ></i>
+
+        <div>
+
+            <strong>
+
+                No pudimos iniciar sesión
+
+            </strong>
+
+            <p>
+
+                <%= errorLogin %>
+
+            </p>
+
+        </div>
+
+    </div>
+
+<% } %>
+
+
+        <!-- FORMULARIO DE AUTENTICACIÓN -->
+
+        <form
+            id="comercial-login-form"
+            class="comercial-login-form"
+            action="/"
+            method="POST"
+            autocomplete="on"
+        >
+
+            <!-- CORREO ELECTRÓNICO -->
+
+            <div class="comercial-login-field">
+
+                <label for="comercial-login-correo">
+
+                    Correo electrónico
+
+                </label>
+
+                <div class="comercial-login-input">
+
+                    <i
+                        class="fa-solid fa-envelope"
+                        aria-hidden="true"
+                    ></i>
+
+                    <input
+                        type="email"
+                        name="correo"
+                        id="comercial-login-correo"
+                        placeholder="nombre@correo.com"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required
+                        autofocus
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTRASEÑA -->
+
+            <div class="comercial-login-field">
+
+                <div class="comercial-login-label-row">
+
+                    <label for="comercial-login-password">
+
+                        Contraseña
+
+                    </label>
+
+                    <small>
+
+                        Acceso protegido
+
+                    </small>
+
+                </div>
+
+                <div class="comercial-login-input">
+
+                    <i
+                        class="fa-solid fa-lock"
+                        aria-hidden="true"
+                    ></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="comercial-login-password"
+                        placeholder="Introduce tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="comercial-login-toggle-password"
+                        class="comercial-login-toggle-password"
+                        aria-label="Mostrar contraseña"
+                        aria-controls="comercial-login-password"
+                    >
+
+                        <i
+                            class="fa-regular fa-eye"
+                            aria-hidden="true"
+                        ></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTÓN DE ACCESO -->
+
+            <button
+                type="submit"
+                id="comercial-login-submit"
+                class="comercial-btn comercial-btn-primary comercial-login-submit"
+            >
+
+                <span id="comercial-login-submit-text">
+
+                    Iniciar sesión
+
+                </span>
+
+                <i
+                    id="comercial-login-submit-icon"
+                    class="fa-solid fa-arrow-right"
+                    aria-hidden="true"
+                ></i>
+
+            </button>
+
+        </form>
+
+
+        <!-- ESTADO DE LA SOLICITUD -->
+
+        <div
+            id="comercial-login-status"
+            class="comercial-login-status"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- INFORMACIÓN DE SEGURIDAD -->
+
+        <div class="comercial-login-security">
+
+            <i
+                class="fa-solid fa-shield-halved"
+                aria-hidden="true"
+            ></i>
+
+            <p>
+
+                Tu sesión está protegida y las credenciales
+                se verifican de forma segura.
+
+            </p>
+
+        </div>
+
+
+        <!-- ACCESO AL LOGIN ORIGINAL -->
+
+        <div class="comercial-login-footer">
+
+            <a href="/">
+                
+            Volver a la página principal
+            
+            </a>
+
+            <small>
+
+                &copy; <%= anio %> AVYNEXO
+
+            </small>
+
+        </div>
+
+    </div>
+
+</dialog>
