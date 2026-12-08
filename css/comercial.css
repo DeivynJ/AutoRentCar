@@ -1707,23 +1707,43 @@ html {
    FOOTER
 ========================================================= */
 
+
 .comercial-footer {
+
     background: #f7f8f7;
+
     border-top: 1px solid var(--comercial-border);
-    padding-block: 24px;
+
+    padding-block: 14px;
+
 }
 
 .comercial-footer-inner {
+
     display: flex;
-    justify-content: space-between;
+
+    justify-content: center;
+
     align-items: center;
-    gap: 24px;
+
+    text-align: center;
+
 }
 
 .comercial-footer p {
+
+    margin: 0;
+
     font-size: 12px;
+
+    font-weight: 500;
+
+    line-height: 1.6;
+
     color: var(--comercial-muted);
+
 }
+
 
 
 /* =========================================================
@@ -4213,7 +4233,6 @@ span:nth-child(3) {
 
 }
 
-
 /* =========================================================
    ACCESIBILIDAD - MOVIMIENTO REDUCIDO
 ========================================================= */
@@ -4232,3 +4251,916 @@ span:nth-child(3) {
     }
 
 }
+
+
+/* =========================================================
+   AVYNEXO - ICONOGRAFÍA DEL MENÚ COMERCIAL
+========================================================= */
+
+
+/* ALINEACIÓN DE LOS ENLACES */
+
+.comercial-menu a {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    white-space: nowrap;
+
+}
+
+
+/* ICONOS DE NAVEGACIÓN */
+
+.comercial-nav-icon {
+
+    display: block;
+
+    width: 18px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: inherit;
+
+    transition:
+
+        color .25s ease,
+
+        transform .25s ease;
+
+}
+
+
+/* NAVEGACIÓN ACTIVA */
+
+.comercial-menu a[aria-current="location"]
+.comercial-nav-icon {
+
+    color: var(--comercial-green-light);
+
+}
+
+
+/* NAVEGACIÓN MEDIANTE TECLADO */
+
+.comercial-menu a:focus-visible {
+
+    color: var(--comercial-green-light);
+
+}
+
+
+/* BOTÓN DE INICIO DE SESIÓN */
+
+#comercial-login {
+
+    gap: 10px;
+
+    white-space: nowrap;
+
+    flex-shrink: 0;
+
+}
+
+#comercial-login .comercial-login-user-icon {
+
+    width: 18px;
+
+    height: 18px;
+
+}
+
+#comercial-login .comercial-login-arrow {
+
+    width: 16px;
+
+    height: 16px;
+
+}
+
+
+/* =========================================================
+   MICROINTERACCIONES
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .comercial-menu a:hover
+    .comercial-nav-icon {
+
+        transform: translateY(-2px);
+
+    }
+
+    #comercial-login:hover
+    .comercial-login-arrow {
+
+        transform: translateX(3px);
+
+    }
+
+}
+
+
+/* =========================================================
+   ADAPTACIÓN PARA PANTALLAS INTERMEDIAS
+========================================================= */
+
+@media (min-width: 901px) and (max-width: 1100px) {
+
+    .comercial-nav {
+
+        gap: 18px;
+
+    }
+
+    .comercial-menu {
+
+        gap: 18px;
+
+    }
+
+    .comercial-menu a {
+
+        gap: 6px;
+
+    }
+
+    .comercial-menu .comercial-nav-icon {
+
+        width: 16px;
+
+        height: 16px;
+
+    }
+
+    #comercial-login {
+
+        gap: 8px;
+
+        padding-inline: 16px;
+
+    }
+
+}
+
+
+/* =========================================================
+   ICONOGRAFÍA DEL MENÚ MÓVIL
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .has-mobile-menu .comercial-menu a {
+
+        justify-content: flex-start;
+
+        gap: 12px;
+
+    }
+
+    .has-mobile-menu .comercial-menu
+    .comercial-nav-icon {
+
+        width: 19px;
+
+        height: 19px;
+
+    }
+
+}
+
+
+/* TELÉFONOS PEQUEÑOS */
+
+@media (max-width: 480px) {
+
+    #comercial-login {
+
+        gap: 0;
+
+    }
+
+    #comercial-login .comercial-login-user-icon,
+    #comercial-login .comercial-login-arrow {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .comercial-nav-icon {
+
+        transition: none;
+
+    }
+
+    .comercial-menu a:hover .comercial-nav-icon,
+    #comercial-login:hover .comercial-login-arrow {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* =========================================================
+   AVYNEXO - GRÁFICO COMERCIAL DINÁMICO
+========================================================= */
+
+
+/* RECORRIDO LUMINOSO */
+
+.comercial-chart-flow {
+
+    fill: none;
+
+    stroke: #bbf7d0;
+
+    stroke-width: 3.5;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    stroke-dasharray: .14 1.12;
+
+    stroke-dashoffset: .14;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 0 4px rgba(74, 222, 128, .85)
+    );
+
+}
+
+
+/* PULSACIÓN DEL PUNTO FINAL */
+
+.comercial-chart-pulse {
+
+    fill: #4ade80;
+
+    opacity: 0;
+
+    transform-box: fill-box;
+
+    transform-origin: center;
+
+    pointer-events: none;
+
+}
+
+
+/* PUNTO PRINCIPAL */
+
+.comercial-chart-point {
+
+    filter: drop-shadow(
+        0 0 4px rgba(134, 239, 172, .65)
+    );
+
+}
+
+
+/* =========================================================
+   CONTROL DE MOVIMIENTO
+========================================================= */
+
+.comercial-chart-pause,
+.comercial-chart-pause-control {
+
+    display: none;
+
+}
+
+
+/* =========================================================
+   ANIMACIONES CONTINUAS
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .comercial-chart-flow {
+
+        animation:
+
+            comercialFlujoGrafico
+            4s linear
+            2.25s infinite;
+
+    }
+
+    .comercial-chart-pulse {
+
+        animation:
+
+            comercialPulsoGrafico
+            2.2s ease-out
+            2.25s infinite;
+
+    }
+
+
+    /* CONTROL ACCESIBLE DE PAUSA */
+
+    .comercial-preview-chart {
+
+        position: relative;
+
+    }
+
+    .comercial-chart-pause {
+
+        display: block;
+
+        position: absolute;
+
+        width: 1px;
+
+        height: 1px;
+
+        padding: 0;
+
+        margin: -1px;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+
+        white-space: nowrap;
+
+    }
+
+    .comercial-chart-pause-control {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        min-height: 24px;
+
+        padding: 3px 7px;
+
+        border: 1px solid rgba(134, 239, 172, .25);
+
+        border-radius: 5px;
+
+        color: #a7f3d0;
+
+        font-size: 9px;
+
+        cursor: pointer;
+
+    }
+
+    .comercial-chart-pause:focus-visible
+    ~ .comercial-chart-heading
+    .comercial-chart-pause-control {
+
+        outline: 2px solid #4ade80;
+
+        outline-offset: 3px;
+
+    }
+
+    .comercial-chart-pause:checked
+    ~ .comercial-chart-heading
+    .comercial-chart-pause-control {
+
+        background: rgba(34, 197, 94, .15);
+
+        border-color: #4ade80;
+
+    }
+
+    .comercial-chart-pause:checked
+    ~ .comercial-chart-svg
+    .comercial-chart-flow,
+
+    .comercial-chart-pause:checked
+    ~ .comercial-chart-svg
+    .comercial-chart-pulse {
+
+        animation-play-state: paused;
+
+    }
+
+}
+
+
+/* =========================================================
+   KEYFRAMES - RECORRIDO LUMINOSO
+========================================================= */
+
+@keyframes comercialFlujoGrafico {
+
+    0% {
+
+        stroke-dashoffset: .14;
+
+        opacity: 0;
+
+    }
+
+    10% {
+
+        opacity: 1;
+
+    }
+
+    90% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        stroke-dashoffset: -1.12;
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================================
+   KEYFRAMES - PULSACIÓN CONTINUA
+========================================================= */
+
+@keyframes comercialPulsoGrafico {
+
+    0% {
+
+        transform: scale(1);
+
+        opacity: .75;
+
+    }
+
+    75% {
+
+        transform: scale(2.3);
+
+        opacity: 0;
+
+    }
+
+    100% {
+
+        transform: scale(2.3);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .comercial-chart-flow,
+    .comercial-chart-pulse {
+
+        display: none;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   AVYNEXO - DIMENSIONES DEL LOGOTIPO CORPORATIVO
+========================================================= */
+
+
+/* LOGOTIPO DEL ENCABEZADO */
+
+.comercial-header .comercial-brand img {
+
+    width: 76px;
+
+    height: auto;
+
+    aspect-ratio: 320 / 233;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+}
+
+
+/* LOGOTIPO DEL LOGIN MODAL */
+
+.comercial-login-brand img {
+
+    width: 132px;
+
+    height: auto;
+
+    aspect-ratio: 320 / 233;
+
+    object-fit: contain;
+
+}
+
+
+/* =========================================================
+   PANTALLAS INTERMEDIAS
+========================================================= */
+
+@media (min-width: 901px) and (max-width: 1100px) {
+
+    .comercial-header .comercial-brand img {
+
+        width: 64px;
+
+    }
+
+}
+
+
+/* =========================================================
+   TABLETS Y DISPOSITIVOS MÓVILES
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .comercial-header .comercial-brand img {
+
+        width: 56px;
+
+    }
+
+}
+
+
+/* =========================================================
+   TELÉFONOS
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .comercial-header .comercial-brand img {
+
+        width: 40px;
+
+    }
+
+    .comercial-login-brand img {
+
+        width: 112px;
+
+    }
+
+}
+
+
+/* TELÉFONOS DE PANTALLA MUY ESTRECHA */
+
+@media (max-width: 360px) {
+
+    .comercial-header .comercial-brand img {
+
+        width: 34px;
+
+    }
+
+}
+
+
+/* =========================================================
+   PANTALLAS DE POCA ALTURA
+========================================================= */
+
+@media (max-height: 600px) {
+
+    .comercial-login-brand img {
+
+        width: 80px;
+
+    }
+
+}
+
+
+/* =========================================================
+   AVYNEXO - ALINEACIÓN DE IDENTIDAD CORPORATIVA
+========================================================= */
+
+.comercial-header .comercial-brand {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 4px;
+
+}
+
+.comercial-header .comercial-brand img {
+
+    display: block;
+
+    margin: 0;
+
+}
+
+.comercial-header .comercial-brand span {
+
+    display: block;
+
+    margin: 0;
+
+    padding: 0;
+
+    line-height: 1;
+
+}
+
+
+/* ADAPTACIÓN MÓVIL */
+
+@media (max-width: 480px) {
+
+    .comercial-header .comercial-brand {
+
+        gap: 3px;
+
+    }
+
+}
+
+
+/* =========================================================
+   AVYNEXO - EVITAR ICONOS DUPLICADOS DE CONTRASEÑA
+========================================================= */
+
+#comercial-login-modal input[type="password"]::-ms-reveal {
+
+    display: none !important;
+
+}
+
+
+/* =========================================================
+   AVYNEXO - VEHÍCULO DEPORTIVO E ILUMINACIÓN LED
+========================================================= */
+
+
+/* SISTEMA DE FAROS */
+
+.comercial-vehicle-headlights {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: visible;
+
+    pointer-events: none;
+
+    opacity: 1;
+
+}
+
+
+/* RESPLANDOR DE LOS FAROS */
+
+
+/* RESPLANDOR INTENSO DE LOS FAROS */
+
+.comercial-headlight-glow {
+
+    opacity: 1;
+
+    filter: brightness(1.8);
+
+}
+
+
+/* ILUMINACIÓN LED PREMIUM */
+
+.comercial-headlight-led {
+
+    fill: none;
+
+    stroke: #ffffff;
+
+    stroke-width: 5;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter:
+
+        drop-shadow(0 0 3px #ffffff)
+
+        drop-shadow(0 0 8px #bae6fd)
+
+        drop-shadow(0 0 16px #38bdf8)
+
+        drop-shadow(0 0 24px rgba(56, 189, 248, .65));
+
+}
+
+
+/* ILUMINACIÓN VERDE INFERIOR */
+
+.comercial-vehicle-light::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 10%;
+
+    right: 10%;
+
+    bottom: 10%;
+
+    height: 55%;
+
+    border: 1.5px solid rgba(74, 222, 128, .65);
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 0 12px rgba(34, 197, 94, .45),
+
+        inset 0 0 12px rgba(34, 197, 94, .2);
+
+}
+
+
+
+/* =========================================================
+   AVYNEXO - ENCENDIDO LED CONTINUO
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .comercial-vehicle-headlights {
+
+        animation:
+
+            comercialEncendidoFaros
+
+            6s ease-in-out
+
+            1.5s infinite both;
+
+    }
+
+}
+
+
+/* =========================================================
+   CICLO DE ILUMINACIÓN DEPORTIVA
+========================================================= */
+
+@keyframes comercialEncendidoFaros {
+
+    /* FAROS APAGADOS */
+
+    0%, 12% {
+
+        opacity: 0;
+
+    }
+
+
+    /* ENCENDIDO PROGRESIVO */
+
+    32% {
+
+        opacity: 1;
+
+    }
+
+
+    /* ILUMINACIÓN COMPLETA */
+
+    72% {
+
+        opacity: 1;
+
+    }
+
+
+    /* APAGADO PROGRESIVO */
+
+    90%, 100% {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   ADAPTACIÓN MÓVIL
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .comercial-headlight-glow {
+
+        opacity: .65;
+
+    }
+
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .comercial-vehicle-headlights {
+
+        animation: none !important;
+
+        opacity: 1;
+
+    }
+
+}
+
+/* =========================================================
+   AVYNEXO - PRESENCIA VISUAL DEL VEHÍCULO DEPORTIVO
+========================================================= */
+
+@media (min-width: 1101px) {
+
+    .comercial-vehicle {
+
+        width: 98%;
+
+    }
+
+}
+
+.comercial-vehicle-light {
+
+    background: radial-gradient(
+
+        ellipse at center,
+
+        rgba(34, 197, 94, .35) 0%,
+
+        rgba(22, 163, 74, .18) 45%,
+
+        transparent 75%
+
+    );
+
+}
+
+
